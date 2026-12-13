@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#18181f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SchoolCraft" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>SchoolCraft – Minecraft učení (5. třída)</title>
 
-  <!-- Google Fonts s plnou podporou české diakritiky -->
+  <!-- Minecraft ikonka pro prohlížeč a plochu mobilu -->
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2318181f'/%3E%3Crect x='1' y='1' width='14' height='4' fill='%235b8731'/%3E%3Crect x='1' y='1' width='5' height='2' fill='%237ab344'/%3E%3Crect x='9' y='2' width='4' height='2' fill='%237ab344'/%3E%3Crect x='1' y='5' width='14' height='10' fill='%236e4e35'/%3E%3Crect x='1' y='5' width='14' height='1' fill='%233d5c20'/%3E%3Crect x='4' y='7' width='8' height='6' fill='%234aedd9'/%3E%3Crect x='5' y='8' width='3' height='2' fill='%23a8fff5'/%3E%3Crect x='7' y='10' width='4' height='2' fill='%23267370'/%3E%3C/svg%3E" />
+  <link id="app-touch-icon" rel="apple-touch-icon" href="" />
+
+  <!-- Google Fonts s plnou českou diakritikou a čistým písmem (e, 5) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,7 +51,7 @@
       padding: 0;
       height: 100dvh;
       overflow: hidden;
-      font-family: 'Chakra Petch', sans-serif;
+      font-family: 'Rubik', sans-serif;
       background-color: var(--mc-deepslate-dark);
       background-image:
         linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
@@ -56,8 +65,9 @@
     }
 
     .font-pixel {
-      font-family: 'Pixelify Sans', sans-serif;
-      letter-spacing: 0.02em;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .mc-grass-strip {
@@ -124,7 +134,7 @@
     }
 
     .mc-btn:disabled {
-      opacity: 0.72;
+      opacity: 0.62;
       cursor: default;
     }
 
@@ -277,490 +287,389 @@
   <div class="mc-grass-strip w-full"></div>
 
   <!-- ============================================================
-       1. PŘIHLAŠOVACÍ OBRAZOVKA (AUTH)
+       OBRAZOVKA 1: PŘIHLÁŠENÍ / REGISTRACE (PŘEZDÍVKA + PIN)
        ============================================================ -->
-  <section id="screen-auth" class="flex-1 w-full max-w-md mx-auto px-3 py-3 overflow-y-auto no-scrollbar flex flex-col justify-center">
-    <div class="text-center mb-3">
-      <div class="inline-flex items-center gap-2 bg-[#101015] border-2 border-[#4aedd9]/60 px-3 py-1 mb-2">
-        <span class="text-lg">⛏️</span>
-        <span class="font-pixel text-2xl sm:text-3xl text-[#fcee4b] drop-shadow-[2px_2px_0_#000]">SchoolCraft</span>
+  <main id="screen-auth" class="flex-1 overflow-y-auto no-scrollbar flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md space-y-3 my-auto">
+      <!-- Logo -->
+      <div class="text-center space-y-1">
+        <div class="font-pixel text-2xl sm:text-3xl text-[#fcee4b] drop-shadow-[0_3px_0_#000]">
+          ⛏️ SchoolCraft
+        </div>
+        <p class="text-xs sm:text-sm text-gray-300">Minecraft učení pro 5. třídu</p>
       </div>
-      <p class="text-xs sm:text-sm text-gray-300">Minecraft učení pro 5. třídu ZŠ</p>
+
+      <!-- Karta přihlášení / registrace -->
+      <div class="mc-panel p-3.5 sm:p-4 space-y-3">
+        <!-- Přepínač tabů -->
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="tab-auth-login" type="button" class="mc-btn mc-btn-sm mc-btn-selected font-pixel text-xs">
+            🔑 Přihlásit se
+          </button>
+          <button id="tab-auth-register" type="button" class="mc-btn mc-btn-sm font-pixel text-xs">
+            ✨ Nový účet
+          </button>
+        </div>
+
+        <!-- Chybová / info hláška -->
+        <div id="auth-msg" class="hidden text-xs p-2 border-2 border-black bg-[#3b1515] text-[#ff9494] text-center"></div>
+
+        <!-- FORMULÁŘ: PŘIHLÁŠENÍ -->
+        <form id="form-login" class="space-y-2.5">
+          <div>
+            <label for="login-name" class="block text-xs text-gray-300 mb-1">Přezdívka:</label>
+            <input id="login-name" type="text" maxlength="24" autocomplete="username" placeholder="Např. Steve5A" class="mc-input w-full px-3 py-2" required />
+          </div>
+          <div>
+            <label for="login-pin" class="block text-xs text-gray-300 mb-1">4místný PIN:</label>
+            <input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" placeholder="••••" class="mc-input w-full px-3 py-2 tracking-widest text-center font-pixel" required />
+          </div>
+          <button id="btn-login-submit" type="submit" class="mc-btn mc-btn-green w-full font-pixel text-sm">
+            ⛏️ Vstoupit do hry
+          </button>
+        </form>
+
+        <!-- FORMULÁŘ: REGISTRACE -->
+        <form id="form-register" class="hidden space-y-2.5">
+          <div>
+            <label for="reg-name" class="block text-xs text-gray-300 mb-1">Nová přezdívka (1–24 znaků):</label>
+            <input id="reg-name" type="text" maxlength="24" placeholder="Např. MatyCraft" class="mc-input w-full px-3 py-2" required />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="reg-pin" class="block text-xs text-gray-300 mb-1">4místný PIN:</label>
+              <input id="reg-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" class="mc-input w-full px-3 py-2 tracking-widest text-center font-pixel" required />
+            </div>
+            <div>
+              <label for="reg-grade" class="block text-xs text-gray-300 mb-1">Třída:</label>
+              <select id="reg-grade" class="mc-input w-full px-2.5 py-2">
+                <option value="5">5. třída</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <span class="block text-xs text-gray-300 mb-1.5">Vyber si Minecraft avatara:</span>
+            <div id="reg-avatar-grid" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+          <button id="btn-reg-submit" type="submit" class="mc-btn mc-btn-gold w-full font-pixel text-sm">
+            ✨ Vytvořit účet a hrát
+          </button>
+        </form>
+
+        <!-- Rychlé přihlášení na tomto zařízení -->
+        <div id="local-profiles-box" class="hidden pt-2 border-t-2 border-black space-y-1.5">
+          <p class="text-[11px] text-gray-400">Uložené účty v tomto prohlížeči:</p>
+          <div id="local-profiles-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Spodní informační lišta i na přihlášení -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-open-info="guide" class="mc-btn mc-btn-sm text-xs font-pixel">📖 Návod</button>
+        <button type="button" data-open-info="changelog" class="mc-btn mc-btn-sm text-xs font-pixel">📝 Changelog</button>
+        <button type="button" data-open-info="about" class="mc-btn mc-btn-sm text-xs font-pixel">ℹ️ O aplikaci</button>
+      </div>
     </div>
+  </main>
 
-    <div class="mc-panel p-3.5 space-y-3">
-      <!-- Přepínač záložek -->
-      <div class="grid grid-cols-2 gap-1.5">
-        <button id="tab-register" type="button" class="mc-btn mc-btn-sm mc-btn-selected font-pixel text-xs sm:text-sm">
-          ✨ Nový hráč
-        </button>
-        <button id="tab-login" type="button" class="mc-btn mc-btn-sm font-pixel text-xs sm:text-sm">
-          🔑 Přihlásit se
-        </button>
+  <!-- ============================================================
+       HORNÍ LIŠTA MENU (ZOBRAZUJE SE PO PŘIHLÁŠENÍ MIMO HRU)
+       ============================================================ -->
+  <header id="menu-header" class="hidden shrink-0 bg-[#1e1e26] border-b-[3px] border-black px-2.5 py-2">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+      <!-- Info hráče -->
+      <button id="btn-header-profile" type="button" class="flex items-center gap-2 min-w-0 text-left group">
+        <div id="hdr-avatar" class="w-9 h-9 border-2 border-black shrink-0 bg-[#121218]"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1">
+            <span id="hdr-name" class="font-pixel text-xs sm:text-sm text-white truncate max-w-[115px] sm:max-w-[180px]">Hráč</span>
+            <span id="sync-dot" class="text-[11px]" title="Stav synchronizace">☁️</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-gray-300">
+            <span id="hdr-diamonds" class="font-pixel text-[#4aedd9]">0 💎</span>
+            <span id="hdr-pickaxe" class="truncate text-gray-400">🪵 Dřevěný</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Akční tlačítka -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-open-stats" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm" title="Statistiky a historie">📊</button>
+        <button id="btn-open-leaderboard" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm" title="Žebříček třídy">🏆</button>
+        <button id="btn-open-profile" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm" title="Profil hráče">👤</button>
+        <button id="btn-sound-menu" type="button" class="mc-btn mc-btn-sm px-2 text-sm sound-icon-sync" title="Zvuk">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       OBRAZOVKA 2: HLAVNÍ MENU – PŘEDMĚTY (5. TŘÍDA)
+       ============================================================ -->
+  <section id="screen-subjects" class="hidden flex-1 overflow-y-auto no-scrollbar flex flex-col">
+    <div class="w-full max-w-2xl mx-auto p-3 sm:p-4 flex-1 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-pixel text-lg sm:text-xl text-[#fcee4b]">⛏️ SchoolCraft</h1>
+          <p class="text-xs text-gray-300">Vyber předmět pro <strong id="subjects-grade-label" class="text-[#4aedd9]">5. třídu</strong>:</p>
+        </div>
+        <span class="mc-panel px-2.5 py-1 font-pixel text-xs text-[#17dd62]">5. třída</span>
       </div>
 
-      <!-- Chybová / info hláška -->
-      <div id="auth-msg" class="hidden text-xs font-bold px-2.5 py-2 border-2 border-black text-center"></div>
-
-      <!-- Formulář: NOVÝ HRÁČ -->
-      <form id="form-register" class="space-y-2.5">
-        <div>
-          <label class="block font-pixel text-xs text-[#fcee4b] mb-1">Přezdívka (1–24 znaků)</label>
-          <input id="reg-name" type="text" maxlength="24" placeholder="Např. Steve5A" autocomplete="off" class="mc-input w-full px-3 py-2" required />
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block font-pixel text-xs text-[#fcee4b] mb-1">4místný PIN</label>
-            <input id="reg-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" class="mc-input w-full px-3 py-2 text-center tracking-[0.35em]" required />
-          </div>
-          <div>
-            <label class="block font-pixel text-xs text-[#fcee4b] mb-1">Třída</label>
-            <select id="reg-grade" class="mc-input w-full px-2.5 py-2">
-              <option value="5">5. třída</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-pixel text-xs text-[#fcee4b] mb-1.5">Vyber si Minecraft avatara</label>
-          <div id="reg-avatar-grid" class="grid grid-cols-6 gap-1.5"></div>
-        </div>
-
-        <button id="btn-register-submit" type="submit" class="mc-btn mc-btn-green w-full font-pixel text-base py-2.5">
-          ⛏️ Vytvořit účet a hrát
+      <!-- Mřížka 6 stejně velkých dlaždic předmětů -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <!-- Český jazyk (aktivní) -->
+        <button id="btn-subject-cj" type="button" class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 hover:brightness-110 active:translate-y-0.5 transition border-[#5b8731]">
+          <span class="text-3xl">📖</span>
+          <span class="font-pixel text-sm text-white">Český jazyk</span>
+          <span class="text-[11px] font-pixel text-[#17dd62] bg-[#121218] px-2 py-0.5 border border-black">1 úloha • 100 vět</span>
         </button>
-      </form>
 
-      <!-- Formulář: PŘIHLÁSIT SE -->
-      <form id="form-login" class="hidden space-y-2.5">
-        <div>
-          <label class="block font-pixel text-xs text-[#fcee4b] mb-1">Tvoje přezdívka</label>
-          <input id="login-name" type="text" maxlength="24" placeholder="Zadej přezdívku" autocomplete="off" class="mc-input w-full px-3 py-2" required />
+        <!-- Matematika (brzy) -->
+        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
+          <span class="text-3xl">➗</span>
+          <span class="font-pixel text-sm text-gray-200">Matematika</span>
+          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
         </div>
-        <div>
-          <label class="block font-pixel text-xs text-[#fcee4b] mb-1">4místný PIN</label>
-          <input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" class="mc-input w-full px-3 py-2 text-center tracking-[0.35em]" required />
-        </div>
-        <button id="btn-login-submit" type="submit" class="mc-btn mc-btn-gold w-full font-pixel text-base py-2.5">
-          🔑 Přihlásit se
-        </button>
-      </form>
 
-      <!-- Rychlé přepnutí lokálně uložených profilů -->
-      <div id="local-profiles-box" class="hidden pt-2 border-t-2 border-black space-y-1.5">
-        <p class="font-pixel text-[11px] text-gray-400">Uložené profily na tomto zařízení:</p>
-        <div id="local-profiles-list" class="space-y-1.5"></div>
+        <!-- Angličtina (brzy) -->
+        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
+          <span class="text-3xl">🇬🇧</span>
+          <span class="font-pixel text-sm text-gray-200">Angličtina</span>
+          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
+        </div>
+
+        <!-- Přírodověda (brzy) -->
+        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
+          <span class="text-3xl">🌿</span>
+          <span class="font-pixel text-sm text-gray-200">Přírodověda</span>
+          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
+        </div>
+
+        <!-- Vlastivěda (brzy) -->
+        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
+          <span class="text-3xl">🏰</span>
+          <span class="font-pixel text-sm text-gray-200">Vlastivěda</span>
+          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
+        </div>
+
+        <!-- Informatika (brzy) -->
+        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
+          <span class="text-3xl">💻</span>
+          <span class="font-pixel text-sm text-gray-200">Informatika</span>
+          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
+        </div>
+      </div>
+
+      <!-- Spodní lišta: Návod, Changelog, O aplikaci -->
+      <div class="mt-auto pt-3 safe-bottom grid grid-cols-3 gap-1.5">
+        <button id="btn-open-guide" type="button" class="mc-btn mc-btn-sm text-xs font-pixel">📖 Návod</button>
+        <button id="btn-open-changelog" type="button" class="mc-btn mc-btn-sm text-xs font-pixel">📝 Changelog</button>
+        <button id="btn-open-about" type="button" class="mc-btn mc-btn-sm text-xs font-pixel">ℹ️ O aplikaci</button>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       2. HORNÍ LIŠTA MENU (PROFIL, DIAMANTY, STATISTIKY, ŽEBŘÍČEK)
+       OBRAZOVKA 3: PŘEDMĚT ČESKÝ JAZYK – VÝBĚR ÚLOHY A VÝPRAVY
        ============================================================ -->
-  <header id="menu-header" class="hidden w-full max-w-xl mx-auto px-2.5 pt-2 pb-1 shrink-0">
-    <div class="mc-panel px-2.5 py-2 flex items-center justify-between gap-2">
-      <!-- Levá část: Avatar, jméno, třída, diamanty -->
-      <button id="btn-open-profile-bar" type="button" class="flex items-center gap-2 min-w-0 text-left hover:brightness-110 active:translate-y-0.5 transition">
-        <div id="bar-avatar" class="w-9 h-9 border-2 border-black bg-[#18181f] shrink-0"></div>
-        <div class="min-w-0">
+  <section id="screen-cj" class="hidden flex-1 overflow-y-auto no-scrollbar flex flex-col">
+    <div class="w-full max-w-2xl mx-auto p-3 sm:p-4 flex-1 flex flex-col gap-3 safe-bottom">
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-back-subjects" type="button" class="mc-btn mc-btn-sm px-3 font-pixel text-xs">⬅️ Předměty</button>
+        <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">📖 Český jazyk</h2>
+      </div>
+
+      <p class="text-xs text-gray-300">Vyber úlohu, kterou chceš procvičovat:</p>
+
+      <!-- Karta úlohy: Určování sloves -->
+      <div class="mc-panel p-3.5 space-y-3">
+        <button id="btn-task-slovesa" type="button" class="w-full text-left flex items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="font-pixel text-base text-[#4aedd9]">⛏️ Určování sloves</div>
+            <p class="text-xs text-gray-300">Osoba, číslo, způsob a čas • 100 vět pro 5. třídu • chytré opakování chyb</p>
+          </div>
+          <span id="task-slovesa-arrow" class="font-pixel text-xs text-[#fcee4b] shrink-0">Vybrat ▼</span>
+        </button>
+
+        <!-- Rozbalený výběr délky výpravy -->
+        <div id="expedition-picker" class="hidden pt-3 border-t-2 border-black space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-pixel text-[#fcee4b]">Zvol délku výpravy:</span>
+            <span id="cj-mistakes-hint" class="text-[#4aedd9] text-[11px]"></span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-exp-len="5" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5">
+              <span class="font-pixel text-xs sm:text-sm">Malá</span>
+              <span class="text-[11px] text-gray-200">5 úloh</span>
+            </button>
+            <button type="button" data-exp-len="10" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5">
+              <span class="font-pixel text-xs sm:text-sm">Střední</span>
+              <span class="text-[11px] text-gray-200">10 úloh</span>
+            </button>
+            <button type="button" data-exp-len="20" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5">
+              <span class="font-pixel text-xs sm:text-sm">Velká</span>
+              <span class="text-[11px] text-gray-200">20 úloh</span>
+            </button>
+          </div>
+
+          <button id="btn-start-expedition" type="button" disabled class="mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base">
+            ⛏️ Vyrazit na výpravu
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       OBRAZOVKA 4: HRA – URČOVÁNÍ SLOVES
+       ============================================================ -->
+  <section id="screen-game" class="hidden flex-1 flex flex-col overflow-hidden">
+    <!-- Herní HUD -->
+    <div class="shrink-0 bg-[#1e1e26] border-b-[3px] border-black px-2.5 py-2">
+      <div class="max-w-xl mx-auto space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-pixel">
+            <span id="game-progress-text" class="text-white">1 / 10</span>
+            <span id="game-streak-text" class="text-[#fcee4b]">🔥 0</span>
+            <span id="game-diamonds-text" class="text-[#4aedd9]">💎 +0</span>
+          </div>
           <div class="flex items-center gap-1.5">
-            <span id="bar-name" class="font-pixel text-sm text-white truncate">Hráč</span>
-            <span id="sync-dot" class="text-[11px]" title="Stav synchronizace">☁️</span>
-          </div>
-          <div class="flex items-center gap-2 text-[11px] text-gray-300">
-            <span id="bar-grade">5. třída</span>
-            <span class="font-pixel text-[#4aedd9]">💎 <span id="bar-diamonds">0</span></span>
+            <button id="btn-give-up" type="button" class="mc-btn mc-btn-sm mc-btn-red px-2.5 text-xs font-pixel">🏳️ Vzdát</button>
+            <button id="btn-sound-game" type="button" class="mc-btn mc-btn-sm px-2 text-xs sound-icon-sync" title="Zvuk">🔊</button>
           </div>
         </div>
-      </button>
-
-      <!-- Pravá část: Statistiky, Žebříček, Profil, Zvuk -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-open-stats" type="button" class="mc-btn mc-btn-sm px-2 text-xs font-pixel" title="Statistiky">
-          📊
-        </button>
-        <button id="btn-open-leaderboard" type="button" class="mc-btn mc-btn-sm mc-btn-gold px-2 text-xs font-pixel" title="Žebříček třídy">
-          🏆
-        </button>
-        <button id="btn-open-profile" type="button" class="mc-btn mc-btn-sm px-2 text-xs font-pixel" title="Profil">
-          👤
-        </button>
-        <button id="btn-sound-menu" type="button" class="mc-btn mc-btn-sm px-2 text-sm" title="Zvuk">
-          <span class="sound-icon-sync">🔊</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============================================================
-       3. HLAVNÍ OBRAZOVKA – PŘEDMĚTY (5. TŘÍDA) + SPODNÍ LIŠTA
-       ============================================================ -->
-  <main id="screen-subjects" class="hidden flex-1 w-full max-w-xl mx-auto px-2.5 py-2 overflow-y-auto no-scrollbar flex flex-col justify-between gap-3">
-    <div class="space-y-2.5">
-      <div class="flex items-center justify-between px-1">
-        <div>
-          <h1 class="font-pixel text-lg sm:text-xl text-[#fcee4b] drop-shadow-[1.5px_1.5px_0_#000]">
-            ⛏️ SchoolCraft
-          </h1>
-          <p class="text-xs text-gray-300">Vyber si předmět a vyraz těžit diamanty!</p>
-        </div>
-        <div id="home-pickaxe-badge" class="bg-[#18181f] border-2 border-black px-2 py-1 text-xs font-pixel text-[#4aedd9]">
-          🪵 Dřevěný
-        </div>
-      </div>
-
-      <!-- Pravidelná mřížka 6 předmětů (všechny dlaždice stejně velké) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        <!-- 1. Český jazyk (AKTIVNÍ) -->
-        <button id="btn-subject-cj" type="button" class="mc-panel-dirt p-3 text-left hover:brightness-110 active:translate-y-0.5 transition flex flex-col justify-between min-h-[136px] w-full">
-          <div class="flex items-start justify-between gap-1 w-full">
-            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">📖</div>
-            <span class="text-[10px] font-pixel bg-[#169c49] border border-black px-1.5 py-0.5 text-white">1 úloha</span>
-          </div>
-          <div class="mt-2">
-            <div class="font-pixel text-sm sm:text-base text-[#fcee4b] leading-tight">Český jazyk</div>
-            <p class="text-[11px] text-gray-300 mt-0.5">Určování sloves</p>
-          </div>
-          <div class="mt-2 pt-1.5 border-t border-black/50 flex items-center justify-between text-xs font-pixel text-[#4aedd9] w-full">
-            <span>💎 <span id="sub-cj-diamonds">0</span></span>
-            <span class="text-[#17dd62]">▶</span>
-          </div>
-        </button>
-
-        <!-- 2. Matematika (Brzy) -->
-        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
-          <div class="flex items-start justify-between gap-1 w-full">
-            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">➗</div>
-            <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
-          </div>
-          <div class="mt-2">
-            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Matematika</div>
-            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
-          </div>
-          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
-        </div>
-
-        <!-- 3. Angličtina (Brzy) -->
-        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
-          <div class="flex items-start justify-between gap-1 w-full">
-            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">🇬🇧</div>
-            <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
-          </div>
-          <div class="mt-2">
-            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Angličtina</div>
-            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
-          </div>
-          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
-        </div>
-
-        <!-- 4. Přírodověda (Brzy) -->
-        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
-          <div class="flex items-start justify-between gap-1 w-full">
-            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">🌿</div>
-            <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
-          </div>
-          <div class="mt-2">
-            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Přírodověda</div>
-            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
-          </div>
-          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
-        </div>
-
-        <!-- 5. Vlastivěda (Brzy) -->
-        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
-          <div class="flex items-start justify-between gap-1 w-full">
-            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">🏰</div>
-            <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
-          </div>
-          <div class="mt-2">
-            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Vlastivěda</div>
-            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
-          </div>
-          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
-        </div>
-
-        <!-- 6. Informatika (Brzy) -->
-        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
-          <div class="flex items-start justify-between gap-1 w-full">
-            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">💻</div>
-            <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
-          </div>
-          <div class="mt-2">
-            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Informatika</div>
-            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
-          </div>
-          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Spodní lišta: Návod, Changelog, O aplikaci -->
-    <footer class="safe-bottom pt-2 border-t-2 border-black/60">
-      <div class="grid grid-cols-3 gap-1.5">
-        <button id="btn-open-guide" type="button" class="mc-btn mc-btn-sm text-xs font-pixel px-1.5">
-          📖 Návod
-        </button>
-        <button id="btn-open-changelog" type="button" class="mc-btn mc-btn-sm text-xs font-pixel px-1.5">
-          📝 Changelog
-        </button>
-        <button id="btn-open-about" type="button" class="mc-btn mc-btn-sm text-xs font-pixel px-1.5">
-          ℹ️ O aplikaci
-        </button>
-      </div>
-    </footer>
-  </main>
-
-  <!-- ============================================================
-       4. OBRAZOVKA PŘEDMĚTU ČJ – SOUPIS ÚLOH → VÝBĚR VÝPRAVY
-       ============================================================ -->
-  <main id="screen-cj" class="hidden flex-1 w-full max-w-xl mx-auto px-2.5 py-2 overflow-y-auto no-scrollbar flex flex-col justify-between gap-3">
-    <div class="space-y-3">
-      <div class="flex items-center justify-between">
-        <button id="btn-back-subjects" type="button" class="mc-btn mc-btn-sm px-3 text-xs font-pixel">
-          ⬅️ Zpět na předměty
-        </button>
-        <span class="font-pixel text-sm text-[#4aedd9]">📖 Český jazyk</span>
-      </div>
-
-      <!-- Soupis úloh -->
-      <div class="space-y-2">
-        <p class="font-pixel text-xs text-gray-300 px-0.5">1. Vyber úlohu k procvičení:</p>
-        <button id="btn-task-slovesa" type="button" class="mc-panel-dirt p-3.5 text-left w-full transition hover:brightness-110 space-y-2 border-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="text-3xl">⛏️</span>
-              <div>
-                <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">Určování sloves</h2>
-                <p class="text-xs text-gray-200">Osoba, číslo, způsob, čas • 100 vět pro 5. třídu</p>
-              </div>
-            </div>
-            <span id="task-slovesa-check" class="text-xs font-pixel bg-[#18181f] border border-black px-2 py-1 text-gray-300 shrink-0">Vybrat</span>
-          </div>
-
-          <!-- Info o dřívějších chybách -->
-          <div id="cj-mistakes-info" class="hidden bg-[#18181f] border-2 border-black px-2.5 py-1.5 text-xs text-gray-200 flex items-center justify-between gap-2">
-            <span>🔁 Máš <strong id="cj-mistakes-count" class="text-[#ff7070]">0</strong> vět k procvičení chyb.</span>
-            <span class="text-[#4aedd9] font-pixel shrink-0">+2 💎 za opravu</span>
-          </div>
-        </button>
-      </div>
-
-      <!-- Výběr délky výpravy (zobrazí se až po kliknutí na úlohu) -->
-      <div id="expedition-panel" class="hidden mc-panel p-3 space-y-2">
-        <p class="font-pixel text-sm text-[#fcee4b]">2. Vyber si délku výpravy:</p>
-        <div class="grid grid-cols-3 gap-2" id="expedition-selector">
-          <button type="button" data-len="5" class="mc-btn flex-col py-2.5 px-1.5 text-center">
-            <span class="text-xl mb-0.5">🪵</span>
-            <span class="font-pixel text-xs sm:text-sm">Malá</span>
-            <span class="text-[11px] text-gray-200">5 úloh</span>
-          </button>
-          <button type="button" data-len="10" class="mc-btn flex-col py-2.5 px-1.5 text-center">
-            <span class="text-xl mb-0.5">⛏️</span>
-            <span class="font-pixel text-xs sm:text-sm">Střední</span>
-            <span class="text-[11px] text-gray-200">10 úloh</span>
-          </button>
-          <button type="button" data-len="20" class="mc-btn flex-col py-2.5 px-1.5 text-center">
-            <span class="text-xl mb-0.5">💎</span>
-            <span class="font-pixel text-xs sm:text-sm">Velká</span>
-            <span class="text-[11px] text-gray-200">20 úloh</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="safe-bottom pt-1">
-      <button id="btn-start-expedition" type="button" disabled class="mc-btn mc-btn-green w-full min-h-[54px] font-pixel text-lg sm:text-xl tracking-wide">
-        ⛏️ VYRAZIT NA VÝPRAVU
-      </button>
-    </div>
-  </main>
-
-  <!-- ============================================================
-       5. HERNÍ OBRAZOVKA (HUD + OTÁZKA + SPODNÍ TLAČÍTKO)
-       ============================================================ -->
-  <header id="game-header" class="hidden w-full max-w-xl mx-auto px-2.5 pt-2 pb-1 shrink-0">
-    <div class="mc-panel px-2.5 py-2">
-      <div class="flex items-center justify-between gap-1.5">
-        <div class="flex items-center gap-1.5">
-          <div class="bg-[#18181f] border-2 border-black px-2 py-1">
-            <span id="hud-progress" class="font-pixel text-xs sm:text-sm text-[#fcee4b]">1/10</span>
-          </div>
-          <div class="flex items-center gap-1 bg-[#18181f] border-2 border-black px-2 py-1">
-            <span class="text-xs leading-none">💎</span>
-            <span id="hud-diamonds" class="font-pixel text-xs sm:text-sm text-[#4aedd9]">0</span>
-          </div>
-          <div class="flex items-center gap-1 bg-[#18181f] border-2 border-black px-2 py-1">
-            <span class="text-xs leading-none">🔥</span>
-            <span id="hud-streak" class="font-pixel text-xs sm:text-sm text-[#fcee4b]">0</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <button id="btn-sound-game" type="button" class="mc-btn mc-btn-sm px-2 text-xs" title="Zvuk">
-            <span class="sound-icon-sync">🔊</span>
-          </button>
-          <button id="btn-give-up" type="button" class="mc-btn mc-btn-sm mc-btn-red px-2.5 text-xs font-pixel">
-            🏳️ Vzdát
-          </button>
-        </div>
-      </div>
-
-      <!-- XP Progress Bar -->
-      <div class="mt-1.5">
         <div class="mc-xp-track w-full">
-          <div id="hud-xp-bar" class="mc-xp-fill" style="width: 0%;"></div>
+          <div id="game-xp-bar" class="mc-xp-fill" style="width: 0%;"></div>
           <div class="mc-xp-segments"></div>
         </div>
       </div>
     </div>
-  </header>
 
-  <main id="screen-game" class="hidden flex-1 w-full max-w-xl mx-auto px-2.5 py-1.5 overflow-y-auto no-scrollbar flex flex-col justify-between gap-2">
-    <!-- Karta s větou + blok rudy -->
-    <div class="mc-panel-dirt px-3 py-2.5 sm:p-3.5 relative">
-      <div id="retry-badge" class="hidden mb-1.5 inline-flex items-center gap-1 bg-[#18181f] border border-[#fcee4b] px-2 py-0.5 text-[11px] font-pixel text-[#fcee4b]">
-        🔁 Oprava chyby (+2 💎)
-      </div>
-      <div class="flex items-center gap-3">
-        <div id="ore-container" class="relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
-          <div id="ore-block" class="w-12 h-12 sm:w-14 sm:h-14"></div>
-          <div id="ore-reward" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
-            <span id="ore-reward-text" class="font-pixel text-base sm:text-lg text-[#4aedd9] drop-shadow-[0_2px_3px_rgba(0,0,0,1)]">+1💎</span>
+    <!-- Scrollovací obsah úlohy -->
+    <div class="flex-1 overflow-y-auto no-scrollbar px-2.5 py-2.5 sm:px-4">
+      <div class="max-w-xl mx-auto space-y-2.5 pb-2">
+        <!-- Blok rudy + věta -->
+        <div class="mc-panel-dirt p-3 flex items-center gap-3 relative overflow-hidden">
+          <div class="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 flex items-center justify-center">
+            <div id="ore-block" class="w-12 h-12 sm:w-14 sm:h-14"></div>
+            <div id="ore-particles" class="absolute inset-0 pointer-events-none"></div>
+            <div id="reward-pop" class="hidden absolute font-pixel text-sm text-[#4aedd9] drop-shadow-[0_2px_0_#000] pointer-events-none whitespace-nowrap"></div>
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-pixel uppercase text-gray-300">Urči mluvnické kategorie slovesa:</span>
+              <span id="retry-badge" class="hidden text-[10px] font-pixel bg-[#267370] text-[#a8fff5] px-1.5 py-0.5 border border-black">🔁 Oprava (+2 💎)</span>
+            </div>
+            <p id="question-sentence" class="text-base sm:text-lg font-bold text-white leading-snug"></p>
           </div>
         </div>
-        <div class="flex-1 min-w-0">
-          <p id="sentence-text" class="text-base sm:text-lg font-bold leading-snug text-white break-words"></p>
+
+        <!-- Výběr kategorií -->
+        <div class="mc-panel p-2.5 sm:p-3 space-y-2.5">
+          <!-- 1. Osoba -->
+          <div class="space-y-1">
+            <div class="text-[11px] font-pixel text-[#fcee4b]">1. Osoba</div>
+            <div class="grid grid-cols-3 gap-1.5" data-cat="osoba">
+              <button type="button" data-val="1." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">1. (já/my)</button>
+              <button type="button" data-val="2." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">2. (ty/vy)</button>
+              <button type="button" data-val="3." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">3. (on/oni)</button>
+            </div>
+          </div>
+
+          <!-- 2. Číslo -->
+          <div class="space-y-1">
+            <div class="text-[11px] font-pixel text-[#fcee4b]">2. Číslo</div>
+            <div class="grid grid-cols-2 gap-1.5" data-cat="cislo">
+              <button type="button" data-val="jednotné" class="opt-btn mc-btn text-xs sm:text-sm font-pixel">jednotné</button>
+              <button type="button" data-val="množné" class="opt-btn mc-btn text-xs sm:text-sm font-pixel">množné</button>
+            </div>
+          </div>
+
+          <!-- 3. Způsob -->
+          <div class="space-y-1">
+            <div class="text-[11px] font-pixel text-[#fcee4b]">3. Způsob</div>
+            <div class="grid grid-cols-3 gap-1.5" data-cat="zpusob">
+              <button type="button" data-val="oznamovací" class="opt-btn mc-btn text-[11px] sm:text-sm font-pixel">oznamovací</button>
+              <button type="button" data-val="rozkazovací" class="opt-btn mc-btn text-[11px] sm:text-sm font-pixel">rozkazovací</button>
+              <button type="button" data-val="podmiňovací" class="opt-btn mc-btn text-[11px] sm:text-sm font-pixel">podmiňovací</button>
+            </div>
+          </div>
+
+          <!-- 4. Čas -->
+          <div class="space-y-1">
+            <div class="text-[11px] font-pixel text-[#fcee4b]">4. Čas</div>
+            <div class="grid grid-cols-2 gap-1.5" data-cat="cas">
+              <button type="button" data-val="přítomný" class="opt-btn mc-btn text-xs sm:text-sm font-pixel">přítomný</button>
+              <button type="button" data-val="minulý" class="opt-btn mc-btn text-xs sm:text-sm font-pixel">minulý</button>
+              <button type="button" data-val="budoucí" class="opt-btn mc-btn text-xs sm:text-sm font-pixel">budoucí</button>
+              <button type="button" data-val="neurčuje se" class="opt-btn mc-btn text-xs sm:text-sm font-pixel">neurčuje se</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zpětná vazba po kontrole -->
+        <div id="feedback-box" class="hidden mc-panel p-2.5 border-2 space-y-1">
+          <div id="feedback-title" class="font-pixel text-sm"></div>
+          <p id="feedback-explanation" class="text-xs text-gray-200 leading-snug"></p>
         </div>
       </div>
     </div>
 
-    <!-- Upozornění -->
-    <div id="warning-banner" class="hidden bg-[#b82b2b] border-2 border-black px-2.5 py-1.5 text-center font-bold text-xs sm:text-sm">
-      Vyber prosím všechny 4 kategorie!
-    </div>
-
-    <!-- Zpětná vazba -->
-    <div id="feedback-box" class="hidden mc-panel px-3 py-2 text-xs sm:text-sm leading-snug">
-      <div class="flex items-center gap-1.5 font-pixel text-sm">
-        <span id="feedback-icon"></span>
-        <span id="feedback-title"></span>
-      </div>
-      <p id="feedback-explanation" class="text-gray-200 mt-0.5"></p>
-    </div>
-
-    <!-- 4 KATEGORIE TLAČÍTEK -->
-    <div class="space-y-2 flex-1 flex flex-col justify-center">
-      <!-- 1. Osoba -->
-      <div class="mc-panel p-2">
-        <div class="flex items-center justify-between mb-1 px-0.5">
-          <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">1. Osoba</span>
-          <span id="badge-osoba" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5" data-category="osoba">
-          <button type="button" class="mc-btn px-1 text-xs sm:text-sm font-bold" data-value="1.">1. osoba</button>
-          <button type="button" class="mc-btn px-1 text-xs sm:text-sm font-bold" data-value="2.">2. osoba</button>
-          <button type="button" class="mc-btn px-1 text-xs sm:text-sm font-bold" data-value="3.">3. osoba</button>
-        </div>
-      </div>
-
-      <!-- 2. Číslo -->
-      <div class="mc-panel p-2">
-        <div class="flex items-center justify-between mb-1 px-0.5">
-          <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">2. Číslo</span>
-          <span id="badge-cislo" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5" data-category="cislo">
-          <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="jednotné">Jednotné</button>
-          <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="množné">Množné</button>
-        </div>
-      </div>
-
-      <!-- 3. Způsob -->
-      <div class="mc-panel p-2">
-        <div class="flex items-center justify-between mb-1 px-0.5">
-          <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">3. Způsob</span>
-          <span id="badge-zpusob" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5" data-category="zpusob">
-          <button type="button" class="mc-btn px-1 text-[11px] sm:text-sm font-bold" data-value="oznamovací">Oznamovací</button>
-          <button type="button" class="mc-btn px-1 text-[11px] sm:text-sm font-bold" data-value="rozkazovací">Rozkazovací</button>
-          <button type="button" class="mc-btn px-1 text-[11px] sm:text-sm font-bold" data-value="podmiňovací">Podmiňovací</button>
-        </div>
-      </div>
-
-      <!-- 4. Čas -->
-      <div class="mc-panel p-2">
-        <div class="flex items-center justify-between mb-1 px-0.5">
-          <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">4. Čas</span>
-          <span id="badge-cas" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5" data-category="cas">
-          <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="minulý">Minulý</button>
-          <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="přítomný">Přítomný</button>
-          <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="budoucí">Budoucí</button>
-          <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="neurčuje se">Neurčuje se</button>
-        </div>
+    <!-- Přilepené spodní tlačítko pod palec -->
+    <div class="shrink-0 bg-[#1e1e26] border-t-[3px] border-black px-3 pt-2 safe-bottom">
+      <div class="max-w-xl mx-auto">
+        <button id="btn-game-action" type="button" disabled class="mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base">
+          ⛏️ Zkontrolovat
+        </button>
       </div>
     </div>
-  </main>
-
-  <!-- PŘILEPENÉ SPODNÍ AKČNÍ TLAČÍTKO VE HŘE -->
-  <footer id="game-action-bar" class="hidden w-full max-w-xl mx-auto px-2.5 pt-1.5 safe-bottom shrink-0 bg-[#18181f]/95 border-t-2 border-black">
-    <button id="btn-check" type="button" class="mc-btn mc-btn-green w-full min-h-[50px] font-pixel text-lg sm:text-xl tracking-wide">
-      ⛏️ VYTĚŽIT!
-    </button>
-    <button id="btn-next" type="button" class="hidden mc-btn mc-btn-gold w-full min-h-[50px] font-pixel text-lg sm:text-xl tracking-wide">
-      DALŠÍ BLOK ➡️
-    </button>
-  </footer>
+  </section>
 
   <!-- ============================================================
-       6. VÝSLEDKOVÁ OBRAZOVKA PO VÝPRAVĚ
+       OBRAZOVKA 5: SOUHRN VÝPRAVY
        ============================================================ -->
-  <main id="screen-result" class="hidden flex-1 w-full max-w-xl mx-auto px-2.5 py-3 overflow-y-auto no-scrollbar flex flex-col justify-center">
-    <div class="mc-panel p-4 sm:p-5 text-center space-y-3.5">
-      <div class="inline-block bg-[#18181f] border-2 border-black px-3 py-1">
-        <span class="font-pixel text-xs sm:text-sm text-[#17dd62]">VÝPRAVA DOKONČENA!</span>
-      </div>
+  <section id="screen-summary" class="hidden flex-1 overflow-y-auto no-scrollbar p-3 sm:p-4 safe-bottom">
+    <div class="max-w-lg mx-auto space-y-3">
+      <div class="mc-panel p-4 text-center space-y-2">
+        <div class="text-4xl" id="sum-emoji">🏆</div>
+        <h2 class="font-pixel text-xl text-[#fcee4b]">Výprava dokončena!</h2>
+        <div id="sum-pickaxe-up" class="hidden bg-[#1c3d3b] border-2 border-[#4aedd9] p-2 font-pixel text-xs text-[#a8fff5]"></div>
 
-      <div id="res-icon" class="text-5xl">💎</div>
-
-      <div>
-        <h2 id="res-title" class="font-pixel text-2xl text-[#fcee4b] drop-shadow-[2px_2px_0_#000]">Skvělá těžba!</h2>
-        <p id="res-subtitle" class="text-xs sm:text-sm text-gray-300 mt-1"></p>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2">
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[11px] text-gray-400">Získáno</div>
-          <div id="res-diamonds" class="font-pixel text-lg text-[#4aedd9]">+0 💎</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Správně</div>
+            <div id="sum-score" class="font-pixel text-base text-[#17dd62]">0 / 0</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Úspěšnost</div>
+            <div id="sum-percent" class="font-pixel text-base text-white">0 %</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Vytěženo</div>
+            <div id="sum-diamonds" class="font-pixel text-base text-[#4aedd9]">+0 💎</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Max série</div>
+            <div id="sum-streak" class="font-pixel text-base text-[#fcee4b]">0 🔥</div>
+          </div>
         </div>
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[11px] text-gray-400">Přesnost</div>
-          <div id="res-percent" class="font-pixel text-lg text-[#17dd62]">0 %</div>
-        </div>
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[11px] text-gray-400">Opravy</div>
-          <div id="res-repairs" class="font-pixel text-lg text-[#fcee4b]">0</div>
-        </div>
       </div>
 
-      <div id="res-mistakes-box" class="hidden text-left bg-[#18181f] border-2 border-black p-2.5 max-h-36 overflow-y-auto space-y-1.5">
-        <p class="font-pixel text-xs text-[#ff7070]">Chyby k zapamatování (příště se objeví častěji):</p>
-        <ul id="res-mistakes-list" class="space-y-1 text-xs text-gray-200"></ul>
+      <!-- Přehled chyb z výpravy -->
+      <div id="sum-mistakes-box" class="hidden mc-panel p-3 space-y-2">
+        <h3 class="font-pixel text-xs text-[#ff7070]">🔍 K procvičení příště:</h3>
+        <div id="sum-mistakes-list" class="space-y-1.5 text-xs"></div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-        <button id="btn-res-again" type="button" class="mc-btn mc-btn-green w-full py-2.5 font-pixel text-base">
-          🔄 Další výprava
-        </button>
-        <button id="btn-res-menu" type="button" class="mc-btn mc-btn-gold w-full py-2.5 font-pixel text-base">
-          🏠 Zpět do menu
-        </button>
+      <!-- Akce po výpravě -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button id="btn-sum-again" type="button" class="mc-btn mc-btn-green font-pixel text-sm">🔄 Další výprava</button>
+        <button id="btn-sum-lb" type="button" class="mc-btn mc-btn-gold font-pixel text-sm">🏆 Žebříček</button>
       </div>
+      <button id="btn-sum-home" type="button" class="mc-btn w-full font-pixel text-sm">🏠 Zpět na předměty</button>
     </div>
-  </main>
+  </section>
 
   <!-- ============================================================
        MODÁL: POTVRZENÍ VZDÁNÍ VÝPRAVY
@@ -768,17 +677,88 @@
   <div id="modal-giveup" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
     <div class="mc-panel w-full max-w-sm p-4 space-y-3 text-center">
       <div class="text-3xl">🏳️</div>
-      <h3 class="font-pixel text-lg text-[#fcee4b]">Vzdát výpravu?</h3>
-      <p class="text-xs sm:text-sm text-gray-300">
-        Opravdu chceš vzdát výpravu a vrátit se do menu? Diamanty z této nedokončené výpravy se neuloží.
-      </p>
+      <h3 class="font-pixel text-base text-[#fcee4b]">Vzdát výpravu?</h3>
+      <p class="text-xs text-gray-300">Postup z této nedokončené výpravy se neuloží a vrátíš se do menu.</p>
       <div class="grid grid-cols-2 gap-2 pt-1">
-        <button id="btn-giveup-cancel" type="button" class="mc-btn mc-btn-green font-pixel text-sm">
-          ⛏️ Pokračovat
+        <button id="btn-giveup-cancel" type="button" class="mc-btn mc-btn-green font-pixel text-xs">Pokračovat</button>
+        <button id="btn-giveup-confirm" type="button" class="mc-btn mc-btn-red font-pixel text-xs">Ano, vzdát</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODÁL: PODROBNÉ STATISTIKY A HISTORIE VÝPRAV
+       ============================================================ -->
+  <div id="modal-stats" class="hidden fixed inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="mc-panel w-full max-w-lg max-h-[90dvh] flex flex-col p-3.5 sm:p-4 safe-bottom space-y-3">
+      <div class="flex items-center justify-between gap-2 shrink-0">
+        <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">📊 Statistiky &amp; Historie</h2>
+        <button id="btn-close-stats" type="button" class="mc-btn mc-btn-sm mc-btn-red px-3 text-xs font-pixel">✕ Zavřít</button>
+      </div>
+
+      <!-- Přepínač záložek: Přehled vs. Historie výprav -->
+      <div class="grid grid-cols-2 gap-1.5 shrink-0">
+        <button id="tab-stats-overview" type="button" class="mc-btn mc-btn-sm mc-btn-selected text-xs font-pixel">
+          📊 Přehled
         </button>
-        <button id="btn-giveup-confirm" type="button" class="mc-btn mc-btn-red font-pixel text-sm">
-          🏳️ Vzdát
+        <button id="tab-stats-history" type="button" class="mc-btn mc-btn-sm text-xs font-pixel">
+          📜 Historie výprav
         </button>
+      </div>
+
+      <!-- ZÁLOŽKA 1: PŘEHLED STATISTIK -->
+      <div id="stats-panel-overview" class="flex-1 overflow-y-auto no-scrollbar space-y-3">
+        <!-- Postup krumpáče -->
+        <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span id="stats-pickaxe-cur" class="font-pixel text-[#4aedd9]">🪵 Dřevěný krumpáč</span>
+            <span id="stats-pickaxe-next" class="text-gray-300 text-xs">Do dalšího: 50 💎</span>
+          </div>
+          <div class="mc-xp-track w-full">
+            <div id="stats-pickaxe-bar" class="mc-xp-fill" style="width: 0%;"></div>
+            <div class="mc-xp-segments"></div>
+          </div>
+        </div>
+
+        <!-- Celkové karty -->
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Diamanty</div>
+            <div id="st-diamonds" class="font-pixel text-base text-[#4aedd9]">0 💎</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Výpravy</div>
+            <div id="st-expeditions" class="font-pixel text-base text-white">0 ⛏️</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Zodpovězeno</div>
+            <div id="st-answered" class="font-pixel text-base text-white">0 📝</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Úspěšnost</div>
+            <div id="st-accuracy" class="font-pixel text-base text-[#17dd62]">0 %</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Nejlepší série</div>
+            <div id="st-streak" class="font-pixel text-base text-[#fcee4b]">0 🔥</div>
+          </div>
+          <div class="bg-[#18181f] border-2 border-black p-2">
+            <div class="text-[10px] text-gray-400">Opravy / Chyby</div>
+            <div id="st-mistakes" class="font-pixel text-base text-[#fcee4b]">0 / 0 🎯</div>
+          </div>
+        </div>
+
+        <!-- Statistiky po předmětech -->
+        <div class="bg-[#18181f] border-2 border-black p-2.5 space-y-1.5">
+          <p class="font-pixel text-xs text-[#fcee4b]">📚 Přehled podle předmětů:</p>
+          <div id="st-subjects-list" class="space-y-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- ZÁLOŽKA 2: HISTORIE VÝPRAV A DETAIL ÚLOH -->
+      <div id="stats-panel-history" class="hidden flex-1 overflow-y-auto no-scrollbar space-y-2 min-h-[240px]">
+        <p class="text-[11px] text-gray-400 px-0.5">Zobrazuje se posledních 100 dokončených výprav. Kliknutím na výpravu zobrazíš detailní přehled všech řešených úloh:</p>
+        <div id="st-history-list" class="space-y-2"></div>
       </div>
     </div>
   </div>
@@ -844,12 +824,6 @@
         </div>
       </div>
 
-      <!-- Statistiky kategorií sloves -->
-      <div class="bg-[#18181f] border-2 border-black p-2.5 space-y-1.5">
-        <p class="font-pixel text-xs text-[#fcee4b]">📊 Úspěšnost u sloves:</p>
-        <div id="prof-cat-stats" class="grid grid-cols-2 gap-1.5 text-xs"></div>
-      </div>
-
       <!-- Změna avatara -->
       <div>
         <p class="font-pixel text-xs text-[#fcee4b] mb-1.5">Změnit Minecraft avatara:</p>
@@ -894,80 +868,16 @@
   </div>
 
   <!-- ============================================================
-       MODÁL: PODROBNÉ STATISTIKY
-       ============================================================ -->
-  <div id="modal-stats" class="hidden fixed inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="mc-panel w-full max-w-lg max-h-[90dvh] flex flex-col p-3.5 sm:p-4 safe-bottom overflow-y-auto no-scrollbar space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">📊 Podrobné statistiky</h2>
-        <button id="btn-close-stats" type="button" class="mc-btn mc-btn-sm mc-btn-red px-3 text-xs font-pixel">✕ Zavřít</button>
-      </div>
-
-      <!-- Postup krumpáče -->
-      <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-        <div class="flex items-center justify-between text-xs sm:text-sm">
-          <span id="stats-pickaxe-cur" class="font-pixel text-[#4aedd9]">🪵 Dřevěný krumpáč</span>
-          <span id="stats-pickaxe-next" class="text-gray-300 text-xs">Do dalšího: 50 💎</span>
-        </div>
-        <div class="mc-xp-track w-full">
-          <div id="stats-pickaxe-bar" class="mc-xp-fill" style="width: 0%;"></div>
-          <div class="mc-xp-segments"></div>
-        </div>
-      </div>
-
-      <!-- Celkové karty -->
-      <div class="grid grid-cols-3 gap-1.5 text-center">
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[10px] text-gray-400">Diamanty</div>
-          <div id="st-diamonds" class="font-pixel text-base text-[#4aedd9]">0 💎</div>
-        </div>
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[10px] text-gray-400">Výpravy</div>
-          <div id="st-expeditions" class="font-pixel text-base text-white">0 ⛏️</div>
-        </div>
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[10px] text-gray-400">Zodpovězeno</div>
-          <div id="st-answered" class="font-pixel text-base text-white">0 📝</div>
-        </div>
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[10px] text-gray-400">Úspěšnost</div>
-          <div id="st-accuracy" class="font-pixel text-base text-[#17dd62]">0 %</div>
-        </div>
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[10px] text-gray-400">Nejlepší série</div>
-          <div id="st-streak" class="font-pixel text-base text-[#fcee4b]">0 🔥</div>
-        </div>
-        <div class="bg-[#18181f] border-2 border-black p-2">
-          <div class="text-[10px] text-gray-400">Opravy / Chyby</div>
-          <div id="st-mistakes" class="font-pixel text-base text-[#fcee4b]">0 / 0 🎯</div>
-        </div>
-      </div>
-
-      <!-- Statistiky po předmětech -->
-      <div class="bg-[#18181f] border-2 border-black p-2.5 space-y-1.5">
-        <p class="font-pixel text-xs text-[#fcee4b]">📚 Přehled podle předmětů:</p>
-        <div id="st-subjects-list" class="space-y-1 text-xs"></div>
-      </div>
-
-      <!-- Detail ČJ: kategorie sloves -->
-      <div class="bg-[#18181f] border-2 border-black p-2.5 space-y-2">
-        <p class="font-pixel text-xs text-[#fcee4b]">📖 Český jazyk – detail sloves:</p>
-        <div id="st-verbs-list" class="space-y-2 text-xs"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================
        MODÁL: NÁVOD / CHANGELOG / O APLIKACI
        ============================================================ -->
   <div id="modal-info" class="hidden fixed inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="mc-panel w-full max-w-lg max-h-[88dvh] flex flex-col p-4 safe-bottom space-y-3">
-      <div class="flex items-center justify-between gap-2 border-b-2 border-black pb-2">
+    <div class="mc-panel w-full max-w-lg max-h-[88dvh] flex flex-col p-4 safe-bottom gap-3">
+      <div class="shrink-0 flex items-center justify-between gap-2 border-b-2 border-black pb-2">
         <h2 id="info-modal-title" class="font-pixel text-base sm:text-lg text-[#fcee4b]">Informace</h2>
         <button id="btn-close-info-x" type="button" class="mc-btn mc-btn-sm mc-btn-red px-2.5 text-xs font-pixel">✕</button>
       </div>
-      <div id="info-modal-body" class="flex-1 overflow-y-auto no-scrollbar text-xs sm:text-sm text-gray-200 space-y-2.5 leading-relaxed"></div>
-      <button id="btn-close-info-back" type="button" class="mc-btn mc-btn-gold w-full font-pixel text-sm">
+      <div id="info-modal-body" class="flex-1 min-h-0 overflow-y-auto no-scrollbar text-xs sm:text-sm text-gray-200 leading-relaxed space-y-2.5"></div>
+      <button id="btn-close-info-back" type="button" class="shrink-0 mc-btn w-full font-pixel text-sm">
         ⬅️ Zpět
       </button>
     </div>
@@ -1016,8 +926,8 @@
           'SSSSSSSS',
           'SWBSSBWS',
           'SSSPPPSS',
-          'SSBBBBSS',
-          'SSBBBBSS'
+          'SSDDDDSS',
+          'SSDDDDSS'
         ],
         palette: { H: '#3b2516', S: '#d9a482', W: '#ffffff', B: '#3b51a3', P: '#9e6b52', D: '#4d301d' }
       },
@@ -1097,9 +1007,6 @@
         palette: { P: '#f09ba8', L: '#f7b7c1', B: '#111111', W: '#ffffff', S: '#f7b2be', D: '#a34d5b' }
       }
     ];
-    // Jemná oprava barvy vousů u Steva
-    AVATARS[0].grid[6] = 'SSDDDDSS';
-    AVATARS[0].grid[7] = 'SSDDDDSS';
 
     function renderAvatarSvg(avatarId, extraClass = 'w-full h-full') {
       const av = AVATARS.find((a) => a.id === avatarId) || AVATARS[0];
@@ -1115,7 +1022,7 @@
     }
 
     /* ------------------------------------------------------------
-       3. ÚROVNĚ KRUMPÁČE A RUDY
+       3. ÚROVNĚ KRUMPÁČE, PŘEDMĚTY A RUDY
        ------------------------------------------------------------ */
     const PICKAXES = [
       { min: 0, icon: '🪵', name: 'Dřevěný krumpáč' },
@@ -1124,6 +1031,15 @@
       { min: 300, icon: '🥇', name: 'Zlatý krumpáč' },
       { min: 500, icon: '💎', name: 'Diamantový krumpáč' },
       { min: 750, icon: '🌌', name: 'Netheritový krumpáč' }
+    ];
+
+    const SUBJECTS_META = [
+      { key: 'cj', icon: '📖', name: 'Český jazyk', active: true },
+      { key: 'ma', icon: '➗', name: 'Matematika', active: false },
+      { key: 'aj', icon: '🇬🇧', name: 'Angličtina', active: false },
+      { key: 'pr', icon: '🌿', name: 'Přírodověda', active: false },
+      { key: 'vl', icon: '🏰', name: 'Vlastivěda', active: false },
+      { key: 'inf', icon: '💻', name: 'Informatika', active: false }
     ];
 
     function getPickaxe(diamonds) {
@@ -1338,994 +1254,1190 @@
     ];
 
     /* ------------------------------------------------------------
-       6. POMOCNÉ FUNKCE (HASH PINU, NORMALIZACE, LOKÁLNÍ ÚLOŽIŠTĚ)
+       6. POMOCNÉ FUNKCE (ESCAPING, HASH PINU, LOKÁLNÍ ÚLOŽIŠTĚ)
        ------------------------------------------------------------ */
     const LS_PROFILES_KEY = 'schoolcraft_profiles_v1';
     const LS_ACTIVE_KEY = 'schoolcraft_active_id_v1';
+    const MAX_HISTORY_ITEMS = 100;
 
-    function normalizePlayerId(name) {
-      return name
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function slugifyName(name) {
+      return String(name || '')
         .trim()
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9_-]/g, '_')
-        .replace(/_+/g, '_')
-        .slice(0, 32);
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 24);
     }
 
-    async function sha256Hex(str) {
-      if (window.crypto && window.crypto.subtle) {
-        const buf = new TextEncoder().encode(str);
-        const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
-        return Array.from(new Uint8Array(hashBuf))
-          .map((b) => b.toString(16).padStart(2, '0'))
-          .join('');
-      }
-      // Deterministický 64-znakový fallback pro non-HTTPS lokální testování
-      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-      for (let i = 0; i < str.length; i++) {
-        const ch = str.charCodeAt(i);
+    function fallbackHash64(input) {
+      // Deterministický 64znakový hex hash pro případ běhu mimo HTTPS (file://)
+      let h1 = 0xdeadbeef ^ input.length;
+      let h2 = 0x41c6ce57 ^ input.length;
+      let h3 = 0x9e3779b9 ^ input.length;
+      let h4 = 0x85ebca6b ^ input.length;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
         h1 = Math.imul(h1 ^ ch, 2654435761);
         h2 = Math.imul(h2 ^ ch, 1597334677);
+        h3 = Math.imul(h3 ^ ch, 2246822519);
+        h4 = Math.imul(h4 ^ ch, 3266489917);
       }
-      const part = ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
-      return (part + part + part + part).slice(0, 64);
+      const parts = [h1, h2, h3, h4, h1 ^ h3, h2 ^ h4, h1 + h2, h3 + h4];
+      return parts.map((n) => (n >>> 0).toString(16).padStart(8, '0')).join('');
     }
 
-    function createEmptyProfile(id, name, pinHash, avatar = 'steve', grade = '5') {
+    async function sha256Hex(text) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(text);
+          const buf = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(buf))
+            .map((b) => b.toString(16).padStart(2, '0'))
+            .join('');
+        }
+      } catch (e) {}
+      return fallbackHash64(text);
+    }
+
+    async function hashPin(slug, pin) {
+      return sha256Hex(`schoolcraft_v1:${slug}:${pin}`);
+    }
+
+    async function getCompatiblePinHashes(slug, pin) {
+      const variants = [
+        `schoolcraft_v1:${slug}:${pin}`,
+        `${slug}:${pin}`,
+        `${slug}|${pin}|schoolcraft_v1`,
+        `schoolcraft:${slug}:${pin}`,
+        `skolacraft:${slug}:${pin}`,
+        `slovesocraft:${slug}:${pin}`,
+        `${pin}`
+      ];
+      const hashes = new Set();
+      for (const v of variants) {
+        hashes.add(await sha256Hex(v));
+        hashes.add(fallbackHash64(v));
+      }
+      return Array.from(hashes);
+    }
+
+    function createEmptySubjectDiamonds() {
+      return { cj: 0, ma: 0, aj: 0, pr: 0, vl: 0, inf: 0 };
+    }
+
+    function createEmptySubjectStats() {
+      const out = {};
+      for (const s of SUBJECTS_META) {
+        out[s.key] = { answered: 0, correct: 0, expeditions: 0 };
+      }
+      return out;
+    }
+
+    function createEmptyProfile(id, name, avatar, grade, pinHash) {
       return {
         id,
         name,
+        avatar: avatar || 'steve',
+        grade: Number(grade) || 5,
         pinHash,
-        avatar,
-        grade,
         diamonds: 0,
-        subjectDiamonds: { cj: 0, ma: 0, aj: 0, pr: 0, vl: 0, inf: 0 },
-        xp: 0,
+        answered: 0,
+        correct: 0,
+        expeditions: 0,
         bestStreak: 0,
-        roundsPlayed: 0,
+        repairedMistakes: 0,
+        subjectDiamonds: createEmptySubjectDiamonds(),
+        subjectStats: createEmptySubjectStats(),
         mistakes: {},
-        categoryStats: {
-          osoba: { ok: 0, total: 0 },
-          cislo: { ok: 0, total: 0 },
-          zpusob: { ok: 0, total: 0 },
-          cas: { ok: 0, total: 0 }
-        },
-        stats: {
-          expeditions: 0,
-          totalAnswered: 0,
-          totalCorrect: 0,
-          repairedMistakes: 0,
-          subjectStats: {
-            cj: { answered: 0, correct: 0 },
-            ma: { answered: 0, correct: 0 },
-            aj: { answered: 0, correct: 0 },
-            pr: { answered: 0, correct: 0 },
-            vl: { answered: 0, correct: 0 },
-            inf: { answered: 0, correct: 0 }
-          },
-          verbTypes: {
-            pritomny: { ok: 0, total: 0 },
-            minuly: { ok: 0, total: 0 },
-            budouci: { ok: 0, total: 0 },
-            rozkazovaci: { ok: 0, total: 0 },
-            podminovaci: { ok: 0, total: 0 }
-          }
-        },
-        updatedAt: Date.now()
+        history: []
       };
     }
 
-    function ensureProfileShape(p, id) {
-      const base = createEmptyProfile(id || p.id, p.name || 'Hráč', p.pinHash || '', p.avatar || 'steve', p.grade || '5');
-      const merged = { ...base, ...p, id: id || p.id };
-      if (!merged.subjectDiamonds) {
-        merged.subjectDiamonds = { cj: merged.diamonds || 0, ma: 0, aj: 0, pr: 0, vl: 0, inf: 0 };
-      } else {
-        merged.subjectDiamonds = { cj: 0, ma: 0, aj: 0, pr: 0, vl: 0, inf: 0, ...merged.subjectDiamonds };
+    function normalizeProfile(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const base = createEmptyProfile(
+        raw.id || slugifyName(raw.name || 'hrac'),
+        raw.name || 'Hráč',
+        raw.avatar || 'steve',
+        raw.grade || 5,
+        raw.pinHash || ''
+      );
+      const sd = createEmptySubjectDiamonds();
+      if (raw.subjectDiamonds && typeof raw.subjectDiamonds === 'object') {
+        for (const s of SUBJECTS_META) {
+          sd[s.key] = Number(raw.subjectDiamonds[s.key]) || 0;
+        }
+      } else if (Number(raw.diamonds) > 0) {
+        sd.cj = Number(raw.diamonds) || 0;
       }
-      if (!merged.mistakes) merged.mistakes = {};
-      if (!merged.categoryStats) merged.categoryStats = base.categoryStats;
-      merged.stats = {
-        ...base.stats,
-        ...(merged.stats || {}),
-        expeditions: merged.stats?.expeditions ?? merged.roundsPlayed ?? 0,
-        subjectStats: { ...base.stats.subjectStats, ...(merged.stats?.subjectStats || {}) },
-        verbTypes: { ...base.stats.verbTypes, ...(merged.stats?.verbTypes || {}) }
+
+      const ss = createEmptySubjectStats();
+      if (raw.subjectStats && typeof raw.subjectStats === 'object') {
+        for (const s of SUBJECTS_META) {
+          const item = raw.subjectStats[s.key];
+          if (item && typeof item === 'object') {
+            ss[s.key] = {
+              answered: Number(item.answered) || 0,
+              correct: Number(item.correct) || 0,
+              expeditions: Number(item.expeditions) || 0
+            };
+          }
+        }
+      }
+
+      return {
+        ...base,
+        diamonds: Number(raw.diamonds) || 0,
+        answered: Number(raw.answered) || 0,
+        correct: Number(raw.correct) || 0,
+        expeditions: Number(raw.expeditions) || 0,
+        bestStreak: Number(raw.bestStreak) || 0,
+        repairedMistakes: Number(raw.repairedMistakes) || 0,
+        subjectDiamonds: sd,
+        subjectStats: ss,
+        mistakes: raw.mistakes && typeof raw.mistakes === 'object' ? { ...raw.mistakes } : {},
+        history: Array.isArray(raw.history) ? raw.history.slice(0, MAX_HISTORY_ITEMS) : []
       };
-      return merged;
     }
 
-    function getLocalProfiles() {
+    function loadLocalProfiles() {
       try {
-        return JSON.parse(localStorage.getItem(LS_PROFILES_KEY) || '{}');
-      } catch (e) { return {}; }
+        const raw = localStorage.getItem(LS_PROFILES_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        const result = {};
+        for (const [k, v] of Object.entries(parsed)) {
+          const norm = normalizeProfile(v);
+          if (norm) result[k] = norm;
+        }
+        return result;
+      } catch (e) {
+        return {};
+      }
     }
 
-    function saveLocalProfile(profile) {
+    function saveLocalProfiles(map) {
       try {
-        const all = getLocalProfiles();
-        all[profile.id] = profile;
-        localStorage.setItem(LS_PROFILES_KEY, JSON.stringify(all));
-        localStorage.setItem(LS_ACTIVE_KEY, profile.id);
+        localStorage.setItem(LS_PROFILES_KEY, JSON.stringify(map));
       } catch (e) {}
     }
 
-    function escapeHtml(text) {
-      const d = document.createElement('div');
-      d.textContent = text;
-      return d.innerHTML;
-    }
-
-    function formatSentence(veta) {
-      return escapeHtml(veta).replace(/\*\*(.+?)\*\*/g, '<span class="verb-highlight">$1</span>');
+    function upsertLocalProfile(profile) {
+      const map = loadLocalProfiles();
+      map[profile.id] = profile;
+      saveLocalProfiles(map);
     }
 
     /* ------------------------------------------------------------
-       7. STAV APLIKACE A SYNCHRONIZACE S FIREBASE
+       7. FIREBASE SYNCHRONIZACE
        ------------------------------------------------------------ */
-    const CATEGORIES = ['osoba', 'cislo', 'zpusob', 'cas'];
+    let isCloudOnline = Boolean(db);
 
-    const appState = {
-      profile: null,
-      regAvatar: 'steve',
-      selectedTask: null,
-      expeditionLen: null,
-      lbTab: 'total',
-      lbCache: [],
-      game: {
-        questions: [],
-        index: 0,
-        selection: { osoba: null, cislo: null, zpusob: null, cas: null },
-        isChecked: false,
-        earnedDiamonds: 0,
-        correctCount: 0,
-        repairedCount: 0,
-        streak: 0,
-        maxStreak: 0,
-        mistakesInRound: []
+    function setSyncStatus(online) {
+      isCloudOnline = online;
+      const dot = document.getElementById('sync-dot');
+      if (dot) {
+        dot.textContent = online ? '☁️' : '📴';
+        dot.title = online ? 'Synchronizováno s cloudem' : 'Offline režim (uloženo v prohlížeči)';
       }
-    };
+    }
+
+    async function fetchCloudProfile(id) {
+      if (!db) return null;
+      try {
+        const snap = await getDoc(doc(db, 'players', id));
+        setSyncStatus(true);
+        if (snap.exists()) {
+          return normalizeProfile({ id, ...snap.data() });
+        }
+        return null;
+      } catch (e) {
+        console.warn('Cloud fetch error:', e);
+        setSyncStatus(false);
+        return null;
+      }
+    }
 
     async function syncProfileToCloud(profile) {
-      saveLocalProfile(profile);
-      const syncDot = document.getElementById('sync-dot');
-      if (!db || !navigator.onLine) {
-        if (syncDot) syncDot.textContent = '📴';
+      upsertLocalProfile(profile);
+      if (!db) {
+        setSyncStatus(false);
         return false;
       }
       try {
-        profile.updatedAt = Date.now();
-        const pickaxe = getPickaxe(profile.diamonds);
-        await setDoc(doc(db, 'players', profile.id), {
+        const playerPayload = {
           name: profile.name,
+          avatar: profile.avatar,
+          grade: profile.grade,
           pinHash: profile.pinHash,
-          avatar: profile.avatar,
-          grade: profile.grade || '5',
           diamonds: profile.diamonds,
-          subjectDiamonds: profile.subjectDiamonds,
-          xp: profile.xp,
+          answered: profile.answered,
+          correct: profile.correct,
+          expeditions: profile.expeditions,
           bestStreak: profile.bestStreak,
-          roundsPlayed: profile.roundsPlayed,
+          repairedMistakes: profile.repairedMistakes,
+          subjectDiamonds: profile.subjectDiamonds,
+          subjectStats: profile.subjectStats,
           mistakes: profile.mistakes,
-          categoryStats: profile.categoryStats,
-          stats: profile.stats,
-          updatedAt: profile.updatedAt
-        });
-        await setDoc(doc(db, 'leaderboard', profile.id), {
+          history: (profile.history || []).slice(0, MAX_HISTORY_ITEMS),
+          updatedAt: Date.now()
+        };
+
+        const lbPayload = {
           name: profile.name,
           avatar: profile.avatar,
-          grade: profile.grade || '5',
+          grade: profile.grade,
           diamonds: profile.diamonds,
-          subjectDiamonds: profile.subjectDiamonds,
           bestStreak: profile.bestStreak,
-          pickaxeLevel: `${pickaxe.icon} ${pickaxe.name}`,
-          updatedAt: profile.updatedAt
-        });
-        if (syncDot) syncDot.textContent = '☁️';
+          subjectDiamonds: profile.subjectDiamonds,
+          updatedAt: Date.now()
+        };
+
+        await Promise.all([
+          setDoc(doc(db, 'players', profile.id), playerPayload, { merge: true }),
+          setDoc(doc(db, 'leaderboard', profile.id), lbPayload, { merge: true })
+        ]);
+        setSyncStatus(true);
         return true;
-      } catch (err) {
-        console.warn('Cloud sync error:', err);
-        if (syncDot) syncDot.textContent = '⚠️';
+      } catch (e) {
+        console.warn('Cloud sync error:', e);
+        setSyncStatus(false);
         return false;
       }
     }
 
-    window.addEventListener('online', () => {
-      if (appState.profile) syncProfileToCloud(appState.profile);
-    });
-
     /* ------------------------------------------------------------
-       8. PŘEPÍNÁNÍ OBRAZOVEK A AKTUALIZACE UI
+       8. STAV APLIKACE A NAVIGACE MEZI OBRAZOVKAMI
        ------------------------------------------------------------ */
+    let currentProfile = null;
+    let selectedRegAvatar = 'steve';
+    let selectedExpeditionLen = null;
+    let lbActiveTab = 'total';
+    let lbCache = [];
+
+    let gameState = null;
+
+    const SCREENS = {
+      auth: document.getElementById('screen-auth'),
+      subjects: document.getElementById('screen-subjects'),
+      cj: document.getElementById('screen-cj'),
+      game: document.getElementById('screen-game'),
+      summary: document.getElementById('screen-summary')
+    };
+
     function showScreen(name) {
-      const screens = ['screen-auth', 'screen-subjects', 'screen-cj', 'screen-game', 'screen-result'];
-      screens.forEach((id) => document.getElementById(id).classList.add('hidden'));
-
-      document.getElementById('menu-header').classList.toggle('hidden', !(name === 'subjects' || name === 'cj'));
-      document.getElementById('game-header').classList.toggle('hidden', name !== 'game');
-      document.getElementById('game-action-bar').classList.toggle('hidden', name !== 'game');
-
-      document.getElementById(`screen-${name}`).classList.remove('hidden');
-
-      if (name === 'subjects' || name === 'cj') updateMenuUI();
+      Object.entries(SCREENS).forEach(([k, el]) => {
+        if (!el) return;
+        el.classList.toggle('hidden', k !== name);
+      });
+      const menuHeader = document.getElementById('menu-header');
+      const showHeader = Boolean(currentProfile) && (name === 'subjects' || name === 'cj' || name === 'summary');
+      menuHeader.classList.toggle('hidden', !showHeader);
+      if (showHeader) updateHeaderUI();
     }
 
-    function updateMenuUI() {
-      const p = appState.profile;
-      if (!p) return;
+    function updateHeaderUI() {
+      if (!currentProfile) return;
+      const p = currentProfile;
       const pick = getPickaxe(p.diamonds);
-      document.getElementById('bar-avatar').innerHTML = renderAvatarSvg(p.avatar);
-      document.getElementById('bar-name').textContent = p.name;
-      document.getElementById('bar-grade').textContent = `${p.grade || '5'}. třída`;
-      document.getElementById('bar-diamonds').textContent = p.diamonds;
-      document.getElementById('home-pickaxe-badge').textContent = `${pick.icon} ${pick.name.replace(' krumpáč', '')}`;
-      document.getElementById('sub-cj-diamonds').textContent = p.subjectDiamonds?.cj ?? p.diamonds;
+      document.getElementById('hdr-avatar').innerHTML = renderAvatarSvg(p.avatar);
+      document.getElementById('hdr-name').textContent = p.name;
+      document.getElementById('hdr-diamonds').textContent = `${p.diamonds} 💎`;
+      document.getElementById('hdr-pickaxe').textContent = `${pick.icon} ${pick.name.replace(' krumpáč', '')}`;
+      document.getElementById('subjects-grade-label').textContent = `${p.grade}. třídu`;
+    }
 
-      const mistakeIds = Object.keys(p.mistakes || {}).filter((k) => p.mistakes[k] > 0);
-      const mBox = document.getElementById('cj-mistakes-info');
-      if (mistakeIds.length > 0) {
-        document.getElementById('cj-mistakes-count').textContent = mistakeIds.length;
-        mBox.classList.remove('hidden');
-      } else {
-        mBox.classList.add('hidden');
-      }
+    function updateSoundIcons() {
+      document.querySelectorAll('.sound-icon-sync').forEach((btn) => {
+        btn.textContent = SoundFX.enabled ? '🔊' : '🔇';
+      });
     }
 
     /* ------------------------------------------------------------
        9. PŘIHLÁŠENÍ A REGISTRACE
        ------------------------------------------------------------ */
     function showAuthMsg(text, isError = true) {
-      const el = document.getElementById('auth-msg');
-      el.textContent = text;
-      el.classList.remove('hidden', 'bg-[#b82b2b]', 'bg-[#169c49]');
-      el.classList.add(isError ? 'bg-[#b82b2b]' : 'bg-[#169c49]', 'text-white');
+      const box = document.getElementById('auth-msg');
+      if (!text) {
+        box.classList.add('hidden');
+        box.textContent = '';
+        return;
+      }
+      box.textContent = text;
+      box.classList.remove('hidden');
+      box.style.backgroundColor = isError ? '#3b1515' : '#163824';
+      box.style.color = isError ? '#ff9494' : '#8bffb4';
     }
 
-    function renderAvatarPicker(containerId, selectedId, onSelect) {
-      const box = document.getElementById(containerId);
-      box.innerHTML = '';
+    function switchAuthTab(mode) {
+      SoundFX.click();
+      showAuthMsg('');
+      const isLogin = mode === 'login';
+      document.getElementById('tab-auth-login').classList.toggle('mc-btn-selected', isLogin);
+      document.getElementById('tab-auth-register').classList.toggle('mc-btn-selected', !isLogin);
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+    }
+
+    function renderAvatarGrid(containerId, activeId, onPick) {
+      const grid = document.getElementById(containerId);
+      grid.innerHTML = '';
       AVATARS.forEach((av) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `p-1 border-2 bg-[#18181f] transition ${av.id === selectedId ? 'border-[#4aedd9] scale-105' : 'border-black opacity-75'}`;
         btn.title = av.label;
-        btn.innerHTML = renderAvatarSvg(av.id, 'w-full aspect-square');
+        btn.className = `p-1 border-2 ${av.id === activeId ? 'border-[#4aedd9] bg-[#267370]' : 'border-black bg-[#121218]'} hover:brightness-110 transition`;
+        btn.innerHTML = renderAvatarSvg(av.id, 'w-full h-auto block');
         btn.addEventListener('click', () => {
           SoundFX.click();
-          onSelect(av.id);
-          renderAvatarPicker(containerId, av.id, onSelect);
+          onPick(av.id);
         });
-        box.appendChild(btn);
+        grid.appendChild(btn);
       });
     }
 
-    function renderLocalProfiles() {
-      const profiles = Object.values(getLocalProfiles());
+    function renderLocalProfilesList() {
+      const map = loadLocalProfiles();
+      const list = Object.values(map);
       const box = document.getElementById('local-profiles-box');
-      const list = document.getElementById('local-profiles-list');
-      if (profiles.length === 0) {
+      const container = document.getElementById('local-profiles-list');
+      if (!list.length) {
         box.classList.add('hidden');
         return;
       }
       box.classList.remove('hidden');
-      list.innerHTML = '';
-      profiles.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 4).forEach((prof) => {
+      container.innerHTML = '';
+      list.forEach((prof) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'mc-btn mc-btn-sm w-full px-2.5 py-1.5 justify-between text-xs';
-        btn.innerHTML = `
-          <span class="flex items-center gap-2 min-w-0">
-            <span class="w-6 h-6 border border-black shrink-0 inline-block">${renderAvatarSvg(prof.avatar)}</span>
-            <span class="font-pixel truncate">${escapeHtml(prof.name)}</span>
-          </span>
-          <span class="font-pixel text-[#4aedd9] shrink-0">💎 ${prof.diamonds || 0}</span>
-        `;
-        btn.addEventListener('click', async () => {
+        btn.className = 'mc-btn mc-btn-sm px-2 gap-1.5 text-xs';
+        btn.innerHTML = `<span class="w-4 h-4 inline-block">${renderAvatarSvg(prof.avatar)}</span><span class="font-pixel">${escapeHtml(prof.name)}</span>`;
+        btn.addEventListener('click', () => {
           SoundFX.click();
-          appState.profile = ensureProfileShape(prof, prof.id);
-          localStorage.setItem(LS_ACTIVE_KEY, prof.id);
-          showScreen('subjects');
-          // Na pozadí zkusíme stáhnout novější stav z cloudu
-          if (db && navigator.onLine) {
-            try {
-              const snap = await getDoc(doc(db, 'players', prof.id));
-              if (snap.exists()) {
-                const cloud = ensureProfileShape(snap.data(), prof.id);
-                if ((cloud.updatedAt || 0) > (appState.profile.updatedAt || 0)) {
-                  appState.profile = cloud;
-                  saveLocalProfile(cloud);
-                  updateMenuUI();
-                } else {
-                  syncProfileToCloud(appState.profile);
-                }
-              }
-            } catch (e) {}
-          }
+          switchAuthTab('login');
+          document.getElementById('login-name').value = prof.name;
+          document.getElementById('login-pin').focus();
         });
-        list.appendChild(btn);
+        container.appendChild(btn);
       });
     }
 
-    document.getElementById('tab-register').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('tab-register').classList.add('mc-btn-selected');
-      document.getElementById('tab-login').classList.remove('mc-btn-selected');
-      document.getElementById('form-register').classList.remove('hidden');
-      document.getElementById('form-login').classList.add('hidden');
-      document.getElementById('auth-msg').classList.add('hidden');
-    });
-
-    document.getElementById('tab-login').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('tab-login').classList.add('mc-btn-selected');
-      document.getElementById('tab-register').classList.remove('mc-btn-selected');
-      document.getElementById('form-login').classList.remove('hidden');
-      document.getElementById('form-register').classList.add('hidden');
-      document.getElementById('auth-msg').classList.add('hidden');
-    });
-
-    document.getElementById('form-register').addEventListener('submit', async (e) => {
+    async function handleLogin(e) {
       e.preventDefault();
-      SoundFX.click();
-      const name = document.getElementById('reg-name').value.trim();
-      const pin = document.getElementById('reg-pin').value.trim();
-      const grade = document.getElementById('reg-grade').value;
+      showAuthMsg('');
+      const nameInput = document.getElementById('login-name').value.trim();
+      const pinInput = document.getElementById('login-pin').value.trim();
+      const slug = slugifyName(nameInput);
 
-      if (name.length < 1 || name.length > 24) return showAuthMsg('Přezdívka musí mít 1 až 24 znaků.');
-      if (!/^\d{4}$/.test(pin)) return showAuthMsg('PIN musí obsahovat přesně 4 číslice.');
-
-      const playerId = normalizePlayerId(name);
-      if (!playerId) return showAuthMsg('Zadej prosím platnou přezdívku.');
-
-      const btn = document.getElementById('btn-register-submit');
-      btn.disabled = true;
-      btn.textContent = '⏳ Vytvářím účet...';
-
-      try {
-        if (db && navigator.onLine) {
-          const existing = await getDoc(doc(db, 'players', playerId));
-          if (existing.exists()) {
-            btn.disabled = false;
-            btn.textContent = '⛏️ Vytvořit účet a hrát';
-            return showAuthMsg('Tato přezdívka už existuje. Přihlas se nebo zvol jinou.');
-          }
-        }
-        const pinHash = await sha256Hex(pin);
-        const profile = createEmptyProfile(playerId, name, pinHash, appState.regAvatar, grade);
-        appState.profile = profile;
-        await syncProfileToCloud(profile);
-        SoundFX.levelUp();
-        showScreen('subjects');
-      } catch (err) {
-        showAuthMsg('Chyba při vytváření účtu. Zkus to prosím znovu.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '⛏️ Vytvořit účet a hrát';
+      if (!slug) {
+        showAuthMsg('Zadej platnou přezdívku.');
+        return;
       }
-    });
-
-    document.getElementById('form-login').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      SoundFX.click();
-      const name = document.getElementById('login-name').value.trim();
-      const pin = document.getElementById('login-pin').value.trim();
-
-      if (!name || !/^\d{4}$/.test(pin)) return showAuthMsg('Zadej přezdívku a 4místný PIN.');
-      const playerId = normalizePlayerId(name);
-      const pinHash = await sha256Hex(pin);
+      if (!/^\d{4}$/.test(pinInput)) {
+        showAuthMsg('PIN musí mít přesně 4 číslice.');
+        return;
+      }
 
       const btn = document.getElementById('btn-login-submit');
       btn.disabled = true;
       btn.textContent = '⏳ Ověřuji...';
 
       try {
-        let found = null;
-        if (db && navigator.onLine) {
-          const snap = await getDoc(doc(db, 'players', playerId));
-          if (snap.exists()) found = ensureProfileShape(snap.data(), playerId);
-        }
+        const primaryHash = await hashPin(slug, pinInput);
+        const compatibleHashes = await getCompatiblePinHashes(slug, pinInput);
+
+        const cloudProf = await fetchCloudProfile(slug);
+        const localMap = loadLocalProfiles();
+        const localProf = localMap[slug] || null;
+        const found = cloudProf || localProf;
+
         if (!found) {
-          const locals = getLocalProfiles();
-          if (locals[playerId]) found = ensureProfileShape(locals[playerId], playerId);
+          showAuthMsg('Účet s touto přezdívkou neexistuje. Založ si nový účet.');
+          return;
         }
-        if (!found) {
-          return showAuthMsg('Hráč s touto přezdívkou nebyl nalezen.');
-        }
-        if (found.pinHash !== pinHash) {
+
+        if (!compatibleHashes.includes(found.pinHash)) {
+          showAuthMsg('Špatný 4místný PIN. Zkus to znovu.');
           SoundFX.error();
-          return showAuthMsg('Nesprávný 4místný PIN.');
+          return;
         }
-        appState.profile = found;
-        saveLocalProfile(found);
+
+        // Pokud měl účet starší formát hashe, plynule ho převedeme na aktuální
+        if (found.pinHash !== primaryHash) {
+          found.pinHash = primaryHash;
+        }
+
+        // Sloučení s lokálním profilem, pokud má víc diamantů (offline hraní)
+        if (localProf && cloudProf && localProf.diamonds > cloudProf.diamonds) {
+          currentProfile = { ...localProf, pinHash: primaryHash };
+        } else {
+          currentProfile = found;
+        }
+
+        localStorage.setItem(LS_ACTIVE_KEY, currentProfile.id);
+        await syncProfileToCloud(currentProfile);
         SoundFX.success();
+        document.getElementById('login-pin').value = '';
         showScreen('subjects');
-      } catch (err) {
-        showAuthMsg('Nepodařilo se přihlásit. Zkontroluj připojení.');
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔑 Přihlásit se';
-      }
-    });
-
-    /* ------------------------------------------------------------
-       10. VÝBĚR ÚLOHY, VÝPRAVY A VÁŽENÝ NÁHODNÝ VÝBĚR OTÁZEK
-       ------------------------------------------------------------ */
-    function resetCjSelection() {
-      appState.selectedTask = null;
-      appState.expeditionLen = null;
-      document.getElementById('expedition-panel').classList.add('hidden');
-      document.getElementById('btn-start-expedition').disabled = true;
-      const taskBtn = document.getElementById('btn-task-slovesa');
-      taskBtn.classList.remove('border-[#4aedd9]');
-      document.getElementById('task-slovesa-check').textContent = 'Vybrat';
-      document.getElementById('task-slovesa-check').className = 'text-xs font-pixel bg-[#18181f] border border-black px-2 py-1 text-gray-300 shrink-0';
-      document.querySelectorAll('#expedition-selector button').forEach((b) => b.classList.remove('mc-btn-selected'));
-    }
-
-    document.getElementById('btn-subject-cj').addEventListener('click', () => {
-      SoundFX.click();
-      resetCjSelection();
-      showScreen('cj');
-    });
-
-    document.getElementById('btn-back-subjects').addEventListener('click', () => {
-      SoundFX.click();
-      showScreen('subjects');
-    });
-
-    document.getElementById('btn-task-slovesa').addEventListener('click', () => {
-      SoundFX.click();
-      appState.selectedTask = 'slovesa';
-      const taskBtn = document.getElementById('btn-task-slovesa');
-      taskBtn.classList.add('border-[#4aedd9]');
-      const badge = document.getElementById('task-slovesa-check');
-      badge.textContent = '✔ Vybráno';
-      badge.className = 'text-xs font-pixel bg-[#169c49] border border-black px-2 py-1 text-white shrink-0';
-      document.getElementById('expedition-panel').classList.remove('hidden');
-    });
-
-    document.querySelectorAll('#expedition-selector button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        SoundFX.click();
-        appState.expeditionLen = parseInt(btn.dataset.len, 10);
-        document.querySelectorAll('#expedition-selector button').forEach((b) => b.classList.remove('mc-btn-selected'));
-        btn.classList.add('mc-btn-selected');
-        if (appState.selectedTask) {
-          document.getElementById('btn-start-expedition').disabled = false;
-        }
-      });
-    });
-
-    function pickWeightedQuestions(count) {
-      const mistakes = appState.profile?.mistakes || {};
-      const pool = QUESTIONS_100.map((q) => {
-        const errCount = mistakes[q.id] || 0;
-        const weight = errCount > 0 ? 1 + errCount * 4 : 1;
-        return { q, weight, isRetry: errCount > 0 };
-      });
-
-      const selected = [];
-      for (let i = 0; i < count && pool.length > 0; i++) {
-        const totalWeight = pool.reduce((s, item) => s + item.weight, 0);
-        let r = Math.random() * totalWeight;
-        let chosenIdx = 0;
-        for (let j = 0; j < pool.length; j++) {
-          r -= pool[j].weight;
-          if (r <= 0) {
-            chosenIdx = j;
-            break;
-          }
-        }
-        const [picked] = pool.splice(chosenIdx, 1);
-        selected.push({ ...picked.q, isRetry: picked.isRetry });
-      }
-      return selected;
-    }
-
-    function startExpedition() {
-      if (!appState.expeditionLen) return;
-      SoundFX.click();
-      const g = appState.game;
-      g.questions = pickWeightedQuestions(appState.expeditionLen);
-      g.index = 0;
-      g.earnedDiamonds = 0;
-      g.correctCount = 0;
-      g.repairedCount = 0;
-      g.streak = 0;
-      g.maxStreak = 0;
-      g.mistakesInRound = [];
-      showScreen('game');
-      renderQuestion();
-    }
-
-    document.getElementById('btn-start-expedition').addEventListener('click', startExpedition);
-
-    /* ------------------------------------------------------------
-       11. PRŮBĚH HRY (URČOVÁNÍ SLOVES)
-       ------------------------------------------------------------ */
-    function updateGameHUD() {
-      const g = appState.game;
-      const total = g.questions.length || 1;
-      const cur = Math.min(g.index + 1, total);
-      const done = g.isChecked ? cur : g.index;
-      document.getElementById('hud-progress').textContent = `${cur}/${total}`;
-      document.getElementById('hud-diamonds').textContent = g.earnedDiamonds;
-      document.getElementById('hud-streak').textContent = g.streak;
-      document.getElementById('hud-xp-bar').style.width = `${Math.round((done / total) * 100)}%`;
-    }
-
-    function spawnOreParticles(color) {
-      const container = document.getElementById('ore-container');
-      for (let i = 0; i < 8; i++) {
-        const p = document.createElement('span');
-        p.className = 'ore-particle';
-        p.style.backgroundColor = i % 2 === 0 ? color : '#7a7a82';
-        p.style.left = '50%';
-        p.style.top = '50%';
-        const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
-        const dist = 22 + Math.random() * 18;
-        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-        container.appendChild(p);
-        setTimeout(() => p.remove(), 600);
+        btn.textContent = '⛏️ Vstoupit do hry';
       }
     }
 
-    function renderQuestion() {
-      const g = appState.game;
-      const q = g.questions[g.index];
-      const ore = ORE_TYPES[g.index % ORE_TYPES.length];
+    async function handleRegister(e) {
+      e.preventDefault();
+      showAuthMsg('');
+      const nameInput = document.getElementById('reg-name').value.trim();
+      const pinInput = document.getElementById('reg-pin').value.trim();
+      const gradeInput = Number(document.getElementById('reg-grade').value) || 5;
+      const slug = slugifyName(nameInput);
 
-      g.selection = { osoba: null, cislo: null, zpusob: null, cas: null };
-      g.isChecked = false;
-
-      document.getElementById('retry-badge').classList.toggle('hidden', !q.isRetry);
-      document.getElementById('sentence-text').innerHTML = formatSentence(q.veta);
-
-      const oreBlock = document.getElementById('ore-block');
-      oreBlock.className = 'w-12 h-12 sm:w-14 sm:h-14';
-      oreBlock.innerHTML = createOreSvg(ore);
-
-      const rewardEl = document.getElementById('ore-reward');
-      rewardEl.classList.add('hidden');
-      rewardEl.classList.remove('animate-reward-pop');
-
-      CATEGORIES.forEach((cat) => {
-        const badge = document.getElementById(`badge-${cat}`);
-        badge.classList.add('hidden');
-        document.querySelectorAll(`[data-category="${cat}"] button`).forEach((btn) => {
-          btn.disabled = false;
-          btn.classList.remove('mc-btn-selected', 'mc-btn-correct', 'mc-btn-wrong');
-        });
-      });
-
-      document.getElementById('warning-banner').classList.add('hidden');
-      document.getElementById('feedback-box').classList.add('hidden');
-      document.getElementById('btn-check').classList.remove('hidden');
-      document.getElementById('btn-next').classList.add('hidden');
-
-      updateGameHUD();
-    }
-
-    function selectCategoryValue(cat, val) {
-      appState.game.selection[cat] = val;
-      document.querySelectorAll(`[data-category="${cat}"] button`).forEach((btn) => {
-        btn.classList.toggle('mc-btn-selected', btn.dataset.value === val);
-      });
-    }
-
-    document.querySelectorAll('[data-category]').forEach((group) => {
-      const cat = group.dataset.category;
-      group.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (appState.game.isChecked) return;
-          SoundFX.click();
-          selectCategoryValue(cat, btn.dataset.value);
-          // Automatické předvybrání "neurčuje se" u rozkazovacího a podmiňovacího způsobu
-          if (cat === 'zpusob' && (btn.dataset.value === 'rozkazovací' || btn.dataset.value === 'podmiňovací')) {
-            selectCategoryValue('cas', 'neurčuje se');
-          }
-          document.getElementById('warning-banner').classList.add('hidden');
-        });
-      });
-    });
-
-    document.getElementById('btn-check').addEventListener('click', () => {
-      const g = appState.game;
-      if (g.isChecked) return;
-
-      if (CATEGORIES.some((cat) => !g.selection[cat])) {
-        SoundFX.error();
-        document.getElementById('warning-banner').classList.remove('hidden');
-        const ob = document.getElementById('ore-block');
-        ob.classList.remove('animate-ore-error');
-        void ob.offsetWidth;
-        ob.classList.add('animate-ore-error');
+      if (!slug || nameInput.length < 1 || nameInput.length > 24) {
+        showAuthMsg('Přezdívka musí mít 1 až 24 znaků (písmena nebo čísla).');
+        return;
+      }
+      if (!/^\d{4}$/.test(pinInput)) {
+        showAuthMsg('PIN musí mít přesně 4 číslice (např. 1234).');
         return;
       }
 
-      g.isChecked = true;
+      const btn = document.getElementById('btn-reg-submit');
+      btn.disabled = true;
+      btn.textContent = '⏳ Vytvářím účet...';
+
+      try {
+        const existingCloud = await fetchCloudProfile(slug);
+        const existingLocal = loadLocalProfiles()[slug];
+        if (existingCloud || existingLocal) {
+          showAuthMsg('Tato přezdívka už je obsazená. Přihlas se nebo vyber jinou.');
+          SoundFX.error();
+          return;
+        }
+
+        const pinHash = await hashPin(slug, pinInput);
+        const newProf = createEmptyProfile(slug, nameInput, selectedRegAvatar, gradeInput, pinHash);
+        currentProfile = newProf;
+        localStorage.setItem(LS_ACTIVE_KEY, newProf.id);
+        await syncProfileToCloud(newProf);
+        SoundFX.levelUp();
+        document.getElementById('reg-name').value = '';
+        document.getElementById('reg-pin').value = '';
+        showScreen('subjects');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Vytvořit účet a hrát';
+      }
+    }
+
+    /* ------------------------------------------------------------
+       10. PŘEDMĚT ČESKÝ JAZYK – VÝBĚR ÚLOHY A DÉLKY VÝPRAVY
+       ------------------------------------------------------------ */
+    function openSubjectCJ() {
+      SoundFX.click();
+      selectedExpeditionLen = null;
+      document.getElementById('expedition-picker').classList.add('hidden');
+      document.getElementById('task-slovesa-arrow').textContent = 'Vybrat ▼';
+      document.querySelectorAll('.exp-len-btn').forEach((b) => b.classList.remove('mc-btn-selected'));
+      document.getElementById('btn-start-expedition').disabled = true;
+
+      const mistakesCount = Object.values(currentProfile?.mistakes || {}).filter((v) => v > 0).length;
+      document.getElementById('cj-mistakes-hint').textContent =
+        mistakesCount > 0 ? `🔁 ${mistakesCount} vět k opravě (+2 💎)` : '✨ Žádné otevřené chyby';
+
+      showScreen('cj');
+    }
+
+    function toggleTaskSlovesa() {
+      SoundFX.click();
+      const picker = document.getElementById('expedition-picker');
+      const arrow = document.getElementById('task-slovesa-arrow');
+      const isHidden = picker.classList.contains('hidden');
+      picker.classList.toggle('hidden', !isHidden);
+      arrow.textContent = isHidden ? 'Skrýt ▲' : 'Vybrat ▼';
+    }
+
+    /* ------------------------------------------------------------
+       11. HERNÍ LOGIKA – URČOVÁNÍ SLOVES
+       ------------------------------------------------------------ */
+    function pickWeightedQuestions(count) {
+      const mistakes = currentProfile?.mistakes || {};
+      const pool = QUESTIONS_100.map((q) => {
+        const mCount = Number(mistakes[q.id]) || 0;
+        const weight = mCount > 0 ? 4 + Math.min(mCount * 2, 8) : 1;
+        return { q, weight, isRetry: mCount > 0 };
+      });
+
+      const chosen = [];
+      const usedIds = new Set();
+      while (chosen.length < count && pool.length > 0) {
+        const available = pool.filter((item) => !usedIds.has(item.q.id));
+        if (!available.length) break;
+        const totalW = available.reduce((s, x) => s + x.weight, 0);
+        let r = Math.random() * totalW;
+        let picked = available[available.length - 1];
+        for (const item of available) {
+          r -= item.weight;
+          if (r <= 0) {
+            picked = item;
+            break;
+          }
+        }
+        usedIds.add(picked.q.id);
+        chosen.push({ ...picked.q, isRetry: picked.isRetry });
+      }
+      return chosen;
+    }
+
+    function formatSentenceHtml(veta) {
+      const safe = escapeHtml(veta);
+      return safe.replace(/\*\*(.+?)\*\*/g, '<span class="verb-highlight">$1</span>');
+    }
+
+    function spawnOreParticles(color) {
+      const container = document.getElementById('ore-particles');
+      container.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('div');
+        p.className = 'ore-particle';
+        p.style.backgroundColor = i % 2 === 0 ? color : '#68686e';
+        p.style.left = '50%';
+        p.style.top = '50%';
+        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+        const dist = 24 + Math.random() * 24;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        container.appendChild(p);
+      }
+      setTimeout(() => { container.innerHTML = ''; }, 600);
+    }
+
+    function showRewardPop(text) {
+      const el = document.getElementById('reward-pop');
+      el.textContent = text;
+      el.classList.remove('hidden', 'animate-reward-pop');
+      void el.offsetWidth;
+      el.classList.add('animate-reward-pop');
+      setTimeout(() => el.classList.add('hidden'), 950);
+    }
+
+    function startExpedition(len) {
+      SoundFX.click();
+      const questions = pickWeightedQuestions(len);
+      gameState = {
+        subject: 'cj',
+        taskName: 'Určování sloves',
+        length: questions.length,
+        questions,
+        index: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        diamondsEarned: 0,
+        repairedInRound: 0,
+        checked: false,
+        selection: { osoba: null, cislo: null, zpusob: null, cas: null },
+        results: []
+      };
+      showScreen('game');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const g = gameState;
       const q = g.questions[g.index];
+      g.checked = false;
+      g.selection = { osoba: null, cislo: null, zpusob: null, cas: null };
+
+      // HUD
+      document.getElementById('game-progress-text').textContent = `${g.index + 1} / ${g.length}`;
+      document.getElementById('game-streak-text').textContent = `🔥 ${g.streak}`;
+      document.getElementById('game-diamonds-text').textContent = `💎 +${g.diamondsEarned}`;
+      const pct = Math.round((g.index / g.length) * 100);
+      document.getElementById('game-xp-bar').style.width = `${pct}%`;
+
+      // Blok rudy
       const ore = ORE_TYPES[g.index % ORE_TYPES.length];
+      g.currentOre = ore;
+      const oreEl = document.getElementById('ore-block');
+      oreEl.className = 'w-12 h-12 sm:w-14 sm:h-14';
+      oreEl.innerHTML = createOreSvg(ore);
+
+      // Věta a štítek opravy
+      document.getElementById('retry-badge').classList.toggle('hidden', !q.isRetry);
+      document.getElementById('question-sentence').innerHTML = formatSentenceHtml(q.veta);
+
+      // Reset tlačítek kategorií
+      document.querySelectorAll('#screen-game .opt-btn').forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove('mc-btn-selected', 'mc-btn-correct', 'mc-btn-wrong');
+      });
+
+      // Reset zpětné vazby a spodního tlačítka
+      document.getElementById('feedback-box').classList.add('hidden');
+      const actionBtn = document.getElementById('btn-game-action');
+      actionBtn.disabled = true;
+      actionBtn.textContent = '⛏️ Zkontrolovat';
+      actionBtn.className = 'mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base';
+    }
+
+    function handleOptionSelect(btn) {
+      if (!gameState || gameState.checked) return;
+      SoundFX.click();
+      const group = btn.closest('[data-cat]');
+      if (!group) return;
+      const cat = group.dataset.cat;
+      const val = btn.dataset.val;
+      gameState.selection[cat] = val;
+
+      group.querySelectorAll('.opt-btn').forEach((b) => {
+        b.classList.toggle('mc-btn-selected', b === btn);
+      });
+
+      const s = gameState.selection;
+      const allChosen = Boolean(s.osoba && s.cislo && s.zpusob && s.cas);
+      document.getElementById('btn-game-action').disabled = !allChosen;
+    }
+
+    function checkCurrentQuestion() {
+      const g = gameState;
+      const q = g.questions[g.index];
+      const s = g.selection;
+      g.checked = true;
+
+      const cats = ['osoba', 'cislo', 'zpusob', 'cas'];
       let allCorrect = true;
 
-      CATEGORIES.forEach((cat) => {
-        const userVal = g.selection[cat];
-        const rightVal = q[cat];
-        const isRight = userVal === rightVal;
-        if (!isRight) allCorrect = false;
+      cats.forEach((cat) => {
+        const group = document.querySelector(`#screen-game [data-cat="${cat}"]`);
+        const isCatOk = s[cat] === q[cat];
+        if (!isCatOk) allCorrect = false;
 
-        // Zápis do statistik kategorií profilu
-        if (appState.profile) {
-          const st = appState.profile.categoryStats[cat] || { ok: 0, total: 0 };
-          st.total += 1;
-          if (isRight) st.ok += 1;
-          appState.profile.categoryStats[cat] = st;
-        }
-
-        const badge = document.getElementById(`badge-${cat}`);
-        badge.classList.remove('hidden', 'bg-[#169c49]', 'bg-[#b82b2b]');
-        if (isRight) {
-          badge.classList.add('bg-[#169c49]', 'text-white');
-          badge.textContent = '✔ Správně';
-        } else {
-          badge.classList.add('bg-[#b82b2b]', 'text-white');
-          badge.textContent = `✘ ${rightVal}`;
-        }
-
-        document.querySelectorAll(`[data-category="${cat}"] button`).forEach((btn) => {
+        group.querySelectorAll('.opt-btn').forEach((btn) => {
           btn.disabled = true;
-          const v = btn.dataset.value;
-          if (v === rightVal) {
-            btn.classList.remove('mc-btn-selected');
+          btn.classList.remove('mc-btn-selected');
+          if (btn.dataset.val === q[cat]) {
             btn.classList.add('mc-btn-correct');
-          } else if (v === userVal && !isRight) {
-            btn.classList.remove('mc-btn-selected');
+          } else if (btn.dataset.val === s[cat] && !isCatOk) {
             btn.classList.add('mc-btn-wrong');
           }
         });
       });
 
-      const fb = document.getElementById('feedback-box');
-      fb.classList.remove('hidden');
-      document.getElementById('feedback-explanation').textContent = q.vysvetleni;
+      const oreEl = document.getElementById('ore-block');
+      const fbBox = document.getElementById('feedback-box');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbExpl = document.getElementById('feedback-explanation');
 
-      // Zápis do podrobných statistik sloves a předmětu ČJ
-      if (appState.profile) {
-        const st = appState.profile.stats;
-        st.totalAnswered = (st.totalAnswered || 0) + 1;
-        st.subjectStats.cj.answered = (st.subjectStats.cj.answered || 0) + 1;
-        let vtKey = 'pritomny';
-        if (q.zpusob === 'rozkazovací') vtKey = 'rozkazovaci';
-        else if (q.zpusob === 'podmiňovací') vtKey = 'podminovaci';
-        else if (q.cas === 'minulý') vtKey = 'minuly';
-        else if (q.cas === 'budoucí') vtKey = 'budouci';
-        st.verbTypes[vtKey].total = (st.verbTypes[vtKey].total || 0) + 1;
-        if (allCorrect) {
-          st.totalCorrect = (st.totalCorrect || 0) + 1;
-          st.subjectStats.cj.correct = (st.subjectStats.cj.correct || 0) + 1;
-          st.verbTypes[vtKey].ok = (st.verbTypes[vtKey].ok || 0) + 1;
-        }
-      }
-
+      let gained = 0;
       if (allCorrect) {
-        const gain = q.isRetry ? 2 : 1;
-        g.earnedDiamonds += gain;
-        g.correctCount += 1;
-        g.streak += 1;
+        g.correctCount++;
+        g.streak++;
         if (g.streak > g.maxStreak) g.maxStreak = g.streak;
-
-        if (q.isRetry) {
-          g.repairedCount += 1;
-          if (appState.profile) {
-            appState.profile.stats.repairedMistakes = (appState.profile.stats.repairedMistakes || 0) + 1;
-            if (appState.profile.mistakes[q.id]) {
-              appState.profile.mistakes[q.id] = Math.max(0, appState.profile.mistakes[q.id] - 1);
-              if (appState.profile.mistakes[q.id] === 0) delete appState.profile.mistakes[q.id];
-            }
-          }
-        }
+        gained = q.isRetry ? 2 : 1;
+        if (g.streak > 0 && g.streak % 5 === 0) gained += 1;
+        g.diamondsEarned += gained;
+        if (q.isRetry) g.repairedInRound++;
 
         SoundFX.success();
-        document.getElementById('ore-block').classList.add('animate-ore-break');
-        spawnOreParticles(ore.color);
-        document.getElementById('ore-reward-text').textContent = `+${gain}💎`;
-        const rew = document.getElementById('ore-reward');
-        rew.classList.remove('hidden');
-        void rew.offsetWidth;
-        rew.classList.add('animate-reward-pop');
+        oreEl.classList.add('animate-ore-break');
+        spawnOreParticles(g.currentOre.color);
+        showRewardPop(`+${gained} 💎`);
 
-        document.getElementById('feedback-icon').textContent = '💎';
-        document.getElementById('feedback-title').textContent = q.isRetry ? 'Chyba opravena! (+2 💎)' : 'Vytěženo! Skvělá práce!';
-        document.getElementById('feedback-title').className = 'text-[#4aedd9]';
+        fbBox.style.borderColor = '#17dd62';
+        fbTitle.textContent = q.isRetry
+          ? `✅ Výborně! Oprava chyby (+${gained} 💎)`
+          : `✅ Správně! Vytěženo +${gained} 💎`;
+        fbTitle.style.color = '#17dd62';
       } else {
         g.streak = 0;
-        g.mistakesInRound.push(q);
-        if (appState.profile) {
-          appState.profile.mistakes[q.id] = (appState.profile.mistakes[q.id] || 0) + 1;
-        }
-
         SoundFX.error();
-        const ob = document.getElementById('ore-block');
-        ob.classList.remove('animate-ore-error');
-        void ob.offsetWidth;
-        ob.classList.add('animate-ore-error');
+        oreEl.classList.add('animate-ore-error');
 
-        document.getElementById('feedback-icon').textContent = '🧱';
-        document.getElementById('feedback-title').textContent = 'Těsně vedle, zkontroluj opravu:';
-        document.getElementById('feedback-title').className = 'text-[#ff7070]';
+        fbBox.style.borderColor = '#e03c3c';
+        fbTitle.textContent = `❌ Těsně vedle – správně: ${q.osoba} os., ${q.cislo}, ${q.zpusob}, ${q.cas}`;
+        fbTitle.style.color = '#ff7070';
       }
 
-      document.getElementById('btn-check').classList.add('hidden');
-      const nextBtn = document.getElementById('btn-next');
-      nextBtn.classList.remove('hidden');
-      nextBtn.textContent = g.index + 1 >= g.questions.length ? '🏆 VÝSLEDKY VÝPRAVY' : 'DALŠÍ BLOK ➡️';
+      fbExpl.textContent = q.vysvetleni;
+      fbBox.classList.remove('hidden');
 
-      updateGameHUD();
-    });
+      g.results.push({
+        id: q.id,
+        sloveso: q.sloveso,
+        veta: q.veta,
+        isCorrect: allCorrect,
+        isRetry: q.isRetry,
+        userAns: { ...s },
+        correctAns: { osoba: q.osoba, cislo: q.cislo, zpusob: q.zpusob, cas: q.cas },
+        vysvetleni: q.vysvetleni
+      });
 
-    document.getElementById('btn-next').addEventListener('click', () => {
-      SoundFX.click();
-      const g = appState.game;
-      if (g.index + 1 < g.questions.length) {
-        g.index += 1;
-        renderQuestion();
-      } else {
-        finishExpedition();
-      }
-    });
+      document.getElementById('game-streak-text').textContent = `🔥 ${g.streak}`;
+      document.getElementById('game-diamonds-text').textContent = `💎 +${g.diamondsEarned}`;
+      const pct = Math.round(((g.index + 1) / g.length) * 100);
+      document.getElementById('game-xp-bar').style.width = `${pct}%`;
+
+      const actionBtn = document.getElementById('btn-game-action');
+      const isLast = g.index >= g.length - 1;
+      actionBtn.textContent = isLast ? '🏆 Dokončit výpravu' : '➡️ Další úloha';
+      actionBtn.className = 'mc-btn mc-btn-gold w-full font-pixel text-sm sm:text-base';
+      actionBtn.disabled = false;
+    }
 
     async function finishExpedition() {
-      const g = appState.game;
-      const p = appState.profile;
-      const total = g.questions.length || 1;
-      const percent = Math.round((g.correctCount / total) * 100);
+      const g = gameState;
+      const p = currentProfile;
+      const oldPickaxe = getPickaxe(p.diamonds);
 
-      const oldPickaxe = getPickaxe(p.diamonds).name;
-      p.diamonds += g.earnedDiamonds;
-      p.subjectDiamonds.cj = (p.subjectDiamonds.cj || 0) + g.earnedDiamonds;
-      p.xp += g.earnedDiamonds * 10;
-      p.roundsPlayed = (p.roundsPlayed || 0) + 1;
-      p.stats.expeditions = (p.stats.expeditions || 0) + 1;
-      if (g.maxStreak > (p.bestStreak || 0)) p.bestStreak = g.maxStreak;
+      p.diamonds += g.diamondsEarned;
+      p.answered += g.length;
+      p.correct += g.correctCount;
+      p.expeditions += 1;
+      if (g.maxStreak > p.bestStreak) p.bestStreak = g.maxStreak;
+      p.repairedMistakes = (p.repairedMistakes || 0) + g.repairedInRound;
+
+      p.subjectDiamonds[g.subject] = (p.subjectDiamonds[g.subject] || 0) + g.diamondsEarned;
+      if (!p.subjectStats[g.subject]) {
+        p.subjectStats[g.subject] = { answered: 0, correct: 0, expeditions: 0 };
+      }
+      p.subjectStats[g.subject].answered += g.length;
+      p.subjectStats[g.subject].correct += g.correctCount;
+      p.subjectStats[g.subject].expeditions += 1;
+
+      // Aktualizace evidence chyb pro chytré opakování
+      g.results.forEach((r) => {
+        if (r.isCorrect) {
+          if (p.mistakes[r.id]) {
+            p.mistakes[r.id] = Math.max(0, p.mistakes[r.id] - 1);
+            if (p.mistakes[r.id] === 0) delete p.mistakes[r.id];
+          }
+        } else {
+          p.mistakes[r.id] = (p.mistakes[r.id] || 0) + 1;
+        }
+      });
+
+      const percent = Math.round((g.correctCount / g.length) * 100);
+
+      // Uložení do historie výprav (max 100 posledních)
+      const entry = {
+        ts: Date.now(),
+        subject: g.subject,
+        taskName: g.taskName,
+        length: g.length,
+        correct: g.correctCount,
+        total: g.length,
+        percent,
+        diamonds: g.diamondsEarned,
+        maxStreak: g.maxStreak,
+        items: g.results.map((r) => ({
+          id: r.id,
+          sloveso: r.sloveso,
+          veta: r.veta,
+          isCorrect: r.isCorrect,
+          userAns: r.userAns,
+          correctAns: r.correctAns
+        }))
+      };
+      p.history = [entry, ...(p.history || [])].slice(0, MAX_HISTORY_ITEMS);
+
       const newPickaxe = getPickaxe(p.diamonds);
+      const upgraded = newPickaxe.min > oldPickaxe.min;
 
-      SoundFX.levelUp();
+      await syncProfileToCloud(p);
 
-      document.getElementById('res-icon').textContent = percent === 100 ? '🌌' : percent >= 70 ? '💎' : '⛏️';
-      document.getElementById('res-title').textContent =
-        newPickaxe.name !== oldPickaxe ? `Nový level: ${newPickaxe.name}!` : percent === 100 ? 'Bezchybná výprava!' : 'Výprava dokončena!';
-      document.getElementById('res-subtitle').textContent = `Správně ${g.correctCount} z ${total} vět • Celkem máš ${p.diamonds} 💎`;
-      document.getElementById('res-diamonds').textContent = `+${g.earnedDiamonds} 💎`;
-      document.getElementById('res-percent').textContent = `${percent} %`;
-      document.getElementById('res-repairs').textContent = g.repairedCount;
+      // Vykreslení souhrnu
+      document.getElementById('sum-emoji').textContent = percent >= 90 ? '🏆' : percent >= 70 ? '⛏️' : '💪';
+      document.getElementById('sum-score').textContent = `${g.correctCount} / ${g.length}`;
+      document.getElementById('sum-percent').textContent = `${percent} %`;
+      document.getElementById('sum-diamonds').textContent = `+${g.diamondsEarned} 💎`;
+      document.getElementById('sum-streak').textContent = `${g.maxStreak} 🔥`;
 
-      const mBox = document.getElementById('res-mistakes-box');
-      const mList = document.getElementById('res-mistakes-list');
-      if (g.mistakesInRound.length > 0) {
+      const upBox = document.getElementById('sum-pickaxe-up');
+      if (upgraded) {
+        upBox.textContent = `🎉 Nová hodnost: ${newPickaxe.icon} ${newPickaxe.name}!`;
+        upBox.classList.remove('hidden');
+        SoundFX.levelUp();
+      } else {
+        upBox.classList.add('hidden');
+        SoundFX.success();
+      }
+
+      const wrongItems = g.results.filter((r) => !r.isCorrect);
+      const mBox = document.getElementById('sum-mistakes-box');
+      const mList = document.getElementById('sum-mistakes-list');
+      if (wrongItems.length) {
         mBox.classList.remove('hidden');
-        mList.innerHTML = g.mistakesInRound
-          .map((m) => `<li class="border-b border-gray-800 pb-1 last:border-0"><span class="text-[#4aedd9] font-bold">${escapeHtml(m.sloveso)}</span>: ${m.osoba} os., ${m.cislo}, ${m.zpusob}, čas: ${m.cas}</li>`)
-          .join('');
+        mList.innerHTML = wrongItems.map((r) => `
+          <div class="bg-[#18181f] border border-black p-2 space-y-0.5">
+            <div class="text-white">${formatSentenceHtml(r.veta)}</div>
+            <div class="text-[#17dd62]">Správně: ${escapeHtml(r.correctAns.osoba)} os., ${escapeHtml(r.correctAns.cislo)}, ${escapeHtml(r.correctAns.zpusob)}, ${escapeHtml(r.correctAns.cas)}</div>
+          </div>
+        `).join('');
       } else {
         mBox.classList.add('hidden');
       }
 
-      showScreen('result');
-      await syncProfileToCloud(p);
+      showScreen('summary');
     }
 
-    document.getElementById('btn-res-again').addEventListener('click', startExpedition);
-    document.getElementById('btn-res-menu').addEventListener('click', () => {
-      SoundFX.click();
-      showScreen('subjects');
-    });
-
     /* ------------------------------------------------------------
-       12. TLAČÍTKO VZDÁT VÝPRAVU
+       12. MODÁL: STATISTIKY A HISTORIE VÝPRAV
        ------------------------------------------------------------ */
-    document.getElementById('btn-give-up').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('modal-giveup').classList.remove('hidden');
-    });
+    function formatDateTime(ts) {
+      try {
+        return new Date(ts).toLocaleString('cs-CZ', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return '';
+      }
+    }
 
-    document.getElementById('btn-giveup-cancel').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('modal-giveup').classList.add('hidden');
-    });
+    function getExpeditionLabel(len) {
+      if (len <= 5) return 'Malá výprava';
+      if (len <= 10) return 'Střední výprava';
+      return 'Velká výprava';
+    }
 
-    document.getElementById('btn-giveup-confirm').addEventListener('click', () => {
+    function switchStatsTab(tab) {
       SoundFX.click();
-      document.getElementById('modal-giveup').classList.add('hidden');
-      showScreen('subjects');
-    });
+      const isOverview = tab === 'overview';
+      document.getElementById('tab-stats-overview').classList.toggle('mc-btn-selected', isOverview);
+      document.getElementById('tab-stats-history').classList.toggle('mc-btn-selected', !isOverview);
+      document.getElementById('stats-panel-overview').classList.toggle('hidden', !isOverview);
+      document.getElementById('stats-panel-history').classList.toggle('hidden', isOverview);
+    }
+
+    function renderStatsHistory() {
+      const listEl = document.getElementById('st-history-list');
+      const history = currentProfile?.history || [];
+      if (!history.length) {
+        listEl.innerHTML = `
+          <div class="bg-[#18181f] border-2 border-black p-4 text-center text-xs text-gray-400">
+            Zatím nemáš žádnou dokončenou výpravu. Vyraz na svou první výpravu a tady uvidíš celý přehled!
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      history.forEach((entry, idx) => {
+        const subMeta = SUBJECTS_META.find((s) => s.key === entry.subject) || SUBJECTS_META[0];
+        const card = document.createElement('div');
+        card.className = 'bg-[#18181f] border-2 border-black';
+
+        const headerBtn = document.createElement('button');
+        headerBtn.type = 'button';
+        headerBtn.className = 'w-full p-2.5 text-left flex items-center justify-between gap-2 hover:bg-white/5';
+        const pctColor = entry.percent >= 80 ? 'text-[#17dd62]' : entry.percent >= 50 ? 'text-[#fcee4b]' : 'text-[#ff7070]';
+
+        headerBtn.innerHTML = `
+          <div class="min-w-0 space-y-0.5">
+            <div class="font-pixel text-xs text-white truncate">
+              ${subMeta.icon} ${escapeHtml(entry.taskName || subMeta.name)} • ${getExpeditionLabel(entry.total)}
+            </div>
+            <div class="text-[11px] text-gray-400">
+              ${formatDateTime(entry.ts)} • ${entry.correct}/${entry.total} správně • +${entry.diamonds} 💎
+            </div>
+          </div>
+          <div class="shrink-0 text-right">
+            <div class="font-pixel text-sm ${pctColor}">${entry.percent} %</div>
+            <div class="text-[10px] text-gray-400 hist-arrow">Detail ▼</div>
+          </div>
+        `;
+
+        const detailDiv = document.createElement('div');
+        detailDiv.className = 'hidden border-t-2 border-black p-2.5 space-y-1.5 bg-[#121218]';
+
+        const items = Array.isArray(entry.items) ? entry.items : [];
+        if (!items.length) {
+          detailDiv.innerHTML = '<p class="text-[11px] text-gray-400">Detail jednotlivých úloh není k dispozici.</p>';
+        } else {
+          detailDiv.innerHTML = items.map((it, i) => {
+            const c = it.correctAns || {};
+            const u = it.userAns || {};
+            const correctLine = `${escapeHtml(c.osoba)} os., ${escapeHtml(c.cislo)}, ${escapeHtml(c.zpusob)}, ${escapeHtml(c.cas)}`;
+            const userLine = `${escapeHtml(u.osoba)} os., ${escapeHtml(u.cislo)}, ${escapeHtml(u.zpusob)}, ${escapeHtml(u.cas)}`;
+            return `
+              <div class="p-2 border border-black ${it.isCorrect ? 'bg-[#12261a]' : 'bg-[#2b1414]'} text-[11px] space-y-0.5">
+                <div class="text-white font-semibold">${i + 1}. ${it.isCorrect ? '✅' : '❌'} ${formatSentenceHtml(it.veta || it.sloveso)}</div>
+                ${it.isCorrect
+                  ? `<div class="text-[#8bffb4]">Určeno správně: ${correctLine}</div>`
+                  : `<div class="text-[#ff9494]">Tvoje odpověď: ${userLine}</div><div class="text-[#8bffb4]">Správně: ${correctLine}</div>`
+                }
+              </div>
+            `;
+          }).join('');
+        }
+
+        headerBtn.addEventListener('click', () => {
+          SoundFX.click();
+          const hidden = detailDiv.classList.contains('hidden');
+          detailDiv.classList.toggle('hidden', !hidden);
+          headerBtn.querySelector('.hist-arrow').textContent = hidden ? 'Skrýt ▲' : 'Detail ▼';
+        });
+
+        card.appendChild(headerBtn);
+        card.appendChild(detailDiv);
+        listEl.appendChild(card);
+      });
+    }
+
+    function openStatsModal() {
+      if (!currentProfile) return;
+      SoundFX.click();
+      const p = currentProfile;
+      const curPick = getPickaxe(p.diamonds);
+      const nextPick = getNextPickaxe(p.diamonds);
+
+      document.getElementById('stats-pickaxe-cur').textContent = `${curPick.icon} ${curPick.name}`;
+      if (nextPick) {
+        const remain = Math.max(0, nextPick.min - p.diamonds);
+        const span = Math.max(1, nextPick.min - curPick.min);
+        const pct = Math.min(100, Math.round(((p.diamonds - curPick.min) / span) * 100));
+        document.getElementById('stats-pickaxe-next').textContent = `Do dalšího (${nextPick.icon}): ${remain} 💎`;
+        document.getElementById('stats-pickaxe-bar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('stats-pickaxe-next').textContent = 'Nejvyšší úroveň dosažena! 🎉';
+        document.getElementById('stats-pickaxe-bar').style.width = '100%';
+      }
+
+      const acc = p.answered > 0 ? Math.round((p.correct / p.answered) * 100) : 0;
+      const openMistakes = Object.values(p.mistakes || {}).filter((v) => v > 0).length;
+
+      document.getElementById('st-diamonds').textContent = `${p.diamonds} 💎`;
+      document.getElementById('st-expeditions').textContent = `${p.expeditions} ⛏️`;
+      document.getElementById('st-answered').textContent = `${p.answered} 📝`;
+      document.getElementById('st-accuracy').textContent = `${acc} %`;
+      document.getElementById('st-streak').textContent = `${p.bestStreak} 🔥`;
+      document.getElementById('st-mistakes').textContent = `${p.repairedMistakes || 0} / ${openMistakes} 🎯`;
+
+      const subList = document.getElementById('st-subjects-list');
+      subList.innerHTML = SUBJECTS_META.map((s) => {
+        const d = p.subjectDiamonds?.[s.key] || 0;
+        const st = p.subjectStats?.[s.key] || { answered: 0, correct: 0, expeditions: 0 };
+        const subAcc = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
+        return `
+          <div class="flex items-center justify-between bg-[#26262e] border border-black px-2.5 py-1.5 ${s.active ? '' : 'opacity-60'}">
+            <span class="font-pixel text-white">${s.icon} ${s.name}</span>
+            <span class="text-gray-300">
+              <strong class="text-[#4aedd9]">${d} 💎</strong> • ${st.expeditions} výpr. • ${subAcc} %
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      renderStatsHistory();
+      switchStatsTab('overview');
+      document.getElementById('modal-stats').classList.remove('hidden');
+    }
 
     /* ------------------------------------------------------------
-       13. MODÁL PROFILU
+       13. MODÁL: PROFIL HRÁČE
        ------------------------------------------------------------ */
     function openProfileModal() {
+      if (!currentProfile) return;
       SoundFX.click();
-      const p = appState.profile;
-      if (!p) return;
+      const p = currentProfile;
       const pick = getPickaxe(p.diamonds);
 
       document.getElementById('prof-avatar-big').innerHTML = renderAvatarSvg(p.avatar);
       document.getElementById('prof-name').textContent = p.name;
       document.getElementById('prof-pickaxe').textContent = `${pick.icon} ${pick.name}`;
       document.getElementById('prof-diamonds').textContent = p.diamonds;
-      document.getElementById('prof-streak').textContent = p.bestStreak || 0;
-      document.getElementById('prof-grade').value = p.grade || '5';
+      document.getElementById('prof-streak').textContent = p.bestStreak;
+      document.getElementById('prof-grade').value = String(p.grade || 5);
 
-      document.getElementById('prof-sub-cj').textContent = p.subjectDiamonds?.cj ?? p.diamonds;
-      document.getElementById('prof-sub-ma').textContent = p.subjectDiamonds?.ma ?? 0;
-      document.getElementById('prof-sub-aj').textContent = p.subjectDiamonds?.aj ?? 0;
-      document.getElementById('prof-sub-pr').textContent = p.subjectDiamonds?.pr ?? 0;
-      document.getElementById('prof-sub-vl').textContent = p.subjectDiamonds?.vl ?? 0;
-      document.getElementById('prof-sub-inf').textContent = p.subjectDiamonds?.inf ?? 0;
-      const labels = { osoba: 'Osoba', cislo: 'Číslo', zpusob: 'Způsob', cas: 'Čas' };
-      document.getElementById('prof-cat-stats').innerHTML = CATEGORIES.map((cat) => {
-        const st = p.categoryStats?.[cat] || { ok: 0, total: 0 };
-        const pct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0;
-        return `
-          <div class="bg-[#26262e] border border-black px-2 py-1 flex justify-between">
-            <span class="text-gray-300">${labels[cat]}</span>
-            <span class="font-pixel text-[#17dd62]">${st.total > 0 ? pct + ' %' : '–'}</span>
-          </div>`;
-      }).join('');
+      for (const s of SUBJECTS_META) {
+        const el = document.getElementById(`prof-sub-${s.key}`);
+        if (el) el.textContent = p.subjectDiamonds?.[s.key] || 0;
+      }
 
-      renderAvatarPicker('prof-avatar-grid', p.avatar, async (newAv) => {
-        p.avatar = newAv;
-        document.getElementById('prof-avatar-big').innerHTML = renderAvatarSvg(newAv);
-        updateMenuUI();
-        await syncProfileToCloud(p);
+      renderAvatarGrid('prof-avatar-grid', p.avatar, async (newAvatarId) => {
+        currentProfile.avatar = newAvatarId;
+        document.getElementById('prof-avatar-big').innerHTML = renderAvatarSvg(newAvatarId);
+        updateHeaderUI();
+        renderAvatarGrid('prof-avatar-grid', newAvatarId, arguments.callee);
+        await syncProfileToCloud(currentProfile);
       });
 
       document.getElementById('modal-profile').classList.remove('hidden');
     }
 
-    document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
-    document.getElementById('btn-open-profile-bar').addEventListener('click', openProfileModal);
-    document.getElementById('btn-close-profile').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('modal-profile').classList.add('hidden');
-    });
-
-    document.getElementById('prof-grade').addEventListener('change', async (e) => {
-      if (!appState.profile) return;
-      appState.profile.grade = e.target.value;
-      updateMenuUI();
-      await syncProfileToCloud(appState.profile);
-    });
-
-    document.getElementById('btn-logout').addEventListener('click', () => {
-      SoundFX.click();
-      appState.profile = null;
-      localStorage.removeItem(LS_ACTIVE_KEY);
-      document.getElementById('modal-profile').classList.add('hidden');
-      renderLocalProfiles();
-      showScreen('auth');
-    });
-
     /* ------------------------------------------------------------
-       15. PODROBNÉ STATISTIKY + INFORMAČNÍ OKNA (NÁVOD / CHANGELOG / O APLIKACI)
+       14. MODÁL: ONLINE ŽEBŘÍČEK
        ------------------------------------------------------------ */
-    function openStatsModal() {
-      SoundFX.click();
-      const p = appState.profile;
-      if (!p) return;
-
-      const curPick = getPickaxe(p.diamonds);
-      const nextPick = getNextPickaxe(p.diamonds);
-      document.getElementById('stats-pickaxe-cur').textContent = `${curPick.icon} ${curPick.name}`;
-      if (nextPick) {
-        const span = nextPick.min - curPick.min;
-        const pct = Math.min(100, Math.max(0, Math.round(((p.diamonds - curPick.min) / span) * 100)));
-        document.getElementById('stats-pickaxe-next').textContent = `Do ${nextPick.icon} zbývá ${nextPick.min - p.diamonds} 💎`;
-        document.getElementById('stats-pickaxe-bar').style.width = `${pct}%`;
-      } else {
-        document.getElementById('stats-pickaxe-next').textContent = 'Maximální úroveň! 🏆';
-        document.getElementById('stats-pickaxe-bar').style.width = '100%';
+    function renderLeaderboardRows() {
+      const box = document.getElementById('lb-content');
+      if (!lbCache.length) {
+        box.innerHTML = '<p class="text-center text-xs text-gray-400 py-8">Žebříček je zatím prázdný nebo jsi offline.</p>';
+        return;
       }
 
-      const st = p.stats;
-      const acc = st.totalAnswered > 0 ? Math.round((st.totalCorrect / st.totalAnswered) * 100) : 0;
-      const activeMistakes = Object.keys(p.mistakes || {}).filter((k) => p.mistakes[k] > 0).length;
+      const sorted = [...lbCache].map((item) => {
+        const val = lbActiveTab === 'total'
+          ? (Number(item.diamonds) || 0)
+          : (Number(item.subjectDiamonds?.[lbActiveTab]) || 0);
+        return { ...item, scoreVal: val };
+      }).sort((a, b) => b.scoreVal - a.scoreVal || (b.diamonds || 0) - (a.diamonds || 0));
 
-      document.getElementById('st-diamonds').textContent = `${p.diamonds} 💎`;
-      document.getElementById('st-expeditions').textContent = `${st.expeditions || 0} ⛏️`;
-      document.getElementById('st-answered').textContent = `${st.totalAnswered || 0} 📝`;
-      document.getElementById('st-accuracy').textContent = `${acc} %`;
-      document.getElementById('st-streak').textContent = `${p.bestStreak || 0} 🔥`;
-      document.getElementById('st-mistakes').textContent = `${st.repairedMistakes || 0} / ${activeMistakes} 🎯`;
-
-      const subjectsMeta = [
-        { id: 'cj', icon: '📖', name: 'Český jazyk' },
-        { id: 'ma', icon: '➗', name: 'Matematika' },
-        { id: 'aj', icon: '🇬🇧', name: 'Angličtina' },
-        { id: 'pr', icon: '🌿', name: 'Přírodověda' },
-        { id: 'vl', icon: '🏰', name: 'Vlastivěda' },
-        { id: 'inf', icon: '💻', name: 'Informatika' }
-      ];
-
-      document.getElementById('st-subjects-list').innerHTML = subjectsMeta.map((sub) => {
-        const dm = p.subjectDiamonds?.[sub.id] || 0;
-        const ss = st.subjectStats?.[sub.id] || { answered: 0, correct: 0 };
-        const sAcc = ss.answered > 0 ? `${Math.round((ss.correct / ss.answered) * 100)} %` : '–';
+      box.innerHTML = sorted.slice(0, 30).map((row, idx) => {
+        const isMe = currentProfile && row.id === currentProfile.id;
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+        const pick = getPickaxe(Number(row.diamonds) || 0);
         return `
-          <div class="bg-[#26262e] border border-black px-2 py-1.5 flex items-center justify-between gap-2">
-            <span>${sub.icon} ${sub.name}</span>
-            <span class="font-pixel text-[11px] flex items-center gap-2">
-              <span class="text-[#4aedd9]">${dm} 💎</span>
-              <span class="text-gray-300">${ss.answered} úloh</span>
-              <span class="text-[#17dd62] w-9 text-right">${sAcc}</span>
-            </span>
-          </div>`;
-      }).join('');
-
-      const verbMeta = [
-        { key: 'pritomny', label: 'Přítomný čas' },
-        { key: 'minuly', label: 'Minulý čas' },
-        { key: 'budouci', label: 'Budoucí čas' },
-        { key: 'rozkazovaci', label: 'Rozkazovací způsob' },
-        { key: 'podminovaci', label: 'Podmiňovací způsob' }
-      ];
-
-      document.getElementById('st-verbs-list').innerHTML = verbMeta.map((vm) => {
-        const v = st.verbTypes?.[vm.key] || { ok: 0, total: 0 };
-        const pct = v.total > 0 ? Math.round((v.ok / v.total) * 100) : 0;
-        const barColor = v.total === 0 ? '#45454a' : pct >= 80 ? '#17dd62' : pct >= 50 ? '#fcee4b' : '#e03c3c';
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-[11px]">
-              <span class="text-gray-200">${vm.label}</span>
-              <span class="font-pixel text-gray-300">${v.total > 0 ? `${pct} % (${v.ok}/${v.total})` : 'Zatím netěženo'}</span>
+          <div class="flex items-center justify-between gap-2 p-2 border-2 ${isMe ? 'border-[#4aedd9] bg-[#1a3836]' : 'border-black bg-[#18181f]'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-pixel text-xs w-6 text-center shrink-0">${medal}</span>
+              <div class="w-8 h-8 border border-black shrink-0">${renderAvatarSvg(row.avatar)}</div>
+              <div class="min-w-0">
+                <div class="font-pixel text-xs text-white truncate">${escapeHtml(row.name)}${isMe ? ' (ty)' : ''}</div>
+                <div class="text-[10px] text-gray-400">${pick.icon} ${pick.name}</div>
+              </div>
             </div>
-            <div class="w-full h-2 bg-[#101015] border border-black overflow-hidden">
-              <div style="width: ${pct}%; background-color: ${barColor};" class="h-full transition-all"></div>
-            </div>
-          </div>`;
+            <div class="font-pixel text-sm text-[#4aedd9] shrink-0">${row.scoreVal} 💎</div>
+          </div>
+        `;
       }).join('');
-
-      document.getElementById('modal-stats').classList.remove('hidden');
     }
 
-    document.getElementById('btn-open-stats').addEventListener('click', openStatsModal);
-    document.getElementById('btn-close-stats').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('modal-stats').classList.add('hidden');
-    });
+    async function loadLeaderboard() {
+      const box = document.getElementById('lb-content');
+      box.innerHTML = '<p class="text-center text-xs text-gray-400 py-8">Načítám žebříček...</p>';
 
+      if (!db) {
+        const locals = Object.values(loadLocalProfiles());
+        lbCache = locals;
+        renderLeaderboardRows();
+        return;
+      }
+
+      try {
+        const qRef = query(collection(db, 'leaderboard'), limit(100));
+        const snap = await getDocs(qRef);
+        setSyncStatus(true);
+        lbCache = [];
+        snap.forEach((d) => lbCache.push({ id: d.id, ...d.data() }));
+        renderLeaderboardRows();
+      } catch (e) {
+        console.warn('Leaderboard fetch error:', e);
+        setSyncStatus(false);
+        lbCache = Object.values(loadLocalProfiles());
+        renderLeaderboardRows();
+      }
+    }
+
+    function openLeaderboardModal() {
+      SoundFX.click();
+      document.getElementById('modal-leaderboard').classList.remove('hidden');
+      loadLeaderboard();
+    }
+
+    /* ------------------------------------------------------------
+       15. INFORMAČNÍ OKNA (NÁVOD, CHANGELOG, O APLIKACI)
+       ------------------------------------------------------------ */
     const INFO_CONTENT = {
       guide: {
-        title: '📖 Návod ke SchoolCraftu',
+        title: '📖 Návod ke hře SchoolCraft',
         html: `
-          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">1. Účet a přihlášení:</strong> Zvol si přezdívku, 4místný PIN a Minecraft avatara. Díky PINu se ke svému účtu přihlásíš na mobilu, tabletu i počítači.</div>
-          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">2. Výpravy:</strong> Vyber si předmět (např. Český jazyk), klikni na úlohu, zvol délku výpravy (Malá 5 / Střední 10 / Velká 20 úloh) a vyraz těžit.</div>
-          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">3. Diamanty a krumpáče:</strong> Za každou správnou odpověď získáš 1 💎. Za opravu dřívější chyby získáš bonus +2 💎! Sbíráním diamantů vylepšuješ krumpáč od Dřevěného (0 💎) až po Netheritový (750 💎).</div>
-          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">4. Chytré opakování:</strong> Hra si pamatuje věty, ve kterých jsi chyboval, a častěji ti je nabídne znovu, dokud je bezpečně nezvládneš.</div>
-          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">5. Žebříček a statistiky:</strong> Porovnej své skóre se spolužáky v online žebříčku (celkem i po předmětech) a sleduj svůj pokrok v přehledu 📊 Statistik.</div>
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">1. Účet a přihlášení</div>
+            <p class="text-xs text-gray-200 leading-relaxed">Vytvoř si přezdívku, 4místný PIN a vyber si Minecraft avatara. Díky PINu se můžeš přihlásit z mobilu, tabletu i počítače – diamanty i postup se automaticky synchronizují.</p>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">2. Výběr předmětu a výpravy</div>
+            <p class="text-xs text-gray-200 leading-relaxed">Na hlavní obrazovce vyber předmět, klikni na úlohu a zvol délku výpravy:</p>
+            <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
+              <li><strong>Malá výprava</strong> – 5 úloh</li>
+              <li><strong>Střední výprava</strong> – 10 úloh</li>
+              <li><strong>Velká výprava</strong> – 20 úloh</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">3. Diamanty a chytré opakování</div>
+            <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
+              <li>Za každou správně určenou větu získáš <strong>+1 💎</strong>.</li>
+              <li>Za každých 5 správných odpovědí v řadě dostaneš bonus <strong>+1 💎</strong>.</li>
+              <li>Věty, ve kterých uděláš chybu, se budou vracet častěji – za jejich opravu získáš <strong>+2 💎</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">4. Hodnosti krumpáče</div>
+            <div class="grid grid-cols-2 gap-1.5 text-xs text-gray-200">
+              <div class="bg-[#26262e] border border-black px-2 py-1">🪵 Dřevěný: <strong>0 💎</strong></div>
+              <div class="bg-[#26262e] border border-black px-2 py-1">🪨 Kamenný: <strong>50 💎</strong></div>
+              <div class="bg-[#26262e] border border-black px-2 py-1">⛓️ Železný: <strong>150 💎</strong></div>
+              <div class="bg-[#26262e] border border-black px-2 py-1">🥇 Zlatý: <strong>300 💎</strong></div>
+              <div class="bg-[#26262e] border border-black px-2 py-1">💎 Diamantový: <strong>500 💎</strong></div>
+              <div class="bg-[#26262e] border border-black px-2 py-1">🌌 Netheritový: <strong>750 💎</strong></div>
+            </div>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">5. Statistiky, historie a žebříček</div>
+            <p class="text-xs text-gray-200 leading-relaxed">V horní liště najdeš <strong>📊 Statistiky &amp; Historii</strong> posledních 100 dokončených výprav, <strong>🏆 Žebříček třídy</strong> (celkem i po předmětech) a <strong>👤 Profil</strong> pro změnu avatara nebo odhlášení.</p>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">6. Přidání ikonky na plochu mobilu</div>
+            <div class="text-xs text-gray-200 space-y-1 leading-relaxed">
+              <p><strong>Android (Chrome):</strong> Klepni na tři tečky (<strong>⋮</strong>) vpravo nahoře → zvol <strong>Přidat na plochu</strong> (nebo <em>Nainstalovat aplikaci</em>) → potvrď.</p>
+              <p><strong>iPhone / iPad (Safari):</strong> Klepni dole na ikonu <strong>Sdílet</strong> (čtvereček se šipkou nahoru) → zvol <strong>Přidat na plochu</strong> → klepni na <strong>Přidat</strong>.</p>
+            </div>
+          </div>
         `
       },
       changelog: {
         title: '📝 Changelog',
         html: `
-          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1">
-            <div class="font-pixel text-[#4aedd9]">26/12/13 – verze 0.1</div>
-            <p class="text-gray-200">Spuštění aplikace SchoolCraft, úloha ČJ – Určování sloves (100 vět pro 5. třídu), online žebříček třídy, přihlašování přes PIN napříč zařízeními, Minecraft avatary, systém krumpáčů a podrobné statistiky.</p>
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">26/12/13 – verze 0.1</div>
+            <p class="text-xs text-gray-200 leading-relaxed">První spuštění aplikace SchoolCraft pro 5. třídu:</p>
+            <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
+              <li><strong>Český jazyk – Určování sloves:</strong> 100 vět (osoba, číslo, způsob, čas) s chytrým opakováním chyb a volbou délky výpravy (Malá 5 / Střední 10 / Velká 20).</li>
+              <li><strong>Účty a synchronizace:</strong> Přihlašování přezdívkou a 4místným PINem napříč zařízeními, výběr z 6 Minecraft avatarů a 6 hodností krumpáče.</li>
+              <li><strong>Statistiky, historie a žebříček:</strong> Přehled úspěšnosti po předmětech, detailní historie posledních 100 dokončených výprav a online žebříček třídy.</li>
+              <li><strong>Připraveno pro mobil:</strong> Vlastní ikonka pro přidání na plochu telefonu a 8-bitové zvukové efekty.</li>
+            </ul>
           </div>
         `
       },
       about: {
         title: 'ℹ️ O aplikaci',
         html: `
-          <div class="bg-[#18181f] border-2 border-black p-3.5 space-y-2.5 text-center">
-            <div class="font-pixel text-xl text-[#fcee4b]">⛏️ SchoolCraft</div>
-            <p class="text-gray-200">Vzdělávací webová aplikace vytvořená primárně pro hravé procvičování školní látky mého syna. Aplikace je zcela nekomerční, bez reklam a volně k užití pro všechny žáky, rodiče i učitele.</p>
-            <div class="pt-2 border-t border-black text-xs font-pixel text-[#4aedd9]">
-              Vibecoding by Stanislav Troníček · since 2026
-            </div>
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">O projektu SchoolCraft</div>
+            <p class="text-xs text-gray-200 leading-relaxed"><strong>SchoolCraft</strong> je vzdělávací aplikace pro zábavné procvičování školního učiva, inspirovaná světem Minecraftu. Původně vznikla pro domácí přípravu mého syna a postupně se rozšiřuje o další předměty a úlohy.</p>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">Podmínky užití</div>
+            <p class="text-xs text-gray-200 leading-relaxed">Aplikace je čistě <strong>nekomerční</strong>, bez reklam a volně k užití pro všechny žáky, rodiče i učitele.</p>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1 text-xs text-gray-200">
+            <div class="font-pixel text-xs text-[#fcee4b]">Autor</div>
+            <p class="leading-relaxed">Vytvořil <strong>Stanislav Troníček</strong> formou vibecodingu.</p>
+            <p class="text-[11px] text-gray-400">© 2026 SchoolCraft</p>
           </div>
         `
       }
@@ -2333,142 +2445,224 @@
 
     function openInfoModal(type) {
       SoundFX.click();
-      const data = INFO_CONTENT[type];
-      if (!data) return;
+      const data = INFO_CONTENT[type] || INFO_CONTENT.about;
       document.getElementById('info-modal-title').textContent = data.title;
       document.getElementById('info-modal-body').innerHTML = data.html;
       document.getElementById('modal-info').classList.remove('hidden');
     }
 
-    function closeInfoModal() {
-      SoundFX.click();
-      document.getElementById('modal-info').classList.add('hidden');
-    }
-
-    document.getElementById('btn-open-guide').addEventListener('click', () => openInfoModal('guide'));
-    document.getElementById('btn-open-changelog').addEventListener('click', () => openInfoModal('changelog'));
-    document.getElementById('btn-open-about').addEventListener('click', () => openInfoModal('about'));
-    document.getElementById('btn-close-info-x').addEventListener('click', closeInfoModal);
-    document.getElementById('btn-close-info-back').addEventListener('click', closeInfoModal);
-
     /* ------------------------------------------------------------
-       16. ZVUK & INICIALIZACE
+       16. GENEROVÁNÍ PNG IKONKY PRO PLOCHU MOBILU (APPLE TOUCH ICON)
        ------------------------------------------------------------ */
-    function getDiamondsForTab(entry, tab) {
-      if (tab === 'total') return entry.diamonds || 0;
-      if (tab === 'cj') {
-        if (entry.subjectDiamonds && typeof entry.subjectDiamonds.cj === 'number') {
-          return entry.subjectDiamonds.cj;
-        }
-        return entry.diamonds || 0; // Zpětná kompatibilita pro starší záznamy
-      }
-      return entry.subjectDiamonds?.[tab] || 0;
-    }
-
-    function renderLeaderboardList() {
-      const box = document.getElementById('lb-content');
-      const tab = appState.lbTab;
-      const myId = appState.profile?.id;
-
-      const sorted = [...appState.lbCache]
-        .map((item) => ({ ...item, score: getDiamondsForTab(item, tab) }))
-        .filter((item) => tab === 'total' || item.score > 0)
-        .sort((a, b) => b.score - a.score || (b.bestStreak || 0) - (a.bestStreak || 0))
-        .slice(0, 20);
-
-      if (sorted.length === 0) {
-        box.innerHTML = `<p class="text-center text-xs text-gray-400 py-10">V tomto předmětu zatím nikdo netěžil. Buď první! ⛏️</p>`;
-        return;
-      }
-
-      const medals = ['🥇', '🥈', '🥉'];
-      box.innerHTML = sorted.map((p, idx) => {
-        const isMe = p.id === myId;
-        const rankStr = idx < 3 ? medals[idx] : `${idx + 1}.`;
-        const pick = getPickaxe(p.diamonds || 0);
-        return `
-          <div class="flex items-center justify-between gap-2 px-2.5 py-2 border-2 ${isMe ? 'bg-[#1c3d3b] border-[#4aedd9]' : 'bg-[#18181f] border-black'}">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-pixel text-sm w-6 text-center shrink-0">${rankStr}</span>
-              <span class="w-8 h-8 border border-black shrink-0 inline-block">${renderAvatarSvg(p.avatar)}</span>
-              <div class="min-w-0">
-                <div class="font-pixel text-sm text-white truncate">${escapeHtml(p.name)} ${isMe ? '<span class="text-[10px] text-[#4aedd9]">(ty)</span>' : ''}</div>
-                <div class="text-[10px] text-gray-400 truncate">${pick.icon} ${pick.name} • 🔥 ${p.bestStreak || 0}</div>
-              </div>
-            </div>
-            <div class="font-pixel text-sm text-[#4aedd9] shrink-0">💎 ${p.score}</div>
-          </div>`;
-      }).join('');
-    }
-
-    async function loadLeaderboard() {
-      const box = document.getElementById('lb-content');
-      box.innerHTML = '<p class="text-center text-xs text-gray-400 py-8">Načítám žebříček z Firebase...</p>';
-      if (!db || !navigator.onLine) {
-        box.innerHTML = '<p class="text-center text-xs text-[#ff7070] py-8">Offline režim – pro zobrazení žebříčku se připoj k internetu.</p>';
-        return;
-      }
+    function generateAppleTouchIcon() {
       try {
-        const snap = await getDocs(query(collection(db, 'leaderboard'), limit(100)));
-        appState.lbCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderLeaderboardList();
-      } catch (err) {
-        box.innerHTML = '<p class="text-center text-xs text-[#ff7070] py-8">Nepodařilo se načíst žebříček.</p>';
-      }
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const s = 180 / 16;
+        const px = (x, y, w, h, color) => {
+          ctx.fillStyle = color;
+          ctx.fillRect(Math.floor(x * s), Math.floor(y * s), Math.ceil(w * s), Math.ceil(h * s));
+        };
+        px(0, 0, 16, 16, '#18181f');
+        px(1, 1, 14, 4, '#5b8731');
+        px(1, 1, 5, 2, '#7ab344');
+        px(9, 2, 4, 2, '#7ab344');
+        px(1, 5, 14, 10, '#6e4e35');
+        px(1, 5, 14, 1, '#3d5c20');
+        px(4, 7, 8, 6, '#4aedd9');
+        px(5, 8, 3, 2, '#a8fff5');
+        px(7, 10, 4, 2, '#267370');
+        const link = document.getElementById('app-touch-icon');
+        if (link) link.href = canvas.toDataURL('image/png');
+      } catch (e) {}
     }
-
-    document.getElementById('btn-open-leaderboard').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('modal-leaderboard').classList.remove('hidden');
-      loadLeaderboard();
-    });
-
-    document.getElementById('btn-close-lb').addEventListener('click', () => {
-      SoundFX.click();
-      document.getElementById('modal-leaderboard').classList.add('hidden');
-    });
-
-    document.getElementById('btn-refresh-lb').addEventListener('click', () => {
-      SoundFX.click();
-      loadLeaderboard();
-    });
-
-    document.querySelectorAll('#lb-tabs button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        SoundFX.click();
-        appState.lbTab = btn.dataset.lbTab;
-        document.querySelectorAll('#lb-tabs button').forEach((b) => b.classList.remove('mc-btn-selected'));
-        btn.classList.add('mc-btn-selected');
-        renderLeaderboardList();
-      });
-    });
 
     /* ------------------------------------------------------------
-       15. ZVUK & INICIALIZACE
+       17. PROPOJENÍ UDÁLOSTÍ A START APLIKACE
        ------------------------------------------------------------ */
-    function toggleSound() {
-      SoundFX.enabled = !SoundFX.enabled;
-      document.querySelectorAll('.sound-icon-sync').forEach((el) => {
-        el.textContent = SoundFX.enabled ? '🔊' : '🔇';
-      });
-      if (SoundFX.enabled) SoundFX.click();
-    }
-    document.getElementById('btn-sound-menu').addEventListener('click', toggleSound);
-    document.getElementById('btn-sound-game').addEventListener('click', toggleSound);
+    function bindEvents() {
+      // Auth
+      document.getElementById('tab-auth-login').addEventListener('click', () => switchAuthTab('login'));
+      document.getElementById('tab-auth-register').addEventListener('click', () => switchAuthTab('register'));
+      document.getElementById('form-login').addEventListener('submit', handleLogin);
+      document.getElementById('form-register').addEventListener('submit', handleRegister);
 
-    window.onload = function () {
-      renderAvatarPicker('reg-avatar-grid', appState.regAvatar, (id) => { appState.regAvatar = id; });
-      renderLocalProfiles();
+      // Horní lišta
+      document.getElementById('btn-header-profile').addEventListener('click', openProfileModal);
+      document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
+      document.getElementById('btn-open-stats').addEventListener('click', openStatsModal);
+      document.getElementById('btn-open-leaderboard').addEventListener('click', openLeaderboardModal);
 
-      const activeId = localStorage.getItem(LS_ACTIVE_KEY);
-      const locals = getLocalProfiles();
-      if (activeId && locals[activeId]) {
-        appState.profile = ensureProfileShape(locals[activeId], activeId);
+      const toggleSound = () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        updateSoundIcons();
+        if (SoundFX.enabled) SoundFX.click();
+      };
+      document.getElementById('btn-sound-menu').addEventListener('click', toggleSound);
+      document.getElementById('btn-sound-game').addEventListener('click', toggleSound);
+
+      // Předměty & ČJ
+      document.getElementById('btn-subject-cj').addEventListener('click', openSubjectCJ);
+      document.getElementById('btn-back-subjects').addEventListener('click', () => {
+        SoundFX.click();
         showScreen('subjects');
-      } else {
+      });
+      document.getElementById('btn-task-slovesa').addEventListener('click', toggleTaskSlovesa);
+
+      document.querySelectorAll('.exp-len-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          selectedExpeditionLen = Number(btn.dataset.expLen);
+          document.querySelectorAll('.exp-len-btn').forEach((b) => b.classList.toggle('mc-btn-selected', b === btn));
+          document.getElementById('btn-start-expedition').disabled = false;
+        });
+      });
+
+      document.getElementById('btn-start-expedition').addEventListener('click', () => {
+        if (selectedExpeditionLen) startExpedition(selectedExpeditionLen);
+      });
+
+      // Hra
+      document.querySelectorAll('#screen-game .opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleOptionSelect(btn));
+      });
+
+      document.getElementById('btn-game-action').addEventListener('click', () => {
+        if (!gameState) return;
+        if (!gameState.checked) {
+          checkCurrentQuestion();
+        } else if (gameState.index < gameState.length - 1) {
+          SoundFX.click();
+          gameState.index++;
+          renderCurrentQuestion();
+        } else {
+          finishExpedition();
+        }
+      });
+
+      // Vzdát výpravu
+      document.getElementById('btn-give-up').addEventListener('click', () => {
+        SoundFX.click();
+        document.getElementById('modal-giveup').classList.remove('hidden');
+      });
+      document.getElementById('btn-giveup-cancel').addEventListener('click', () => {
+        SoundFX.click();
+        document.getElementById('modal-giveup').classList.add('hidden');
+      });
+      document.getElementById('btn-giveup-confirm').addEventListener('click', () => {
+        SoundFX.click();
+        document.getElementById('modal-giveup').classList.add('hidden');
+        gameState = null;
+        showScreen('cj');
+      });
+
+      // Souhrn výpravy
+      document.getElementById('btn-sum-again').addEventListener('click', () => {
+        openSubjectCJ();
+      });
+      document.getElementById('btn-sum-lb').addEventListener('click', openLeaderboardModal);
+      document.getElementById('btn-sum-home').addEventListener('click', () => {
+        SoundFX.click();
+        showScreen('subjects');
+      });
+
+      // Modál Statistiky & Historie
+      document.getElementById('btn-close-stats').addEventListener('click', () => {
+        SoundFX.click();
+        document.getElementById('modal-stats').classList.add('hidden');
+      });
+      document.getElementById('tab-stats-overview').addEventListener('click', () => switchStatsTab('overview'));
+      document.getElementById('tab-stats-history').addEventListener('click', () => switchStatsTab('history'));
+
+      // Modál Profil
+      document.getElementById('btn-close-profile').addEventListener('click', () => {
+        SoundFX.click();
+        document.getElementById('modal-profile').classList.add('hidden');
+      });
+      document.getElementById('prof-grade').addEventListener('change', async (e) => {
+        if (!currentProfile) return;
+        currentProfile.grade = Number(e.target.value) || 5;
+        updateHeaderUI();
+        await syncProfileToCloud(currentProfile);
+      });
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        SoundFX.click();
+        currentProfile = null;
+        localStorage.removeItem(LS_ACTIVE_KEY);
+        document.getElementById('modal-profile').classList.add('hidden');
+        renderLocalProfilesList();
         showScreen('auth');
+      });
+
+      // Modál Žebříček
+      document.getElementById('btn-close-lb').addEventListener('click', () => {
+        SoundFX.click();
+        document.getElementById('modal-leaderboard').classList.add('hidden');
+      });
+      document.getElementById('btn-refresh-lb').addEventListener('click', () => {
+        SoundFX.click();
+        loadLeaderboard();
+      });
+      document.querySelectorAll('#lb-tabs [data-lb-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          lbActiveTab = btn.dataset.lbTab;
+          document.querySelectorAll('#lb-tabs [data-lb-tab]').forEach((b) => {
+            b.classList.toggle('mc-btn-selected', b === btn);
+          });
+          renderLeaderboardRows();
+        });
+      });
+
+      // Informační modály (Návod, Changelog, O aplikaci)
+      document.getElementById('btn-open-guide').addEventListener('click', () => openInfoModal('guide'));
+      document.getElementById('btn-open-changelog').addEventListener('click', () => openInfoModal('changelog'));
+      document.getElementById('btn-open-about').addEventListener('click', () => openInfoModal('about'));
+      document.querySelectorAll('[data-open-info]').forEach((btn) => {
+        btn.addEventListener('click', () => openInfoModal(btn.dataset.openInfo));
+      });
+      const closeInfo = () => {
+        SoundFX.click();
+        document.getElementById('modal-info').classList.add('hidden');
+      };
+      document.getElementById('btn-close-info-x').addEventListener('click', closeInfo);
+      document.getElementById('btn-close-info-back').addEventListener('click', closeInfo);
+    }
+
+    async function initApp() {
+      generateAppleTouchIcon();
+      updateSoundIcons();
+      bindEvents();
+
+      const updateRegGrid = (id) => {
+        selectedRegAvatar = id;
+        renderAvatarGrid('reg-avatar-grid', selectedRegAvatar, updateRegGrid);
+      };
+      renderAvatarGrid('reg-avatar-grid', selectedRegAvatar, updateRegGrid);
+      renderLocalProfilesList();
+
+      // Automatické obnovení posledního přihlášení
+      const savedId = localStorage.getItem(LS_ACTIVE_KEY);
+      if (savedId) {
+        const localMap = loadLocalProfiles();
+        const localProf = localMap[savedId] || null;
+        const cloudProf = await fetchCloudProfile(savedId);
+        if (cloudProf || localProf) {
+          currentProfile = (localProf && cloudProf && localProf.diamonds > cloudProf.diamonds)
+            ? localProf
+            : (cloudProf || localProf);
+          upsertLocalProfile(currentProfile);
+          showScreen('subjects');
+          return;
+        }
       }
-    };
+      showScreen('auth');
+    }
+
+    window.addEventListener('load', initApp);
   </script>
 </body>
 </html>
