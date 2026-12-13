@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SlovesoCraft – Určování sloves (5. třída)</title>
+
+  <!-- Google Fonts s plnou podporou české diakritiky -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --mc-grass: #5b8731;
+      --mc-grass-light: #7ab344;
+      --mc-grass-dark: #3d5c20;
+      --mc-dirt: #6e4e35;
+      --mc-dirt-dark: #4a3322;
+      --mc-stone: #6e6e73;
+      --mc-stone-light: #96969c;
+      --mc-stone-dark: #45454a;
+      --mc-deepslate: #26262e;
+      --mc-deepslate-dark: #18181f;
+      --mc-diamond: #4aedd9;
+      --mc-emerald: #17dd62;
+      --mc-gold: #fcee4b;
+      --mc-redstone: #e03c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Chakra Petch', sans-serif;
+      background-color: var(--mc-deepslate-dark);
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.14) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.14) 75%);
+      background-size: 28px 28px;
+      background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+      color: #f3f4f6;
+      user-select: none;
+    }
+
+    .font-pixel {
+      font-family: 'Pixelify Sans', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Travnatý pruh nahoře */
+    .mc-grass-strip {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--mc-grass) 0px,
+        var(--mc-grass) 14px,
+        var(--mc-grass-light) 14px,
+        var(--mc-grass-light) 22px,
+        var(--mc-grass-dark) 22px,
+        var(--mc-grass-dark) 28px
+      );
+      height: 7px;
+      border-bottom: 3px solid var(--mc-dirt-dark);
+      flex-shrink: 0;
+    }
+
+    /* Minecraft panely */
+    .mc-panel {
+      background-color: var(--mc-deepslate);
+      border: 3px solid #101015;
+      box-shadow:
+        inset 2px 2px 0px rgba(255, 255, 255, 0.11),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.45);
+      border-radius: 3px;
+    }
+
+    .mc-panel-dirt {
+      background-color: #3a2a1e;
+      border: 3px solid #101015;
+      box-shadow:
+        inset 2px 2px 0px rgba(134, 96, 67, 0.35),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.5);
+      border-radius: 3px;
+    }
+
+    /* 3D Minecraft tlačítko optimalizované pro palec (min. 44px) */
+    .mc-btn {
+      position: relative;
+      min-height: 44px;
+      background-color: var(--mc-stone);
+      color: #ffffff;
+      border: 2.5px solid #101015;
+      box-shadow:
+        inset 2.5px 2.5px 0px var(--mc-stone-light),
+        inset -2.5px -2.5px 0px var(--mc-stone-dark);
+      text-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.7);
+      border-radius: 3px;
+      transition: transform 0.06s ease, filter 0.1s ease, background-color 0.12s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .mc-btn-sm {
+      min-height: 34px;
+    }
+
+    .mc-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow:
+        inset 2.5px 2.5px 0px var(--mc-stone-dark),
+        inset -2px -2px 0px var(--mc-stone-light);
+    }
+
+    .mc-btn:disabled {
+      opacity: 0.78;
+      cursor: default;
+    }
+
+    /* Vybraná volba */
+    .mc-btn-selected {
+      background-color: #267370;
+      box-shadow:
+        inset 2.5px 2.5px 0px var(--mc-diamond),
+        inset -2.5px -2.5px 0px #123e3d;
+      color: #ffffff;
+    }
+
+    /* Hlavní akční tlačítko */
+    .mc-btn-green {
+      background-color: var(--mc-grass);
+      box-shadow:
+        inset 3px 3px 0px var(--mc-grass-light),
+        inset -3px -3px 0px var(--mc-grass-dark);
+    }
+
+    .mc-btn-gold {
+      background-color: #c79a1e;
+      box-shadow:
+        inset 3px 3px 0px var(--mc-gold),
+        inset -3px -3px 0px #7a5a08;
+    }
+
+    .mc-btn-red {
+      background-color: #b82b2b;
+      box-shadow:
+        inset 2.5px 2.5px 0px #ff6b6b,
+        inset -2.5px -2.5px 0px #6e1515;
+    }
+
+    .mc-btn-correct {
+      background-color: #169c49 !important;
+      box-shadow:
+        inset 2.5px 2.5px 0px var(--mc-emerald),
+        inset -2.5px -2.5px 0px #0d5c2a !important;
+      opacity: 1 !important;
+    }
+
+    .mc-btn-wrong {
+      background-color: #b82b2b !important;
+      box-shadow:
+        inset 2.5px 2.5px 0px #ff7070,
+        inset -2.5px -2.5px 0px #6b1515 !important;
+      opacity: 1 !important;
+    }
+
+    /* XP progress bar */
+    .mc-xp-track {
+      background-color: #101015;
+      border: 2px solid #000;
+      height: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mc-xp-fill {
+      background: linear-gradient(180deg, #80ff20 0%, #17dd62 60%, #0f8a3d 100%);
+      height: 100%;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mc-xp-segments {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 16px,
+        rgba(0, 0, 0, 0.45) 16px,
+        rgba(0, 0, 0, 0.45) 18px
+      );
+      pointer-events: none;
+    }
+
+    /* Zvýrazněné sloveso ve větě */
+    .verb-highlight {
+      color: var(--mc-diamond);
+      background: rgba(74, 237, 217, 0.16);
+      border-bottom: 2.5px solid var(--mc-gold);
+      padding: 0 4px;
+      text-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.9);
+      display: inline-block;
+    }
+
+    /* Animace bloku rudy */
+    @keyframes oreBreak {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      30% { transform: scale(1.18) rotate(-8deg); opacity: 1; }
+      60% { transform: scale(1.25) rotate(10deg); opacity: 0.7; }
+      100% { transform: scale(0.2) rotate(22deg); opacity: 0; }
+    }
+
+    @keyframes oreShakeError {
+      0%, 100% { transform: translateX(0); filter: none; }
+      20% { transform: translateX(-5px); filter: drop-shadow(0 0 8px #ff3b3b) brightness(1.2); }
+      40% { transform: translateX(5px); filter: drop-shadow(0 0 8px #ff3b3b) brightness(1.2); }
+      60% { transform: translateX(-4px); filter: drop-shadow(0 0 6px #ff3b3b); }
+      80% { transform: translateX(4px); filter: none; }
+    }
+
+    @keyframes rewardPop {
+      0% { transform: translateY(8px) scale(0.4); opacity: 0; }
+      35% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+      100% { transform: translateY(-28px) scale(0.95); opacity: 0; }
+    }
+
+    .animate-ore-break {
+      animation: oreBreak 0.45s ease-out forwards;
+    }
+
+    .animate-ore-error {
+      animation: oreShakeError 0.4s ease-in-out;
+    }
+
+    .animate-reward-pop {
+      animation: rewardPop 0.95s ease-out forwards;
+    }
+
+    /* Bezpečný spodní okraj pro iOS notch/home bar */
+    .safe-bottom {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+
+    /* Skrytí scrollbarů u vnitřního obsahu na mobilech */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full overflow-hidden">
+  <!-- Travnatý proužek -->
+  <div class="mc-grass-strip w-full"></div>
+
+  <!-- HORNÍ KOMPAKTNÍ HUD V JEDNOM ŘÁDKU + XP BAR -->
+  <header class="w-full max-w-xl mx-auto px-2.5 pt-2 pb-1 shrink-0">
+    <div class="mc-panel px-2.5 py-2">
+      <div class="flex items-center justify-between gap-1.5">
+        <!-- Postup -->
+        <div class="flex items-center gap-1 bg-[#18181f] border-2 border-black px-2 py-1">
+          <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]" id="hud-progress">1/15</span>
+        </div>
+
+        <!-- Diamanty & Série -->
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1 bg-[#18181f] border-2 border-black px-2 py-1" title="Diamanty">
+            <span class="text-xs sm:text-sm leading-none">💎</span>
+            <span id="hud-diamonds" class="font-pixel text-xs sm:text-sm text-[#4aedd9]">0</span>
+          </div>
+          <div class="flex items-center gap-1 bg-[#18181f] border-2 border-black px-2 py-1" title="Série">
+            <span class="text-xs sm:text-sm leading-none">🔥</span>
+            <span id="hud-streak" class="font-pixel text-xs sm:text-sm text-[#fcee4b]">0</span>
+          </div>
+        </div>
+
+        <!-- Ovládání: Zvuk & JSON -->
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-sound"
+            type="button"
+            class="mc-btn mc-btn-sm px-2.5 text-sm"
+            aria-label="Zapnout nebo vypnout zvuk"
+            title="Zvuk"
+          >
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button
+            id="btn-open-json"
+            type="button"
+            class="mc-btn mc-btn-sm px-2.5 text-sm"
+            aria-label="Upravit JSON otázky"
+            title="JSON editor"
+          >
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <!-- XP Progress Bar -->
+      <div class="mt-1.5">
+        <div class="mc-xp-track w-full">
+          <div id="hud-xp-bar" class="mc-xp-fill" style="width: 0%;"></div>
+          <div class="mc-xp-segments"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HLAVNÍ OBSAH (přizpůsobivý pro 100dvh bez zbytečného scrollu) -->
+  <main class="flex-1 w-full max-w-xl mx-auto px-2.5 py-1.5 overflow-y-auto no-scrollbar flex flex-col">
+    <!-- HERNÍ OBRAZOVKA -->
+    <section id="game-screen" class="flex-1 flex flex-col justify-between gap-2">
+      <!-- Karta s větou + animovaný blok rudy -->
+      <div id="sentence-card" class="mc-panel-dirt px-3 py-2.5 sm:p-4 flex items-center gap-3 relative">
+        <!-- Animovaný blok rudy -->
+        <div class="relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
+          <div id="ore-block" class="w-12 h-12 sm:w-14 sm:h-14"></div>
+          <div id="ore-reward" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+            <span id="ore-reward-emoji" class="text-2xl sm:text-3xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">💎</span>
+          </div>
+        </div>
+
+        <!-- Text věty -->
+        <div class="flex-1 min-w-0">
+          <p id="sentence-text" class="text-base sm:text-xl font-bold leading-snug text-white break-words">
+            Načítám větu...
+          </p>
+        </div>
+      </div>
+
+      <!-- Upozornění při nevyplnění -->
+      <div id="warning-banner" class="hidden bg-[#b82b2b] border-2 border-black px-2.5 py-1.5 text-center font-bold text-xs sm:text-sm">
+        Vyber prosím všechny 4 kategorie!
+      </div>
+
+      <!-- Stručná zpětná vazba po kontrole -->
+      <div id="feedback-box" class="hidden mc-panel px-3 py-2 text-xs sm:text-sm leading-snug">
+        <div class="flex items-center gap-1.5 font-pixel text-sm sm:text-base">
+          <span id="feedback-icon"></span>
+          <span id="feedback-title"></span>
+        </div>
+        <p id="feedback-explanation" class="text-gray-200 mt-0.5"></p>
+      </div>
+
+      <!-- 4 KATEGORIE TLAČÍTEK -->
+      <div class="space-y-2 flex-1 flex flex-col justify-center">
+        <!-- 1. Osoba (3 sloupce) -->
+        <div class="mc-panel p-2">
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">1. Osoba</span>
+            <span id="badge-osoba" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5" data-category="osoba">
+            <button type="button" class="mc-btn px-1 text-xs sm:text-sm font-bold" data-value="1.">1. osoba</button>
+            <button type="button" class="mc-btn px-1 text-xs sm:text-sm font-bold" data-value="2.">2. osoba</button>
+            <button type="button" class="mc-btn px-1 text-xs sm:text-sm font-bold" data-value="3.">3. osoba</button>
+          </div>
+        </div>
+
+        <!-- 2. Číslo (2 sloupce) -->
+        <div class="mc-panel p-2">
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">2. Číslo</span>
+            <span id="badge-cislo" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5" data-category="cislo">
+            <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="jednotné">Jednotné</button>
+            <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="množné">Množné</button>
+          </div>
+        </div>
+
+        <!-- 3. Způsob (3 sloupce) -->
+        <div class="mc-panel p-2">
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">3. Způsob</span>
+            <span id="badge-zpusob" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5" data-category="zpusob">
+            <button type="button" class="mc-btn px-1 text-[11px] sm:text-sm font-bold" data-value="oznamovací">Oznamovací</button>
+            <button type="button" class="mc-btn px-1 text-[11px] sm:text-sm font-bold" data-value="rozkazovací">Rozkazovací</button>
+            <button type="button" class="mc-btn px-1 text-[11px] sm:text-sm font-bold" data-value="podmiňovací">Podmiňovací</button>
+          </div>
+        </div>
+
+        <!-- 4. Čas (2x2 mřížka) -->
+        <div class="mc-panel p-2">
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="font-pixel text-xs sm:text-sm text-[#fcee4b]">4. Čas</span>
+            <span id="badge-cas" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-sm"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5" data-category="cas">
+            <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="minulý">Minulý</button>
+            <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="přítomný">Přítomný</button>
+            <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="budoucí">Budoucí</button>
+            <button type="button" class="mc-btn px-2 text-xs sm:text-sm font-bold" data-value="neurčuje se">Neurčuje se</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÝSLEDKOVÁ OBRAZOVKA -->
+    <section id="result-screen" class="hidden mc-panel p-4 sm:p-6 text-center space-y-4 my-auto">
+      <div class="inline-block bg-[#18181f] border-2 border-black px-3 py-1">
+        <span class="font-pixel text-xs sm:text-sm text-[#17dd62]">VÝPRAVA DOKONČENA!</span>
+      </div>
+
+      <div id="rank-icon" class="text-5xl">⛏️</div>
+
+      <div>
+        <p class="text-xs text-gray-400 uppercase tracking-wider">Tvoje hodnost</p>
+        <h2 id="rank-title" class="font-pixel text-2xl sm:text-3xl text-[#fcee4b] mt-0.5 drop-shadow-[2px_2px_0_#000]">
+          Diamantový krumpáč
+        </h2>
+        <p id="rank-desc" class="text-xs sm:text-sm text-gray-300 mt-1.5"></p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[11px] text-gray-400">Diamanty</div>
+          <div id="res-diamonds" class="font-pixel text-lg sm:text-xl text-[#4aedd9]">0/15</div>
+        </div>
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[11px] text-gray-400">Úspěšnost</div>
+          <div id="res-percent" class="font-pixel text-lg sm:text-xl text-[#17dd62]">0 %</div>
+        </div>
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[11px] text-gray-400">Max série</div>
+          <div id="res-streak" class="font-pixel text-lg sm:text-xl text-[#fcee4b]">0</div>
+        </div>
+      </div>
+
+      <!-- Přehled chyb -->
+      <div id="mistakes-summary" class="hidden text-left bg-[#18181f] border-2 border-black p-2.5 max-h-40 overflow-y-auto space-y-2">
+        <p class="font-pixel text-xs text-[#ff7070]">Kde se vloudila chybička:</p>
+        <ul id="mistakes-list" class="space-y-1.5 text-xs text-gray-200"></ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 pt-1">
+        <button id="btn-restart" type="button" class="mc-btn mc-btn-green w-full py-3 font-pixel text-base">
+          🔄 Hrát znovu
+        </button>
+        <button id="btn-retry-mistakes" type="button" class="hidden mc-btn mc-btn-gold w-full py-3 font-pixel text-base">
+          🎯 Procvičit chyby (<span id="mistakes-count">0</span>)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PŘILEPENÉ SPODNÍ AKČNÍ TLAČÍTKO V DOSAHU PALCE -->
+  <footer id="action-bar" class="w-full max-w-xl mx-auto px-2.5 pt-1.5 safe-bottom shrink-0 bg-[#18181f]/95 border-t-2 border-black">
+    <button
+      id="btn-check"
+      type="button"
+      class="mc-btn mc-btn-green w-full min-h-[50px] font-pixel text-lg sm:text-xl tracking-wide"
+    >
+      ⛏️ VYTĚŽIT!
+    </button>
+    <button
+      id="btn-next"
+      type="button"
+      class="hidden mc-btn mc-btn-gold w-full min-h-[50px] font-pixel text-lg sm:text-xl tracking-wide"
+    >
+      DALŠÍ BLOK ➡️
+    </button>
+  </footer>
+
+  <!-- MOBILNÍ MODÁLNÍ OKNO PRO JSON EDITOR -->
+  <div
+    id="json-modal"
+    class="hidden fixed inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="json-modal-title"
+  >
+    <div class="mc-panel w-full max-w-xl max-h-[88dvh] flex flex-col p-3.5 sm:p-4 safe-bottom">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 id="json-modal-title" class="font-pixel text-base sm:text-lg text-[#fcee4b]">
+          ⚙️ Editor otázek (JSON)
+        </h2>
+        <button id="btn-close-json" type="button" class="mc-btn mc-btn-sm mc-btn-red px-3 font-pixel text-xs">
+          ✕ Zavřít
+        </button>
+      </div>
+
+      <p class="text-xs text-gray-300 mb-2">
+        Uprav nebo vlož vlastní JSON pole otázek (uloží se do prohlížeče). Sloveso ve větě obal hvězdičkami, např. <code class="text-[#4aedd9]">**píšeš**</code>.
+      </p>
+
+      <textarea
+        id="json-textarea"
+        class="w-full flex-1 min-h-[220px] bg-[#121218] text-[#4aedd9] font-mono text-xs p-2.5 border-2 border-black focus:outline-none focus:border-[#4aedd9] select-text"
+        spellcheck="false"
+      ></textarea>
+
+      <div id="json-status" class="hidden mt-2 text-xs font-bold px-2.5 py-1.5 border-2 border-black"></div>
+
+      <div class="grid grid-cols-2 gap-2 mt-2.5">
+        <button id="btn-copy-json" type="button" class="mc-btn mc-btn-sm text-xs font-pixel">
+          📋 Kopírovat
+        </button>
+        <button id="btn-reset-json" type="button" class="mc-btn mc-btn-sm text-xs font-pixel">
+          ↺ Výchozích 15
+        </button>
+      </div>
+      <button id="btn-apply-json" type="button" class="mc-btn mc-btn-green w-full mt-2 font-pixel text-sm">
+        ✔ Uložit a spustit hru
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'slovesocraft_questions_v2';
+
+    /**
+     * Výchozí sada 15 vět pro 5. třídu
+     */
+    const DEFAULT_QUESTIONS = [
+      {
+        "veta": "Krásně **píšeš** do sešitu.",
+        "sloveso": "píšeš",
+        "osoba": "2.",
+        "cislo": "jednotné",
+        "zpusob": "oznamovací",
+        "cas": "přítomný",
+        "vysvetleni": "Ty právě teď píšeš – 2. osoba, jednotné číslo, oznamovací způsob, čas přítomný."
+      },
+      {
+        "veta": "Včera **jsme šli** do lesa na houby.",
+        "sloveso": "jsme šli",
+        "osoba": "1.",
+        "cislo": "množné",
+        "zpusob": "oznamovací",
+        "cas": "minulý",
+        "vysvetleni": "My jsme včera šli – 1. osoba, množné číslo, oznamovací způsob, čas minulý."
+      },
+      {
+        "veta": "Eliška **bude** odpoledne **kreslit** plakát.",
+        "sloveso": "bude kreslit",
+        "osoba": "3.",
+        "cislo": "jednotné",
+        "zpusob": "oznamovací",
+        "cas": "budoucí",
+        "vysvetleni": "Ona (Eliška) bude kreslit – 3. osoba, jednotné číslo, oznamovací způsob, čas budoucí."
+      },
+      {
+        "veta": "**Ukliď** si prosím pracovní stůl!",
+        "sloveso": "Ukliď",
+        "osoba": "2.",
+        "cislo": "jednotné",
+        "zpusob": "rozkazovací",
+        "cas": "neurčuje se",
+        "vysvetleni": "Rozkazujeme jedné osobě (ty ukliď!). U rozkazovacího způsobu se čas neurčuje."
+      },
+      {
+        "veta": "Zítra **napíšu** babičce dlouhý dopis.",
+        "sloveso": "napíšu",
+        "osoba": "1.",
+        "cislo": "jednotné",
+        "zpusob": "oznamovací",
+        "cas": "budoucí",
+        "vysvetleni": "Já zítra napíšu – stane se to až zítra, takže jde o čas budoucí (1. os., j. č.)."
+      },
+      {
+        "veta": "V létě **bychom** rádi **jeli** k moři.",
+        "sloveso": "bychom jeli",
+        "osoba": "1.",
+        "cislo": "množné",
+        "zpusob": "podmiňovací",
+        "cas": "neurčuje se",
+        "vysvetleni": "Slůvko 'bychom' označuje 1. osobu množného čísla a podmiňovací způsob. Čas se neurčuje."
+      },
+      {
+        "veta": "**Pojďme** si po škole zahrát fotbal!",
+        "sloveso": "Pojďme",
+        "osoba": "1.",
+        "cislo": "množné",
+        "zpusob": "rozkazovací",
+        "cas": "neurčuje se",
+        "vysvetleni": "Vyzýváme sebe i ostatní (my pojďme!) – 1. os., mn. č., rozkazovací způsob, čas se neurčuje."
+      },
+      {
+        "veta": "**Pomohl bys** mi s tím těžkým úkolem?",
+        "sloveso": "Pomohl bys",
+        "osoba": "2.",
+        "cislo": "jednotné",
+        "zpusob": "podmiňovací",
+        "cas": "neurčuje se",
+        "vysvetleni": "Slůvko 'bys' prozrazuje 2. osobu jednotného čísla (ty) a podmiňovací způsob. Čas se neurčuje."
+      },
+      {
+        "veta": "Ptáci od rána vesele **zpívali** na zahradě.",
+        "sloveso": "zpívali",
+        "osoba": "3.",
+        "cislo": "množné",
+        "zpusob": "oznamovací",
+        "cas": "minulý",
+        "vysvetleni": "Oni (ptáci) zpívali – 3. osoba, množné číslo, oznamovací způsob, čas minulý."
+      },
+      {
+        "veta": "Děti, pozorně **poslouchejte** zadání úkolu.",
+        "sloveso": "poslouchejte",
+        "osoba": "2.",
+        "cislo": "množné",
+        "zpusob": "rozkazovací",
+        "cas": "neurčuje se",
+        "vysvetleni": "Rozkazujeme více dětem (vy poslouchejte!) – 2. os., mn. č., rozkazovací způsob, čas se neurčuje."
+      },
+      {
+        "veta": "Steve v jeskyni **těží** modré diamanty.",
+        "sloveso": "těží",
+        "osoba": "3.",
+        "cislo": "jednotné",
+        "zpusob": "oznamovací",
+        "cas": "přítomný",
+        "vysvetleni": "On (Steve) právě teď těží – 3. osoba, jednotné číslo, oznamovací způsob, čas přítomný."
+      },
+      {
+        "veta": "**Postavili bychom** si pevný hrad z kamene.",
+        "sloveso": "Postavili bychom",
+        "osoba": "1.",
+        "cislo": "množné",
+        "zpusob": "podmiňovací",
+        "cas": "neurčuje se",
+        "vysvetleni": "Slůvko 'bychom' znamená 1. osobu množného čísla (my) a podmiňovací způsob. Čas se neurčuje."
+      },
+      {
+        "veta": "Rychle **uteč** před tím zeleným Creeperem!",
+        "sloveso": "uteč",
+        "osoba": "2.",
+        "cislo": "jednotné",
+        "zpusob": "rozkazovací",
+        "cas": "neurčuje se",
+        "vysvetleni": "Rozkazujeme jedné osobě (ty uteč!) – 2. os., j. č., rozkazovací způsob, čas se neurčuje."
+      },
+      {
+        "veta": "Zítra spolu **prozkoumáme** tajemný Nether.",
+        "sloveso": "prozkoumáme",
+        "osoba": "1.",
+        "cislo": "množné",
+        "zpusob": "oznamovací",
+        "cas": "budoucí",
+        "vysvetleni": "My zítra prozkoumáme – 1. osoba, množné číslo, oznamovací způsob, čas budoucí."
+      },
+      {
+        "veta": "Hráči včera **porazili** obřího draka.",
+        "sloveso": "porazili",
+        "osoba": "3.",
+        "cislo": "množné",
+        "zpusob": "oznamovací",
+        "cas": "minulý",
+        "vysvetleni": "Oni (hráči) včera porazili – 3. osoba, množné číslo, oznamovací způsob, čas minulý."
+      }
+    ];
+
+    /* ============================================================
+       Typy pixelových bloků rudy (střídají se u otázek)
+       ============================================================ */
+    const ORE_TYPES = [
+      { name: 'diamond', color: '#4aedd9', light: '#a8fff5', emoji: '💎' },
+      { name: 'emerald', color: '#17dd62', light: '#8bffb4', emoji: '🟢' },
+      { name: 'gold', color: '#fcee4b', light: '#fff9a6', emoji: '🪙' },
+      { name: 'redstone', color: '#e03c3c', light: '#ff8a8a', emoji: '♦️' }
+    ];
+
+    function createOreSvg(ore) {
+      return `
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-full h-full drop-shadow-[0_3px_0_rgba(0,0,0,0.6)]">
+          <rect x="0" y="0" width="16" height="16" fill="#101015"/>
+          <rect x="1" y="1" width="14" height="14" fill="#68686e"/>
+          <rect x="1" y="1" width="14" height="2" fill="#82828a"/>
+          <rect x="1" y="13" width="14" height="2" fill="#4c4c52"/>
+          <rect x="3" y="4" width="3" height="2" fill="${ore.color}"/>
+          <rect x="3" y="4" width="1" height="1" fill="${ore.light}"/>
+          <rect x="10" y="3" width="3" height="3" fill="${ore.color}"/>
+          <rect x="10" y="3" width="1" height="1" fill="${ore.light}"/>
+          <rect x="6" y="8" width="4" height="2" fill="${ore.color}"/>
+          <rect x="7" y="8" width="1" height="1" fill="${ore.light}"/>
+          <rect x="2" y="10" width="3" height="2" fill="${ore.color}"/>
+          <rect x="11" y="10" width="2" height="3" fill="${ore.color}"/>
+        </svg>
+      `;
+    }
+
+    /* ============================================================
+       8-bit Web Audio API zvuky (odemčení na 1. dotyk pro iOS/Android)
+       ============================================================ */
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (e) {}
+      },
+
+      playTone(freq, duration, type = 'square', volume = 0.07, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.unlock();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+
+      click() {
+        this.playTone(440, 0.045, 'square', 0.05);
+      },
+
+      success() {
+        this.playTone(587.33, 0.08, 'square', 0.07, 0);
+        this.playTone(880.0, 0.08, 'square', 0.07, 0.07);
+        this.playTone(1174.66, 0.16, 'square', 0.08, 0.14);
+      },
+
+      error() {
+        this.playTone(210, 0.11, 'sawtooth', 0.07, 0);
+        this.playTone(150, 0.18, 'sawtooth', 0.07, 0.1);
+      },
+
+      victory() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+          this.playTone(n, 0.13, 'square', 0.07, i * 0.09);
+        });
+      }
+    };
+
+    // Odemčení zvuku na první dotyk / kliknutí (iOS Safari + Android Chrome)
+    ['touchstart', 'pointerdown', 'click'].forEach((evt) => {
+      window.addEventListener(evt, () => SoundFX.unlock(), { once: true, passive: true });
+    });
+
+    /* ============================================================
+       Načtení otázek z localStorage
+       ============================================================ */
+    function loadSavedQuestions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+    }
+
+    const CATEGORIES = ['osoba', 'cislo', 'zpusob', 'cas'];
+
+    const state = {
+      allQuestions: loadSavedQuestions(),
+      activeQuestions: [],
+      currentIndex: 0,
+      selection: { osoba: null, cislo: null, zpusob: null, cas: null },
+      isChecked: false,
+      diamonds: 0,
+      streak: 0,
+      maxStreak: 0,
+      mistakes: []
+    };
+
+    /* ============================================================
+       DOM reference
+       ============================================================ */
+    const els = {
+      hudProgress: document.getElementById('hud-progress'),
+      hudDiamonds: document.getElementById('hud-diamonds'),
+      hudStreak: document.getElementById('hud-streak'),
+      hudXpBar: document.getElementById('hud-xp-bar'),
+      btnSound: document.getElementById('btn-sound'),
+      soundIcon: document.getElementById('sound-icon'),
+
+      gameScreen: document.getElementById('game-screen'),
+      resultScreen: document.getElementById('result-screen'),
+      actionBar: document.getElementById('action-bar'),
+
+      oreBlock: document.getElementById('ore-block'),
+      oreReward: document.getElementById('ore-reward'),
+      oreRewardEmoji: document.getElementById('ore-reward-emoji'),
+      sentenceText: document.getElementById('sentence-text'),
+
+      warningBanner: document.getElementById('warning-banner'),
+      feedbackBox: document.getElementById('feedback-box'),
+      feedbackIcon: document.getElementById('feedback-icon'),
+      feedbackTitle: document.getElementById('feedback-title'),
+      feedbackExplanation: document.getElementById('feedback-explanation'),
+
+      btnCheck: document.getElementById('btn-check'),
+      btnNext: document.getElementById('btn-next'),
+
+      rankIcon: document.getElementById('rank-icon'),
+      rankTitle: document.getElementById('rank-title'),
+      rankDesc: document.getElementById('rank-desc'),
+      resDiamonds: document.getElementById('res-diamonds'),
+      resPercent: document.getElementById('res-percent'),
+      resStreak: document.getElementById('res-streak'),
+      mistakesSummary: document.getElementById('mistakes-summary'),
+      mistakesList: document.getElementById('mistakes-list'),
+      btnRestart: document.getElementById('btn-restart'),
+      btnRetryMistakes: document.getElementById('btn-retry-mistakes'),
+      mistakesCount: document.getElementById('mistakes-count'),
+
+      btnOpenJson: document.getElementById('btn-open-json'),
+      btnCloseJson: document.getElementById('btn-close-json'),
+      jsonModal: document.getElementById('json-modal'),
+      jsonTextarea: document.getElementById('json-textarea'),
+      jsonStatus: document.getElementById('json-status'),
+      btnCopyJson: document.getElementById('btn-copy-json'),
+      btnResetJson: document.getElementById('btn-reset-json'),
+      btnApplyJson: document.getElementById('btn-apply-json')
+    };
+
+    /* ============================================================
+       Pomocné funkce
+       ============================================================ */
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatSentence(veta) {
+      return escapeHtml(veta).replace(/\*\*(.+?)\*\*/g, '<span class="verb-highlight">$1</span>');
+    }
+
+    function updateHUD() {
+      const total = state.activeQuestions.length || 1;
+      const currentNum = Math.min(state.currentIndex + 1, total);
+      const completed = state.isChecked ? currentNum : state.currentIndex;
+      const percent = Math.round((completed / total) * 100);
+
+      els.hudProgress.textContent = `${currentNum}/${total}`;
+      els.hudDiamonds.textContent = state.diamonds;
+      els.hudStreak.textContent = state.streak;
+      els.hudXpBar.style.width = `${percent}%`;
+    }
+
+    /* ============================================================
+       Herní logika
+       ============================================================ */
+    function startGame(questionSet) {
+      state.activeQuestions = JSON.parse(JSON.stringify(questionSet));
+      state.currentIndex = 0;
+      state.diamonds = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.mistakes = [];
+
+      els.resultScreen.classList.add('hidden');
+      els.gameScreen.classList.remove('hidden');
+      els.actionBar.classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const ore = ORE_TYPES[state.currentIndex % ORE_TYPES.length];
+
+      state.selection = { osoba: null, cislo: null, zpusob: null, cas: null };
+      state.isChecked = false;
+
+      // Věta & blok rudy
+      els.sentenceText.innerHTML = formatSentence(q.veta);
+      els.oreBlock.className = 'w-12 h-12 sm:w-14 sm:h-14';
+      els.oreBlock.innerHTML = createOreSvg(ore);
+      els.oreReward.classList.add('hidden');
+      els.oreReward.classList.remove('animate-reward-pop');
+      els.oreRewardEmoji.textContent = ore.emoji;
+
+      // Reset tlačítek
+      CATEGORIES.forEach((cat) => {
+        const container = document.querySelector(`[data-category="${cat}"]`);
+        const badge = document.getElementById(`badge-${cat}`);
+        badge.classList.add('hidden');
+        badge.textContent = '';
+
+        container.querySelectorAll('button').forEach((btn) => {
+          btn.disabled = false;
+          btn.classList.remove('mc-btn-selected', 'mc-btn-correct', 'mc-btn-wrong');
+        });
+      });
+
+      els.warningBanner.classList.add('hidden');
+      els.feedbackBox.classList.add('hidden');
+      els.btnCheck.classList.remove('hidden');
+      els.btnNext.classList.add('hidden');
+
+      updateHUD();
+    }
+
+    function handleOptionClick(category, value, clickedBtn) {
+      if (state.isChecked) return;
+      SoundFX.click();
+      state.selection[category] = value;
+
+      const container = document.querySelector(`[data-category="${category}"]`);
+      container.querySelectorAll('button').forEach((btn) => btn.classList.remove('mc-btn-selected'));
+      clickedBtn.classList.add('mc-btn-selected');
+      els.warningBanner.classList.add('hidden');
+    }
+
+    function checkAnswer() {
+      if (state.isChecked) return;
+
+      const missing = CATEGORIES.some((cat) => !state.selection[cat]);
+      if (missing) {
+        SoundFX.error();
+        els.warningBanner.classList.remove('hidden');
+        els.oreBlock.classList.remove('animate-ore-error');
+        void els.oreBlock.offsetWidth;
+        els.oreBlock.classList.add('animate-ore-error');
+        return;
+      }
+
+      state.isChecked = true;
+      const q = state.activeQuestions[state.currentIndex];
+      let allCorrect = true;
+
+      CATEGORIES.forEach((cat) => {
+        const userVal = state.selection[cat];
+        const correctVal = q[cat];
+        const isRight = userVal === correctVal;
+        if (!isRight) allCorrect = false;
+
+        const container = document.querySelector(`[data-category="${cat}"]`);
+        const badge = document.getElementById(`badge-${cat}`);
+
+        badge.classList.remove('hidden', 'bg-[#169c49]', 'bg-[#b82b2b]');
+        if (isRight) {
+          badge.classList.add('bg-[#169c49]', 'text-white');
+          badge.textContent = '✔ Správně';
+        } else {
+          badge.classList.add('bg-[#b82b2b]', 'text-white');
+          badge.textContent = `✘ ${correctVal}`;
+        }
+
+        container.querySelectorAll('button').forEach((btn) => {
+          btn.disabled = true;
+          const val = btn.dataset.value;
+          if (val === correctVal) {
+            btn.classList.remove('mc-btn-selected');
+            btn.classList.add('mc-btn-correct');
+          } else if (val === userVal && !isRight) {
+            btn.classList.remove('mc-btn-selected');
+            btn.classList.add('mc-btn-wrong');
+          }
+        });
+      });
+
+      els.feedbackBox.classList.remove('hidden');
+      els.feedbackExplanation.textContent = q.vysvetleni;
+
+      if (allCorrect) {
+        state.diamonds += 1;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+
+        SoundFX.success();
+        els.oreBlock.classList.add('animate-ore-break');
+        els.oreReward.classList.remove('hidden');
+        void els.oreReward.offsetWidth;
+        els.oreReward.classList.add('animate-reward-pop');
+
+        els.feedbackIcon.textContent = '💎';
+        els.feedbackTitle.textContent = 'Vytěženo! Skvělá práce!';
+        els.feedbackTitle.className = 'text-[#4aedd9]';
+      } else {
+        state.streak = 0;
+        state.mistakes.push(q);
+
+        SoundFX.error();
+        els.oreBlock.classList.remove('animate-ore-error');
+        void els.oreBlock.offsetWidth;
+        els.oreBlock.classList.add('animate-ore-error');
+
+        els.feedbackIcon.textContent = '🧱';
+        els.feedbackTitle.textContent = 'Těsně vedle, zkontroluj opravu:';
+        els.feedbackTitle.className = 'text-[#ff7070]';
+      }
+
+      els.btnCheck.classList.add('hidden');
+      els.btnNext.classList.remove('hidden');
+      els.btnNext.textContent =
+        state.currentIndex + 1 >= state.activeQuestions.length
+          ? '🏆 VÝSLEDKY'
+          : 'DALŠÍ BLOK ➡️';
+
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      SoundFX.click();
+      if (state.currentIndex + 1 < state.activeQuestions.length) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function getRank(percent) {
+      if (percent === 100) {
+        return {
+          icon: '🌌',
+          title: 'Netheritový mistr',
+          desc: 'Absolutní dokonalost! Ani jediná chyba – slovesa zvládáš na jedničku s hvězdičkou.'
+        };
+      }
+      if (percent >= 80) {
+        return {
+          icon: '💎',
+          title: 'Diamantový krumpáč',
+          desc: 'Parádní výkon! Těžíš diamanty skoro na každém kroku.'
+        };
+      }
+      if (percent >= 60) {
+        return {
+          icon: '⛏️',
+          title: 'Železný krumpáč',
+          desc: 'Dobrý základ! Zkus si ještě procvičit chyby a příště budeš diamantový.'
+        };
+      }
+      if (percent >= 35) {
+        return {
+          icon: '🪨',
+          title: 'Kamenný krumpáč',
+          desc: 'Už se rozjíždíš! Mrkni na přehled chyb a zkus si je opravit.'
+        };
+      }
+      return {
+        icon: '🪵',
+        title: 'Dřevěný krumpáč',
+        desc: 'Každý mistr jednou začínal se dřevem. Zkus procvičit chyby a půjde to líp!'
+      };
+    }
+
+    function showResults() {
+      SoundFX.victory();
+      const total = state.activeQuestions.length || 1;
+      const percent = Math.round((state.diamonds / total) * 100);
+      const rank = getRank(percent);
+
+      els.rankIcon.textContent = rank.icon;
+      els.rankTitle.textContent = rank.title;
+      els.rankDesc.textContent = rank.desc;
+      els.resDiamonds.textContent = `${state.diamonds}/${total}`;
+      els.resPercent.textContent = `${percent} %`;
+      els.resStreak.textContent = state.maxStreak;
+
+      if (state.mistakes.length > 0) {
+        els.mistakesCount.textContent = state.mistakes.length;
+        els.btnRetryMistakes.classList.remove('hidden');
+        els.mistakesSummary.classList.remove('hidden');
+        els.mistakesList.innerHTML = state.mistakes
+          .map(
+            (m) => `
+            <li class="border-b border-gray-800 pb-1 last:border-0">
+              <span class="text-[#4aedd9] font-bold">${escapeHtml(m.sloveso)}</span>:
+              ${escapeHtml(m.osoba)} os., ${escapeHtml(m.cislo)}, ${escapeHtml(m.zpusob)}, čas: ${escapeHtml(m.cas)}
+            </li>`
+          )
+          .join('');
+      } else {
+        els.btnRetryMistakes.classList.add('hidden');
+        els.mistakesSummary.classList.add('hidden');
+      }
+
+      els.gameScreen.classList.add('hidden');
+      els.actionBar.classList.add('hidden');
+      els.resultScreen.classList.remove('hidden');
+    }
+
+    /* ============================================================
+       JSON Editor + localStorage
+       ============================================================ */
+    function showJsonStatus(msg, isError = false) {
+      els.jsonStatus.textContent = msg;
+      els.jsonStatus.classList.remove('hidden', 'bg-[#169c49]', 'bg-[#b82b2b]');
+      els.jsonStatus.classList.add(isError ? 'bg-[#b82b2b]' : 'bg-[#169c49]', 'text-white');
+    }
+
+    function openJsonModal() {
+      SoundFX.click();
+      els.jsonTextarea.value = JSON.stringify(state.allQuestions, null, 2);
+      els.jsonStatus.classList.add('hidden');
+      els.jsonModal.classList.remove('hidden');
+    }
+
+    function closeJsonModal() {
+      SoundFX.click();
+      els.jsonModal.classList.add('hidden');
+    }
+
+    function copyJson() {
+      els.jsonTextarea.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          SoundFX.success();
+          showJsonStatus('JSON byl zkopírován do schránky!');
+        } else {
+          showJsonStatus('Zkopíruj text ručně.', true);
+        }
+      } catch (e) {
+        showJsonStatus('Zkopíruj text ručně.', true);
+      }
+    }
+
+    function applyJson() {
+      try {
+        const parsed = JSON.parse(els.jsonTextarea.value);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('JSON musí být neprázdné pole otázek.');
+        }
+        const required = ['veta', 'sloveso', 'osoba', 'cislo', 'zpusob', 'cas', 'vysvetleni'];
+        parsed.forEach((item, i) => {
+          required.forEach((k) => {
+            if (typeof item[k] !== 'string' || !item[k].trim()) {
+              throw new Error(`Otázka č. ${i + 1} nemá vyplněné pole "${k}".`);
+            }
+          });
+        });
+
+        state.allQuestions = parsed;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        } catch (e) {}
+
+        SoundFX.success();
+        closeJsonModal();
+        startGame(state.allQuestions);
+      } catch (err) {
+        SoundFX.error();
+        showJsonStatus(`Chyba: ${err.message}`, true);
+      }
+    }
+
+    /* ============================================================
+       Události
+       ============================================================ */
+    document.querySelectorAll('[data-category]').forEach((group) => {
+      const cat = group.dataset.category;
+      group.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => handleOptionClick(cat, btn.dataset.value, btn));
+      });
+    });
+
+    els.btnCheck.addEventListener('click', checkAnswer);
+    els.btnNext.addEventListener('click', nextQuestion);
+
+    els.btnRestart.addEventListener('click', () => {
+      SoundFX.click();
+      startGame(state.allQuestions);
+    });
+
+    els.btnRetryMistakes.addEventListener('click', () => {
+      SoundFX.click();
+      if (state.mistakes.length > 0) startGame(state.mistakes);
+    });
+
+    els.btnSound.addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      els.soundIcon.textContent = SoundFX.enabled ? '🔊' : '🔇';
+      if (SoundFX.enabled) SoundFX.click();
+    });
+
+    els.btnOpenJson.addEventListener('click', openJsonModal);
+    els.btnCloseJson.addEventListener('click', closeJsonModal);
+    els.btnCopyJson.addEventListener('click', copyJson);
+    els.btnApplyJson.addEventListener('click', applyJson);
+
+    els.btnResetJson.addEventListener('click', () => {
+      SoundFX.click();
+      els.jsonTextarea.value = JSON.stringify(DEFAULT_QUESTIONS, null, 2);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      showJsonStatus('Obnoveno výchozích 15 otázek. Klikni na "Uložit a spustit hru".');
+    });
+
+    els.jsonModal.addEventListener('click', (e) => {
+      if (e.target === els.jsonModal) closeJsonModal();
+    });
+
+    window.onload = function () {
+      startGame(state.allQuestions);
+    };
+  </script>
+</body>
+</html>
