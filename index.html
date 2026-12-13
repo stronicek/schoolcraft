@@ -571,9 +571,9 @@
           <div class="space-y-1">
             <div class="text-[11px] font-pixel text-[#fcee4b]">1. Osoba</div>
             <div class="grid grid-cols-3 gap-1.5" data-cat="osoba">
-              <button type="button" data-val="1." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">1. (já/my)</button>
-              <button type="button" data-val="2." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">2. (ty/vy)</button>
-              <button type="button" data-val="3." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">3. (on/oni)</button>
+              <button type="button" data-val="1." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">1. osoba</button>
+              <button type="button" data-val="2." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">2. osoba</button>
+              <button type="button" data-val="3." class="opt-btn mc-btn text-xs sm:text-sm font-pixel">3. osoba</button>
             </div>
           </div>
 
@@ -620,7 +620,7 @@
     <div class="shrink-0 bg-[#1e1e26] border-t-[3px] border-black px-3 pt-2 safe-bottom">
       <div class="max-w-xl mx-auto">
         <button id="btn-game-action" type="button" disabled class="mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base">
-          ⛏️ Zkontrolovat
+          ⛏️ Vytěžit odpověď!
         </button>
       </div>
     </div>
@@ -1888,7 +1888,7 @@
       document.getElementById('feedback-box').classList.add('hidden');
       const actionBtn = document.getElementById('btn-game-action');
       actionBtn.disabled = true;
-      actionBtn.textContent = '⛏️ Zkontrolovat';
+      actionBtn.textContent = '⛏️ Vytěžit odpověď!';
       actionBtn.className = 'mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base';
     }
 
