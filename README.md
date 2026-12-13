@@ -1,1 +1,1 @@
-# slovesocraft
+# Schoolcraft v0.1
