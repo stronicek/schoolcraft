@@ -347,44 +347,46 @@
         </button>
       </form>
 
-      <!-- Rychlé přihlášení uložených profilů -->
-      <div id="local-profiles-box" class="hidden pt-2 border-t-2 border-black">
-        <p class="font-pixel text-[11px] text-gray-400 mb-1.5">Rychlé přihlášení na tomto zařízení:</p>
+      <!-- Rychlé přepnutí lokálně uložených profilů -->
+      <div id="local-profiles-box" class="hidden pt-2 border-t-2 border-black space-y-1.5">
+        <p class="font-pixel text-[11px] text-gray-400">Uložené profily na tomto zařízení:</p>
         <div id="local-profiles-list" class="space-y-1.5"></div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       2. HORNÍ LIŠTA MENU (ZOBRAZUJE SE NA HLAVNÍ OBRAZOVCE A PŘEDMĚTU)
+       2. HORNÍ LIŠTA MENU (PROFIL, DIAMANTY, STATISTIKY, ŽEBŘÍČEK)
        ============================================================ -->
   <header id="menu-header" class="hidden w-full max-w-xl mx-auto px-2.5 pt-2 pb-1 shrink-0">
     <div class="mc-panel px-2.5 py-2 flex items-center justify-between gap-2">
-      <!-- Levá část: Avatar + Jméno + Třída -->
-      <button id="btn-open-profile-bar" type="button" class="flex items-center gap-2 min-w-0 text-left">
-        <div id="bar-avatar" class="w-9 h-9 shrink-0 border-2 border-black bg-[#101015]"></div>
+      <!-- Levá část: Avatar, jméno, třída, diamanty -->
+      <button id="btn-open-profile-bar" type="button" class="flex items-center gap-2 min-w-0 text-left hover:brightness-110 active:translate-y-0.5 transition">
+        <div id="bar-avatar" class="w-9 h-9 border-2 border-black bg-[#18181f] shrink-0"></div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span id="bar-name" class="font-pixel text-sm text-white truncate max-w-[110px] sm:max-w-[160px]">Hráč</span>
-            <span id="bar-grade" class="text-[10px] font-bold bg-[#3d5c20] border border-black px-1.5 py-0.5 text-[#fcee4b] shrink-0">5. třída</span>
+            <span id="bar-name" class="font-pixel text-sm text-white truncate">Hráč</span>
+            <span id="sync-dot" class="text-[11px]" title="Stav synchronizace">☁️</span>
           </div>
-          <div class="flex items-center gap-1 text-xs text-[#4aedd9] font-pixel">
-            <span>💎</span>
-            <span id="bar-diamonds">0</span>
-            <span id="sync-dot" class="ml-1 text-[10px] text-gray-400" title="Stav synchronizace">☁️</span>
+          <div class="flex items-center gap-2 text-[11px] text-gray-300">
+            <span id="bar-grade">5. třída</span>
+            <span class="font-pixel text-[#4aedd9]">💎 <span id="bar-diamonds">0</span></span>
           </div>
         </div>
       </button>
 
-      <!-- Pravá část: Žebříček, Profil, Zvuk -->
+      <!-- Pravá část: Statistiky, Žebříček, Profil, Zvuk -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-open-leaderboard" type="button" class="mc-btn mc-btn-sm mc-btn-gold px-2.5 text-xs font-pixel" title="Žebříček třídy">
+        <button id="btn-open-stats" type="button" class="mc-btn mc-btn-sm px-2 text-xs font-pixel" title="Statistiky">
+          📊
+        </button>
+        <button id="btn-open-leaderboard" type="button" class="mc-btn mc-btn-sm mc-btn-gold px-2 text-xs font-pixel" title="Žebříček třídy">
           🏆
         </button>
-        <button id="btn-open-profile" type="button" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel" title="Profil">
+        <button id="btn-open-profile" type="button" class="mc-btn mc-btn-sm px-2 text-xs font-pixel" title="Profil">
           👤
         </button>
-        <button id="btn-sound-menu" type="button" class="mc-btn mc-btn-sm px-2.5 text-sm" title="Zvuk">
+        <button id="btn-sound-menu" type="button" class="mc-btn mc-btn-sm px-2 text-sm" title="Zvuk">
           <span class="sound-icon-sync">🔊</span>
         </button>
       </div>
@@ -392,101 +394,125 @@
   </header>
 
   <!-- ============================================================
-       3. HLAVNÍ OBRAZOVKA – PŘEDMĚTY (5. TŘÍDA)
+       3. HLAVNÍ OBRAZOVKA – PŘEDMĚTY (5. TŘÍDA) + SPODNÍ LIŠTA
        ============================================================ -->
-  <main id="screen-subjects" class="hidden flex-1 w-full max-w-xl mx-auto px-2.5 py-2 overflow-y-auto no-scrollbar space-y-2.5">
-    <div class="flex items-center justify-between px-1">
-      <div>
-        <h1 class="font-pixel text-lg sm:text-xl text-[#fcee4b] drop-shadow-[1.5px_1.5px_0_#000]">
-          ⛏️ SchoolCraft
-        </h1>
-        <p class="text-xs text-gray-300">Vyber si předmět a vyraz těžit diamanty!</p>
-      </div>
-      <div id="home-pickaxe-badge" class="bg-[#18181f] border-2 border-black px-2 py-1 text-xs font-pixel text-[#4aedd9]">
-        🪵 Dřevěný
-      </div>
-    </div>
-
-    <!-- Mřížka předmětů -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-      <!-- Český jazyk (AKTIVNÍ) -->
-      <button id="btn-subject-cj" type="button" class="mc-panel-dirt p-3.5 text-left hover:brightness-110 active:translate-y-0.5 transition flex items-center gap-3 w-full">
-        <div class="w-12 h-12 bg-[#18181f] border-2 border-black flex items-center justify-center text-2xl shrink-0">
-          📖
+  <main id="screen-subjects" class="hidden flex-1 w-full max-w-xl mx-auto px-2.5 py-2 overflow-y-auto no-scrollbar flex flex-col justify-between gap-3">
+    <div class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h1 class="font-pixel text-lg sm:text-xl text-[#fcee4b] drop-shadow-[1.5px_1.5px_0_#000]">
+            ⛏️ SchoolCraft
+          </h1>
+          <p class="text-xs text-gray-300">Vyber si předmět a vyraz těžit diamanty!</p>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-pixel text-base sm:text-lg text-[#fcee4b]">Český jazyk</span>
-            <span class="text-[11px] font-pixel bg-[#169c49] border border-black px-1.5 py-0.5 text-white">1 úloha</span>
+        <div id="home-pickaxe-badge" class="bg-[#18181f] border-2 border-black px-2 py-1 text-xs font-pixel text-[#4aedd9]">
+          🪵 Dřevěný
+        </div>
+      </div>
+
+      <!-- Pravidelná mřížka 6 předmětů (všechny dlaždice stejně velké) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <!-- 1. Český jazyk (AKTIVNÍ) -->
+        <button id="btn-subject-cj" type="button" class="mc-panel-dirt p-3 text-left hover:brightness-110 active:translate-y-0.5 transition flex flex-col justify-between min-h-[136px] w-full">
+          <div class="flex items-start justify-between gap-1 w-full">
+            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">📖</div>
+            <span class="text-[10px] font-pixel bg-[#169c49] border border-black px-1.5 py-0.5 text-white">1 úloha</span>
           </div>
-          <p class="text-xs text-gray-300 mt-0.5">Určování sloves (100 vět)</p>
-          <div class="mt-1.5 flex items-center gap-2 text-xs font-pixel text-[#4aedd9]">
+          <div class="mt-2">
+            <div class="font-pixel text-sm sm:text-base text-[#fcee4b] leading-tight">Český jazyk</div>
+            <p class="text-[11px] text-gray-300 mt-0.5">Určování sloves</p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-black/50 flex items-center justify-between text-xs font-pixel text-[#4aedd9] w-full">
             <span>💎 <span id="sub-cj-diamonds">0</span></span>
-            <span class="text-[#17dd62]">▶ Otevřít</span>
+            <span class="text-[#17dd62]">▶</span>
           </div>
-        </div>
-      </button>
+        </button>
 
-      <!-- Matematika (Brzy) -->
-      <div class="mc-panel p-3.5 opacity-60 flex items-center gap-3 cursor-not-allowed">
-        <div class="w-12 h-12 bg-[#18181f] border-2 border-black flex items-center justify-center text-2xl shrink-0">
-          🔢
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-pixel text-base text-gray-200">Matematika</span>
+        <!-- 2. Matematika (Brzy) -->
+        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
+          <div class="flex items-start justify-between gap-1 w-full">
+            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">➗</div>
             <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
           </div>
-          <p class="text-xs text-gray-400 mt-0.5">Připravujeme nové výpravy</p>
+          <div class="mt-2">
+            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Matematika</div>
+            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
         </div>
-      </div>
 
-      <!-- Přírodověda (Brzy) -->
-      <div class="mc-panel p-3.5 opacity-60 flex items-center gap-3 cursor-not-allowed">
-        <div class="w-12 h-12 bg-[#18181f] border-2 border-black flex items-center justify-center text-2xl shrink-0">
-          🌿
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-pixel text-base text-gray-200">Přírodověda</span>
+        <!-- 3. Angličtina (Brzy) -->
+        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
+          <div class="flex items-start justify-between gap-1 w-full">
+            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">🇬🇧</div>
             <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
           </div>
-          <p class="text-xs text-gray-400 mt-0.5">Připravujeme nové výpravy</p>
+          <div class="mt-2">
+            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Angličtina</div>
+            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
         </div>
-      </div>
 
-      <!-- Vlastivěda (Brzy) -->
-      <div class="mc-panel p-3.5 opacity-60 flex items-center gap-3 cursor-not-allowed">
-        <div class="w-12 h-12 bg-[#18181f] border-2 border-black flex items-center justify-center text-2xl shrink-0">
-          🗺️
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-pixel text-base text-gray-200">Vlastivěda</span>
+        <!-- 4. Přírodověda (Brzy) -->
+        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
+          <div class="flex items-start justify-between gap-1 w-full">
+            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">🌿</div>
             <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
           </div>
-          <p class="text-xs text-gray-400 mt-0.5">Připravujeme nové výpravy</p>
+          <div class="mt-2">
+            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Přírodověda</div>
+            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
         </div>
-      </div>
 
-      <!-- Angličtina (Brzy) -->
-      <div class="mc-panel p-3.5 opacity-60 flex items-center gap-3 cursor-not-allowed sm:col-span-2">
-        <div class="w-12 h-12 bg-[#18181f] border-2 border-black flex items-center justify-center text-2xl shrink-0">
-          🇬🇧
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-pixel text-base text-gray-200">Angličtina</span>
+        <!-- 5. Vlastivěda (Brzy) -->
+        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
+          <div class="flex items-start justify-between gap-1 w-full">
+            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">🏰</div>
             <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
           </div>
-          <p class="text-xs text-gray-400 mt-0.5">Připravujeme nové výpravy</p>
+          <div class="mt-2">
+            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Vlastivěda</div>
+            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
+        </div>
+
+        <!-- 6. Informatika (Brzy) -->
+        <div class="mc-panel p-3 opacity-60 flex flex-col justify-between min-h-[136px] cursor-not-allowed">
+          <div class="flex items-start justify-between gap-1 w-full">
+            <div class="w-10 h-10 bg-[#18181f] border-2 border-black flex items-center justify-center text-xl shrink-0">💻</div>
+            <span class="text-[10px] font-pixel bg-[#45454a] border border-black px-1.5 py-0.5 text-gray-200">Brzy 🚧</span>
+          </div>
+          <div class="mt-2">
+            <div class="font-pixel text-sm sm:text-base text-gray-200 leading-tight">Informatika</div>
+            <p class="text-[11px] text-gray-400 mt-0.5">Připravujeme</p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-black/40 text-xs font-pixel text-gray-500">💎 0</div>
         </div>
       </div>
     </div>
+
+    <!-- Spodní lišta: Návod, Changelog, O aplikaci -->
+    <footer class="safe-bottom pt-2 border-t-2 border-black/60">
+      <div class="grid grid-cols-3 gap-1.5">
+        <button id="btn-open-guide" type="button" class="mc-btn mc-btn-sm text-xs font-pixel px-1.5">
+          📖 Návod
+        </button>
+        <button id="btn-open-changelog" type="button" class="mc-btn mc-btn-sm text-xs font-pixel px-1.5">
+          📝 Changelog
+        </button>
+        <button id="btn-open-about" type="button" class="mc-btn mc-btn-sm text-xs font-pixel px-1.5">
+          ℹ️ O aplikaci
+        </button>
+      </div>
+    </footer>
   </main>
 
   <!-- ============================================================
-       4. OBRAZOVKA PŘEDMĚTU ČJ – VÝBĚR VÝPRAVY
+       4. OBRAZOVKA PŘEDMĚTU ČJ – SOUPIS ÚLOH → VÝBĚR VÝPRAVY
        ============================================================ -->
   <main id="screen-cj" class="hidden flex-1 w-full max-w-xl mx-auto px-2.5 py-2 overflow-y-auto no-scrollbar flex flex-col justify-between gap-3">
     <div class="space-y-3">
@@ -497,49 +523,55 @@
         <span class="font-pixel text-sm text-[#4aedd9]">📖 Český jazyk</span>
       </div>
 
-      <!-- Karta úlohy -->
-      <div class="mc-panel-dirt p-3.5 space-y-2">
-        <div class="flex items-center gap-2.5">
-          <span class="text-3xl">⛏️</span>
-          <div>
-            <h2 class="font-pixel text-lg sm:text-xl text-[#fcee4b]">Určování sloves</h2>
-            <p class="text-xs text-gray-200">Osoba, číslo, způsob, čas • Databáze 100 vět</p>
+      <!-- Soupis úloh -->
+      <div class="space-y-2">
+        <p class="font-pixel text-xs text-gray-300 px-0.5">1. Vyber úlohu k procvičení:</p>
+        <button id="btn-task-slovesa" type="button" class="mc-panel-dirt p-3.5 text-left w-full transition hover:brightness-110 space-y-2 border-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-3xl">⛏️</span>
+              <div>
+                <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">Určování sloves</h2>
+                <p class="text-xs text-gray-200">Osoba, číslo, způsob, čas • 100 vět pro 5. třídu</p>
+              </div>
+            </div>
+            <span id="task-slovesa-check" class="text-xs font-pixel bg-[#18181f] border border-black px-2 py-1 text-gray-300 shrink-0">Vybrat</span>
           </div>
-        </div>
 
-        <!-- Info o dřívějších chybách -->
-        <div id="cj-mistakes-info" class="hidden bg-[#18181f] border-2 border-black px-2.5 py-2 text-xs text-gray-200 flex items-center justify-between gap-2">
-          <span>🔁 Máš <strong id="cj-mistakes-count" class="text-[#ff7070]">0</strong> vět k procvičení chyb.</span>
-          <span class="text-[#4aedd9] font-pixel shrink-0">+2 💎 za opravu</span>
-        </div>
+          <!-- Info o dřívějších chybách -->
+          <div id="cj-mistakes-info" class="hidden bg-[#18181f] border-2 border-black px-2.5 py-1.5 text-xs text-gray-200 flex items-center justify-between gap-2">
+            <span>🔁 Máš <strong id="cj-mistakes-count" class="text-[#ff7070]">0</strong> vět k procvičení chyb.</span>
+            <span class="text-[#4aedd9] font-pixel shrink-0">+2 💎 za opravu</span>
+          </div>
+        </button>
       </div>
 
-      <!-- Výběr výpravy -->
-      <div class="mc-panel p-3 space-y-2">
-        <p class="font-pixel text-sm text-[#fcee4b]">Vyber si délku výpravy:</p>
+      <!-- Výběr délky výpravy (zobrazí se až po kliknutí na úlohu) -->
+      <div id="expedition-panel" class="hidden mc-panel p-3 space-y-2">
+        <p class="font-pixel text-sm text-[#fcee4b]">2. Vyber si délku výpravy:</p>
         <div class="grid grid-cols-3 gap-2" id="expedition-selector">
           <button type="button" data-len="5" class="mc-btn flex-col py-2.5 px-1.5 text-center">
             <span class="text-xl mb-0.5">🪵</span>
             <span class="font-pixel text-xs sm:text-sm">Malá</span>
-            <span class="text-[11px] text-gray-200">5 otázek</span>
+            <span class="text-[11px] text-gray-200">5 úloh</span>
           </button>
-          <button type="button" data-len="10" class="mc-btn mc-btn-selected flex-col py-2.5 px-1.5 text-center">
+          <button type="button" data-len="10" class="mc-btn flex-col py-2.5 px-1.5 text-center">
             <span class="text-xl mb-0.5">⛏️</span>
             <span class="font-pixel text-xs sm:text-sm">Střední</span>
-            <span class="text-[11px] text-gray-200">10 otázek</span>
+            <span class="text-[11px] text-gray-200">10 úloh</span>
           </button>
           <button type="button" data-len="20" class="mc-btn flex-col py-2.5 px-1.5 text-center">
             <span class="text-xl mb-0.5">💎</span>
             <span class="font-pixel text-xs sm:text-sm">Velká</span>
-            <span class="text-[11px] text-gray-200">20 otázek</span>
+            <span class="text-[11px] text-gray-200">20 úloh</span>
           </button>
         </div>
       </div>
     </div>
 
     <div class="safe-bottom pt-1">
-      <button id="btn-start-expedition" type="button" class="mc-btn mc-btn-green w-full min-h-[54px] font-pixel text-lg sm:text-xl tracking-wide">
-        🚀 VYRAZIT NA VÝPRAVU
+      <button id="btn-start-expedition" type="button" disabled class="mc-btn mc-btn-green w-full min-h-[54px] font-pixel text-lg sm:text-xl tracking-wide">
+        ⛏️ VYRAZIT NA VÝPRAVU
       </button>
     </div>
   </main>
@@ -784,26 +816,30 @@
       <!-- Diamanty po předmětech -->
       <div class="bg-[#18181f] border-2 border-black p-2.5 space-y-1.5">
         <p class="font-pixel text-xs text-[#fcee4b]">💎 Diamanty podle předmětů:</p>
-        <div class="grid grid-cols-5 gap-1 text-center text-[11px]">
+        <div class="grid grid-cols-6 gap-1 text-center text-[11px]">
           <div class="bg-[#26262e] border border-black p-1">
             <div>📖</div>
             <div id="prof-sub-cj" class="font-pixel text-[#4aedd9]">0</div>
           </div>
           <div class="bg-[#26262e] border border-black p-1 opacity-60">
-            <div>🔢</div>
+            <div>➗</div>
             <div id="prof-sub-ma" class="font-pixel text-gray-300">0</div>
+          </div>
+          <div class="bg-[#26262e] border border-black p-1 opacity-60">
+            <div>🇬🇧</div>
+            <div id="prof-sub-aj" class="font-pixel text-gray-300">0</div>
           </div>
           <div class="bg-[#26262e] border border-black p-1 opacity-60">
             <div>🌿</div>
             <div id="prof-sub-pr" class="font-pixel text-gray-300">0</div>
           </div>
           <div class="bg-[#26262e] border border-black p-1 opacity-60">
-            <div>🗺️</div>
+            <div>🏰</div>
             <div id="prof-sub-vl" class="font-pixel text-gray-300">0</div>
           </div>
           <div class="bg-[#26262e] border border-black p-1 opacity-60">
-            <div>🇬🇧</div>
-            <div id="prof-sub-aj" class="font-pixel text-gray-300">0</div>
+            <div>💻</div>
+            <div id="prof-sub-inf" class="font-pixel text-gray-300">0</div>
           </div>
         </div>
       </div>
@@ -843,16 +879,97 @@
       <div id="lb-tabs" class="flex gap-1 overflow-x-auto no-scrollbar pb-2 mb-1 border-b-2 border-black shrink-0">
         <button type="button" data-lb-tab="total" class="mc-btn mc-btn-sm mc-btn-selected px-2.5 text-xs font-pixel shrink-0">🏆 Celkem</button>
         <button type="button" data-lb-tab="cj" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">📖 ČJ</button>
-        <button type="button" data-lb-tab="ma" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">🔢 Mat</button>
-        <button type="button" data-lb-tab="pr" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">🌿 Přír</button>
-        <button type="button" data-lb-tab="vl" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">🗺️ Vlas</button>
+        <button type="button" data-lb-tab="ma" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">➗ MA</button>
         <button type="button" data-lb-tab="aj" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">🇬🇧 AJ</button>
+        <button type="button" data-lb-tab="pr" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">🌿 PŘ</button>
+        <button type="button" data-lb-tab="vl" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">🏰 VL</button>
+        <button type="button" data-lb-tab="inf" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel shrink-0">💻 INF</button>
       </div>
 
       <!-- Seznam hráčů -->
       <div id="lb-content" class="flex-1 overflow-y-auto no-scrollbar space-y-1.5 min-h-[220px] py-1">
         <p class="text-center text-xs text-gray-400 py-8">Načítám žebříček...</p>
       </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODÁL: PODROBNÉ STATISTIKY
+       ============================================================ -->
+  <div id="modal-stats" class="hidden fixed inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="mc-panel w-full max-w-lg max-h-[90dvh] flex flex-col p-3.5 sm:p-4 safe-bottom overflow-y-auto no-scrollbar space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">📊 Podrobné statistiky</h2>
+        <button id="btn-close-stats" type="button" class="mc-btn mc-btn-sm mc-btn-red px-3 text-xs font-pixel">✕ Zavřít</button>
+      </div>
+
+      <!-- Postup krumpáče -->
+      <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span id="stats-pickaxe-cur" class="font-pixel text-[#4aedd9]">🪵 Dřevěný krumpáč</span>
+          <span id="stats-pickaxe-next" class="text-gray-300 text-xs">Do dalšího: 50 💎</span>
+        </div>
+        <div class="mc-xp-track w-full">
+          <div id="stats-pickaxe-bar" class="mc-xp-fill" style="width: 0%;"></div>
+          <div class="mc-xp-segments"></div>
+        </div>
+      </div>
+
+      <!-- Celkové karty -->
+      <div class="grid grid-cols-3 gap-1.5 text-center">
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[10px] text-gray-400">Diamanty</div>
+          <div id="st-diamonds" class="font-pixel text-base text-[#4aedd9]">0 💎</div>
+        </div>
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[10px] text-gray-400">Výpravy</div>
+          <div id="st-expeditions" class="font-pixel text-base text-white">0 ⛏️</div>
+        </div>
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[10px] text-gray-400">Zodpovězeno</div>
+          <div id="st-answered" class="font-pixel text-base text-white">0 📝</div>
+        </div>
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[10px] text-gray-400">Úspěšnost</div>
+          <div id="st-accuracy" class="font-pixel text-base text-[#17dd62]">0 %</div>
+        </div>
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[10px] text-gray-400">Nejlepší série</div>
+          <div id="st-streak" class="font-pixel text-base text-[#fcee4b]">0 🔥</div>
+        </div>
+        <div class="bg-[#18181f] border-2 border-black p-2">
+          <div class="text-[10px] text-gray-400">Opravy / Chyby</div>
+          <div id="st-mistakes" class="font-pixel text-base text-[#fcee4b]">0 / 0 🎯</div>
+        </div>
+      </div>
+
+      <!-- Statistiky po předmětech -->
+      <div class="bg-[#18181f] border-2 border-black p-2.5 space-y-1.5">
+        <p class="font-pixel text-xs text-[#fcee4b]">📚 Přehled podle předmětů:</p>
+        <div id="st-subjects-list" class="space-y-1 text-xs"></div>
+      </div>
+
+      <!-- Detail ČJ: kategorie sloves -->
+      <div class="bg-[#18181f] border-2 border-black p-2.5 space-y-2">
+        <p class="font-pixel text-xs text-[#fcee4b]">📖 Český jazyk – detail sloves:</p>
+        <div id="st-verbs-list" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODÁL: NÁVOD / CHANGELOG / O APLIKACI
+       ============================================================ -->
+  <div id="modal-info" class="hidden fixed inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="mc-panel w-full max-w-lg max-h-[88dvh] flex flex-col p-4 safe-bottom space-y-3">
+      <div class="flex items-center justify-between gap-2 border-b-2 border-black pb-2">
+        <h2 id="info-modal-title" class="font-pixel text-base sm:text-lg text-[#fcee4b]">Informace</h2>
+        <button id="btn-close-info-x" type="button" class="mc-btn mc-btn-sm mc-btn-red px-2.5 text-xs font-pixel">✕</button>
+      </div>
+      <div id="info-modal-body" class="flex-1 overflow-y-auto no-scrollbar text-xs sm:text-sm text-gray-200 space-y-2.5 leading-relaxed"></div>
+      <button id="btn-close-info-back" type="button" class="mc-btn mc-btn-gold w-full font-pixel text-sm">
+        ⬅️ Zpět
+      </button>
     </div>
   </div>
 
@@ -1002,11 +1119,11 @@
        ------------------------------------------------------------ */
     const PICKAXES = [
       { min: 0, icon: '🪵', name: 'Dřevěný krumpáč' },
-      { min: 15, icon: '🪨', name: 'Kamenný krumpáč' },
-      { min: 40, icon: '⛏️', name: 'Železný krumpáč' },
-      { min: 80, icon: '🪙', name: 'Zlatý krumpáč' },
-      { min: 140, icon: '💎', name: 'Diamantový krumpáč' },
-      { min: 250, icon: '🌌', name: 'Netheritový krumpáč' }
+      { min: 50, icon: '🪨', name: 'Kamenný krumpáč' },
+      { min: 150, icon: '⛓️', name: 'Železný krumpáč' },
+      { min: 300, icon: '🥇', name: 'Zlatý krumpáč' },
+      { min: 500, icon: '💎', name: 'Diamantový krumpáč' },
+      { min: 750, icon: '🌌', name: 'Netheritový krumpáč' }
     ];
 
     function getPickaxe(diamonds) {
@@ -1015,6 +1132,13 @@
         if (diamonds >= p.min) current = p;
       }
       return current;
+    }
+
+    function getNextPickaxe(diamonds) {
+      for (const p of PICKAXES) {
+        if (diamonds < p.min) return p;
+      }
+      return null;
     }
 
     const ORE_TYPES = [
@@ -1257,7 +1381,7 @@
         avatar,
         grade,
         diamonds: 0,
-        subjectDiamonds: { cj: 0, ma: 0, pr: 0, vl: 0, aj: 0 },
+        subjectDiamonds: { cj: 0, ma: 0, aj: 0, pr: 0, vl: 0, inf: 0 },
         xp: 0,
         bestStreak: 0,
         roundsPlayed: 0,
@@ -1268,6 +1392,27 @@
           zpusob: { ok: 0, total: 0 },
           cas: { ok: 0, total: 0 }
         },
+        stats: {
+          expeditions: 0,
+          totalAnswered: 0,
+          totalCorrect: 0,
+          repairedMistakes: 0,
+          subjectStats: {
+            cj: { answered: 0, correct: 0 },
+            ma: { answered: 0, correct: 0 },
+            aj: { answered: 0, correct: 0 },
+            pr: { answered: 0, correct: 0 },
+            vl: { answered: 0, correct: 0 },
+            inf: { answered: 0, correct: 0 }
+          },
+          verbTypes: {
+            pritomny: { ok: 0, total: 0 },
+            minuly: { ok: 0, total: 0 },
+            budouci: { ok: 0, total: 0 },
+            rozkazovaci: { ok: 0, total: 0 },
+            podminovaci: { ok: 0, total: 0 }
+          }
+        },
         updatedAt: Date.now()
       };
     }
@@ -1276,12 +1421,19 @@
       const base = createEmptyProfile(id || p.id, p.name || 'Hráč', p.pinHash || '', p.avatar || 'steve', p.grade || '5');
       const merged = { ...base, ...p, id: id || p.id };
       if (!merged.subjectDiamonds) {
-        merged.subjectDiamonds = { cj: merged.diamonds || 0, ma: 0, pr: 0, vl: 0, aj: 0 };
+        merged.subjectDiamonds = { cj: merged.diamonds || 0, ma: 0, aj: 0, pr: 0, vl: 0, inf: 0 };
       } else {
-        merged.subjectDiamonds = { cj: 0, ma: 0, pr: 0, vl: 0, aj: 0, ...merged.subjectDiamonds };
+        merged.subjectDiamonds = { cj: 0, ma: 0, aj: 0, pr: 0, vl: 0, inf: 0, ...merged.subjectDiamonds };
       }
       if (!merged.mistakes) merged.mistakes = {};
       if (!merged.categoryStats) merged.categoryStats = base.categoryStats;
+      merged.stats = {
+        ...base.stats,
+        ...(merged.stats || {}),
+        expeditions: merged.stats?.expeditions ?? merged.roundsPlayed ?? 0,
+        subjectStats: { ...base.stats.subjectStats, ...(merged.stats?.subjectStats || {}) },
+        verbTypes: { ...base.stats.verbTypes, ...(merged.stats?.verbTypes || {}) }
+      };
       return merged;
     }
 
@@ -1318,7 +1470,8 @@
     const appState = {
       profile: null,
       regAvatar: 'steve',
-      expeditionLen: 10,
+      selectedTask: null,
+      expeditionLen: null,
       lbTab: 'total',
       lbCache: [],
       game: {
@@ -1357,6 +1510,7 @@
           roundsPlayed: profile.roundsPlayed,
           mistakes: profile.mistakes,
           categoryStats: profile.categoryStats,
+          stats: profile.stats,
           updatedAt: profile.updatedAt
         });
         await setDoc(doc(db, 'leaderboard', profile.id), {
@@ -1596,10 +1750,23 @@
     });
 
     /* ------------------------------------------------------------
-       10. VÝBĚR VÝPRAVY A VÁŽENÝ NÁHODNÝ VÝBĚR OTÁZEK
+       10. VÝBĚR ÚLOHY, VÝPRAVY A VÁŽENÝ NÁHODNÝ VÝBĚR OTÁZEK
        ------------------------------------------------------------ */
+    function resetCjSelection() {
+      appState.selectedTask = null;
+      appState.expeditionLen = null;
+      document.getElementById('expedition-panel').classList.add('hidden');
+      document.getElementById('btn-start-expedition').disabled = true;
+      const taskBtn = document.getElementById('btn-task-slovesa');
+      taskBtn.classList.remove('border-[#4aedd9]');
+      document.getElementById('task-slovesa-check').textContent = 'Vybrat';
+      document.getElementById('task-slovesa-check').className = 'text-xs font-pixel bg-[#18181f] border border-black px-2 py-1 text-gray-300 shrink-0';
+      document.querySelectorAll('#expedition-selector button').forEach((b) => b.classList.remove('mc-btn-selected'));
+    }
+
     document.getElementById('btn-subject-cj').addEventListener('click', () => {
       SoundFX.click();
+      resetCjSelection();
       showScreen('cj');
     });
 
@@ -1608,12 +1775,26 @@
       showScreen('subjects');
     });
 
+    document.getElementById('btn-task-slovesa').addEventListener('click', () => {
+      SoundFX.click();
+      appState.selectedTask = 'slovesa';
+      const taskBtn = document.getElementById('btn-task-slovesa');
+      taskBtn.classList.add('border-[#4aedd9]');
+      const badge = document.getElementById('task-slovesa-check');
+      badge.textContent = '✔ Vybráno';
+      badge.className = 'text-xs font-pixel bg-[#169c49] border border-black px-2 py-1 text-white shrink-0';
+      document.getElementById('expedition-panel').classList.remove('hidden');
+    });
+
     document.querySelectorAll('#expedition-selector button').forEach((btn) => {
       btn.addEventListener('click', () => {
         SoundFX.click();
         appState.expeditionLen = parseInt(btn.dataset.len, 10);
         document.querySelectorAll('#expedition-selector button').forEach((b) => b.classList.remove('mc-btn-selected'));
         btn.classList.add('mc-btn-selected');
+        if (appState.selectedTask) {
+          document.getElementById('btn-start-expedition').disabled = false;
+        }
       });
     });
 
@@ -1644,6 +1825,7 @@
     }
 
     function startExpedition() {
+      if (!appState.expeditionLen) return;
       SoundFX.click();
       const g = appState.game;
       g.questions = pickWeightedQuestions(appState.expeditionLen);
@@ -1810,6 +1992,24 @@
       fb.classList.remove('hidden');
       document.getElementById('feedback-explanation').textContent = q.vysvetleni;
 
+      // Zápis do podrobných statistik sloves a předmětu ČJ
+      if (appState.profile) {
+        const st = appState.profile.stats;
+        st.totalAnswered = (st.totalAnswered || 0) + 1;
+        st.subjectStats.cj.answered = (st.subjectStats.cj.answered || 0) + 1;
+        let vtKey = 'pritomny';
+        if (q.zpusob === 'rozkazovací') vtKey = 'rozkazovaci';
+        else if (q.zpusob === 'podmiňovací') vtKey = 'podminovaci';
+        else if (q.cas === 'minulý') vtKey = 'minuly';
+        else if (q.cas === 'budoucí') vtKey = 'budouci';
+        st.verbTypes[vtKey].total = (st.verbTypes[vtKey].total || 0) + 1;
+        if (allCorrect) {
+          st.totalCorrect = (st.totalCorrect || 0) + 1;
+          st.subjectStats.cj.correct = (st.subjectStats.cj.correct || 0) + 1;
+          st.verbTypes[vtKey].ok = (st.verbTypes[vtKey].ok || 0) + 1;
+        }
+      }
+
       if (allCorrect) {
         const gain = q.isRetry ? 2 : 1;
         g.earnedDiamonds += gain;
@@ -1819,9 +2019,12 @@
 
         if (q.isRetry) {
           g.repairedCount += 1;
-          if (appState.profile && appState.profile.mistakes[q.id]) {
-            appState.profile.mistakes[q.id] = Math.max(0, appState.profile.mistakes[q.id] - 1);
-            if (appState.profile.mistakes[q.id] === 0) delete appState.profile.mistakes[q.id];
+          if (appState.profile) {
+            appState.profile.stats.repairedMistakes = (appState.profile.stats.repairedMistakes || 0) + 1;
+            if (appState.profile.mistakes[q.id]) {
+              appState.profile.mistakes[q.id] = Math.max(0, appState.profile.mistakes[q.id] - 1);
+              if (appState.profile.mistakes[q.id] === 0) delete appState.profile.mistakes[q.id];
+            }
           }
         }
 
@@ -1885,6 +2088,7 @@
       p.subjectDiamonds.cj = (p.subjectDiamonds.cj || 0) + g.earnedDiamonds;
       p.xp += g.earnedDiamonds * 10;
       p.roundsPlayed = (p.roundsPlayed || 0) + 1;
+      p.stats.expeditions = (p.stats.expeditions || 0) + 1;
       if (g.maxStreak > (p.bestStreak || 0)) p.bestStreak = g.maxStreak;
       const newPickaxe = getPickaxe(p.diamonds);
 
@@ -1956,10 +2160,10 @@
 
       document.getElementById('prof-sub-cj').textContent = p.subjectDiamonds?.cj ?? p.diamonds;
       document.getElementById('prof-sub-ma').textContent = p.subjectDiamonds?.ma ?? 0;
+      document.getElementById('prof-sub-aj').textContent = p.subjectDiamonds?.aj ?? 0;
       document.getElementById('prof-sub-pr').textContent = p.subjectDiamonds?.pr ?? 0;
       document.getElementById('prof-sub-vl').textContent = p.subjectDiamonds?.vl ?? 0;
-      document.getElementById('prof-sub-aj').textContent = p.subjectDiamonds?.aj ?? 0;
-
+      document.getElementById('prof-sub-inf').textContent = p.subjectDiamonds?.inf ?? 0;
       const labels = { osoba: 'Osoba', cislo: 'Číslo', zpusob: 'Způsob', cas: 'Čas' };
       document.getElementById('prof-cat-stats').innerHTML = CATEGORIES.map((cat) => {
         const st = p.categoryStats?.[cat] || { ok: 0, total: 0 };
@@ -2005,7 +2209,150 @@
     });
 
     /* ------------------------------------------------------------
-       14. ONLINE ŽEBŘÍČEK (CELKEM + PO PŘEDMĚTECH)
+       15. PODROBNÉ STATISTIKY + INFORMAČNÍ OKNA (NÁVOD / CHANGELOG / O APLIKACI)
+       ------------------------------------------------------------ */
+    function openStatsModal() {
+      SoundFX.click();
+      const p = appState.profile;
+      if (!p) return;
+
+      const curPick = getPickaxe(p.diamonds);
+      const nextPick = getNextPickaxe(p.diamonds);
+      document.getElementById('stats-pickaxe-cur').textContent = `${curPick.icon} ${curPick.name}`;
+      if (nextPick) {
+        const span = nextPick.min - curPick.min;
+        const pct = Math.min(100, Math.max(0, Math.round(((p.diamonds - curPick.min) / span) * 100)));
+        document.getElementById('stats-pickaxe-next').textContent = `Do ${nextPick.icon} zbývá ${nextPick.min - p.diamonds} 💎`;
+        document.getElementById('stats-pickaxe-bar').style.width = `${pct}%`;
+      } else {
+        document.getElementById('stats-pickaxe-next').textContent = 'Maximální úroveň! 🏆';
+        document.getElementById('stats-pickaxe-bar').style.width = '100%';
+      }
+
+      const st = p.stats;
+      const acc = st.totalAnswered > 0 ? Math.round((st.totalCorrect / st.totalAnswered) * 100) : 0;
+      const activeMistakes = Object.keys(p.mistakes || {}).filter((k) => p.mistakes[k] > 0).length;
+
+      document.getElementById('st-diamonds').textContent = `${p.diamonds} 💎`;
+      document.getElementById('st-expeditions').textContent = `${st.expeditions || 0} ⛏️`;
+      document.getElementById('st-answered').textContent = `${st.totalAnswered || 0} 📝`;
+      document.getElementById('st-accuracy').textContent = `${acc} %`;
+      document.getElementById('st-streak').textContent = `${p.bestStreak || 0} 🔥`;
+      document.getElementById('st-mistakes').textContent = `${st.repairedMistakes || 0} / ${activeMistakes} 🎯`;
+
+      const subjectsMeta = [
+        { id: 'cj', icon: '📖', name: 'Český jazyk' },
+        { id: 'ma', icon: '➗', name: 'Matematika' },
+        { id: 'aj', icon: '🇬🇧', name: 'Angličtina' },
+        { id: 'pr', icon: '🌿', name: 'Přírodověda' },
+        { id: 'vl', icon: '🏰', name: 'Vlastivěda' },
+        { id: 'inf', icon: '💻', name: 'Informatika' }
+      ];
+
+      document.getElementById('st-subjects-list').innerHTML = subjectsMeta.map((sub) => {
+        const dm = p.subjectDiamonds?.[sub.id] || 0;
+        const ss = st.subjectStats?.[sub.id] || { answered: 0, correct: 0 };
+        const sAcc = ss.answered > 0 ? `${Math.round((ss.correct / ss.answered) * 100)} %` : '–';
+        return `
+          <div class="bg-[#26262e] border border-black px-2 py-1.5 flex items-center justify-between gap-2">
+            <span>${sub.icon} ${sub.name}</span>
+            <span class="font-pixel text-[11px] flex items-center gap-2">
+              <span class="text-[#4aedd9]">${dm} 💎</span>
+              <span class="text-gray-300">${ss.answered} úloh</span>
+              <span class="text-[#17dd62] w-9 text-right">${sAcc}</span>
+            </span>
+          </div>`;
+      }).join('');
+
+      const verbMeta = [
+        { key: 'pritomny', label: 'Přítomný čas' },
+        { key: 'minuly', label: 'Minulý čas' },
+        { key: 'budouci', label: 'Budoucí čas' },
+        { key: 'rozkazovaci', label: 'Rozkazovací způsob' },
+        { key: 'podminovaci', label: 'Podmiňovací způsob' }
+      ];
+
+      document.getElementById('st-verbs-list').innerHTML = verbMeta.map((vm) => {
+        const v = st.verbTypes?.[vm.key] || { ok: 0, total: 0 };
+        const pct = v.total > 0 ? Math.round((v.ok / v.total) * 100) : 0;
+        const barColor = v.total === 0 ? '#45454a' : pct >= 80 ? '#17dd62' : pct >= 50 ? '#fcee4b' : '#e03c3c';
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-gray-200">${vm.label}</span>
+              <span class="font-pixel text-gray-300">${v.total > 0 ? `${pct} % (${v.ok}/${v.total})` : 'Zatím netěženo'}</span>
+            </div>
+            <div class="w-full h-2 bg-[#101015] border border-black overflow-hidden">
+              <div style="width: ${pct}%; background-color: ${barColor};" class="h-full transition-all"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('modal-stats').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-stats').addEventListener('click', openStatsModal);
+    document.getElementById('btn-close-stats').addEventListener('click', () => {
+      SoundFX.click();
+      document.getElementById('modal-stats').classList.add('hidden');
+    });
+
+    const INFO_CONTENT = {
+      guide: {
+        title: '📖 Návod ke SchoolCraftu',
+        html: `
+          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">1. Účet a přihlášení:</strong> Zvol si přezdívku, 4místný PIN a Minecraft avatara. Díky PINu se ke svému účtu přihlásíš na mobilu, tabletu i počítači.</div>
+          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">2. Výpravy:</strong> Vyber si předmět (např. Český jazyk), klikni na úlohu, zvol délku výpravy (Malá 5 / Střední 10 / Velká 20 úloh) a vyraz těžit.</div>
+          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">3. Diamanty a krumpáče:</strong> Za každou správnou odpověď získáš 1 💎. Za opravu dřívější chyby získáš bonus +2 💎! Sbíráním diamantů vylepšuješ krumpáč od Dřevěného (0 💎) až po Netheritový (750 💎).</div>
+          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">4. Chytré opakování:</strong> Hra si pamatuje věty, ve kterých jsi chyboval, a častěji ti je nabídne znovu, dokud je bezpečně nezvládneš.</div>
+          <div class="bg-[#18181f] border-2 border-black p-2.5"><strong class="text-[#fcee4b]">5. Žebříček a statistiky:</strong> Porovnej své skóre se spolužáky v online žebříčku (celkem i po předmětech) a sleduj svůj pokrok v přehledu 📊 Statistik.</div>
+        `
+      },
+      changelog: {
+        title: '📝 Changelog',
+        html: `
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1">
+            <div class="font-pixel text-[#4aedd9]">26/12/13 – verze 0.1</div>
+            <p class="text-gray-200">Spuštění aplikace SchoolCraft, úloha ČJ – Určování sloves (100 vět pro 5. třídu), online žebříček třídy, přihlašování přes PIN napříč zařízeními, Minecraft avatary, systém krumpáčů a podrobné statistiky.</p>
+          </div>
+        `
+      },
+      about: {
+        title: 'ℹ️ O aplikaci',
+        html: `
+          <div class="bg-[#18181f] border-2 border-black p-3.5 space-y-2.5 text-center">
+            <div class="font-pixel text-xl text-[#fcee4b]">⛏️ SchoolCraft</div>
+            <p class="text-gray-200">Vzdělávací webová aplikace vytvořená primárně pro hravé procvičování školní látky mého syna. Aplikace je zcela nekomerční, bez reklam a volně k užití pro všechny žáky, rodiče i učitele.</p>
+            <div class="pt-2 border-t border-black text-xs font-pixel text-[#4aedd9]">
+              Vibecoding by Stanislav Troníček · since 2026
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openInfoModal(type) {
+      SoundFX.click();
+      const data = INFO_CONTENT[type];
+      if (!data) return;
+      document.getElementById('info-modal-title').textContent = data.title;
+      document.getElementById('info-modal-body').innerHTML = data.html;
+      document.getElementById('modal-info').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      SoundFX.click();
+      document.getElementById('modal-info').classList.add('hidden');
+    }
+
+    document.getElementById('btn-open-guide').addEventListener('click', () => openInfoModal('guide'));
+    document.getElementById('btn-open-changelog').addEventListener('click', () => openInfoModal('changelog'));
+    document.getElementById('btn-open-about').addEventListener('click', () => openInfoModal('about'));
+    document.getElementById('btn-close-info-x').addEventListener('click', closeInfoModal);
+    document.getElementById('btn-close-info-back').addEventListener('click', closeInfoModal);
+
+    /* ------------------------------------------------------------
+       16. ZVUK & INICIALIZACE
        ------------------------------------------------------------ */
     function getDiamondsForTab(entry, tab) {
       if (tab === 'total') return entry.diamonds || 0;
