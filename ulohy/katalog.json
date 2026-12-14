@@ -1,5 +1,5 @@
 {
-"version": 2,
+"version": 3,
 "tasks": [
 {
 "id": "cj_5_slovesa",
@@ -21,6 +21,17 @@
 "icon": "🍫",
 "description": "Čokoláda, ciferník, sčítání a odčítání zlomků, zlomek z čísla • 100 úloh",
 "file": "ulohy/ma_5_zlomky.json",
+"count": 100
+},
+{
+"id": "aj_5_u2_friends_family",
+"grade": 5,
+"subject": "aj",
+"type": "quiz",
+"title": "Unit 2: Friends and family",
+"icon": "🇬🇧",
+"description": "Project 1 (4th ed.) – be, země, rodina, my/your/'s, otázky, dny v týdnu • 100 úloh",
+"file": "ulohy/aj_5_u2_friends_family.json",
 "count": 100
 }
 ]
