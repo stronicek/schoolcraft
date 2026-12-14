@@ -1,5 +1,5 @@
 {
-"version": 1,
+"version": 2,
 "tasks": [
 {
 "id": "cj_5_slovesa",
@@ -10,6 +10,17 @@
 "icon": "⛏️",
 "description": "Osoba, číslo, způsob a čas • 100 vět • chytré opakování chyb",
 "file": "ulohy/cj_5_slovesa.json",
+"count": 100
+},
+{
+"id": "ma_5_zlomky",
+"grade": 5,
+"subject": "ma",
+"type": "fractions",
+"title": "Zlomky",
+"icon": "🍫",
+"description": "Čokoláda, ciferník, sčítání a odčítání zlomků, zlomek z čísla • 100 úloh",
+"file": "ulohy/ma_5_zlomky.json",
 "count": 100
 }
 ]
