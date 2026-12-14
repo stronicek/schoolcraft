@@ -1997,9 +1997,12 @@
       if (!allQuestions.length) return;
 
       const questions = pickWeightedQuestions(allQuestions, task.id, len);
+      const resolvedType = (task.type === 'fractions' || (allQuestions[0] && (allQuestions[0].kind || Array.isArray(allQuestions[0].options))))
+        ? 'fractions'
+        : 'verbs';
       gameState = {
         taskId: task.id,
-        taskType: task.type || 'verbs',
+        taskType: resolvedType,
         grade: Number(task.grade) || currentProfile.grade || 5,
         subject: task.subject,
         taskName: task.title,
@@ -2338,7 +2341,7 @@
     }
 
     function handleOptionSelect(btn) {
-      if (!gameState || gameState.checked || gameState.taskType !== 'verbs') return;
+      if (!gameState || gameState.checked || gameState.taskType === 'fractions') return;
       SoundFX.click();
       const group = btn.closest('[data-cat]');
       if (!group) return;
@@ -3187,8 +3190,9 @@
       });
 
       // Hra
-      document.querySelectorAll('#screen-game .opt-btn').forEach((btn) => {
-        btn.addEventListener('click', () => handleOptionSelect(btn));
+      document.getElementById('verbs-controls').addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-btn');
+        if (btn) handleOptionSelect(btn);
       });
 
       document.getElementById('btn-game-action').addEventListener('click', () => {
