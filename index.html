@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SchoolCraft" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>SchoolCraft – Modulová verze</title>
+  <title>SchoolCraft</title>
 
   <!-- Ikonka pro prohlížeč a plochu mobilu -->
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2318181f'/%3E%3Crect x='1' y='1' width='14' height='4' fill='%235b8731'/%3E%3Crect x='1' y='1' width='5' height='2' fill='%237ab344'/%3E%3Crect x='9' y='2' width='4' height='2' fill='%237ab344'/%3E%3Crect x='1' y='5' width='14' height='10' fill='%236e4e35'/%3E%3Crect x='1' y='5' width='14' height='1' fill='%233d5c20'/%3E%3Crect x='4' y='7' width='8' height='6' fill='%234aedd9'/%3E%3Crect x='5' y='8' width='3' height='2' fill='%23a8fff5'/%3E%3Crect x='7' y='10' width='4' height='2' fill='%23267370'/%3E%3C/svg%3E" />
@@ -318,7 +318,7 @@
         <form id="form-login" class="space-y-2.5">
           <div>
             <label for="login-name" class="block text-xs text-gray-300 mb-1">Přezdívka:</label>
-            <input id="login-name" type="text" maxlength="24" autocomplete="username" placeholder="Např. Steve5A" class="mc-input w-full px-3 py-2" required />
+            <input id="login-name" type="text" maxlength="24" autocomplete="username" placeholder="Např. AlexCraft" class="mc-input w-full px-3 py-2" required />
           </div>
           <div>
             <label for="login-pin" class="block text-xs text-gray-300 mb-1">4místný PIN:</label>
@@ -343,7 +343,15 @@
             <div>
               <label for="reg-grade" class="block text-xs text-gray-300 mb-1">Třída:</label>
               <select id="reg-grade" class="mc-input w-full px-2.5 py-2">
-                <option value="5">5. třída</option>
+                <option value="1">1. třída</option>
+                <option value="2">2. třída</option>
+                <option value="3">3. třída</option>
+                <option value="4">4. třída</option>
+                <option value="5" selected>5. třída</option>
+                <option value="6">6. třída</option>
+                <option value="7">7. třída</option>
+                <option value="8">8. třída</option>
+                <option value="9">9. třída</option>
               </select>
             </div>
           </div>
@@ -377,25 +385,28 @@
        ============================================================ -->
   <header id="menu-header" class="hidden shrink-0 bg-[#1e1e26] border-b-[3px] border-black px-2.5 py-2">
     <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
-      <!-- Info hráče -->
-      <button id="btn-header-profile" type="button" class="flex items-center gap-2 min-w-0 text-left group">
-        <div id="hdr-avatar" class="w-9 h-9 border-2 border-black shrink-0 bg-[#121218]"></div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1">
-            <span id="hdr-name" class="font-pixel text-xs sm:text-sm text-white truncate max-w-[115px] sm:max-w-[180px]">Hráč</span>
-            <span id="sync-dot" class="text-[11px]" title="Stav synchronizace">☁️</span>
+      <!-- Levá část: tlačítko Domů + info hráče -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btn-header-home" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm shrink-0" title="Domů">🏠</button>
+        <button id="btn-header-profile" type="button" class="flex items-center gap-2 min-w-0 text-left group">
+          <div id="hdr-avatar" class="w-9 h-9 border-2 border-black shrink-0 bg-[#121218]"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1">
+              <span id="hdr-name" class="font-pixel text-xs sm:text-sm text-white truncate max-w-[95px] sm:max-w-[170px]">Hráč</span>
+              <span id="sync-dot" class="text-[11px]" title="Stav synchronizace">☁️</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-gray-300">
+              <span id="hdr-diamonds" class="font-pixel text-[#4aedd9]">0 💎</span>
+              <span id="hdr-pickaxe" class="truncate text-gray-400">🪵 Dřevěný</span>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 text-[11px] text-gray-300">
-            <span id="hdr-diamonds" class="font-pixel text-[#4aedd9]">0 💎</span>
-            <span id="hdr-pickaxe" class="truncate text-gray-400">🪵 Dřevěný</span>
-          </div>
-        </div>
-      </button>
+        </button>
+      </div>
 
       <!-- Akční tlačítka -->
       <div class="flex items-center gap-1 shrink-0">
         <button id="btn-open-stats" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm" title="Statistiky a historie">📊</button>
-        <button id="btn-open-leaderboard" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm" title="Žebříček třídy">🏆</button>
+        <button id="btn-open-leaderboard" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm" title="Žebříček">🏆</button>
         <button id="btn-open-profile" type="button" class="mc-btn mc-btn-sm px-2 sm:px-2.5 text-sm" title="Profil hráče">👤</button>
         <button id="btn-sound-menu" type="button" class="mc-btn mc-btn-sm px-2 text-sm sound-icon-sync" title="Zvuk">🔊</button>
       </div>
@@ -410,7 +421,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h1 class="font-pixel text-lg sm:text-xl text-[#fcee4b]">⛏️ SchoolCraft</h1>
-          <p class="text-xs text-gray-300">Vyber předmět pro <strong id="subjects-grade-label" class="text-[#4aedd9]">5. třídu</strong>:</p>
+          <p class="text-xs text-gray-300">Vyber předmět k procvičování:</p>
         </div>
         <span id="subjects-grade-badge" class="mc-panel px-2.5 py-1 font-pixel text-xs text-[#17dd62]">5. třída</span>
       </div>
@@ -558,6 +569,7 @@
         <div class="text-4xl" id="sum-emoji">🏆</div>
         <h2 class="font-pixel text-xl text-[#fcee4b]">Výprava dokončena!</h2>
         <div id="sum-pickaxe-up" class="hidden bg-[#1c3d3b] border-2 border-[#4aedd9] p-2 font-pixel text-xs text-[#a8fff5]"></div>
+        <div id="sum-medal-up" class="hidden bg-[#3a2f12] border-2 border-[#fcee4b] p-2 font-pixel text-xs text-[#fff4a3]"></div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
           <div class="bg-[#18181f] border-2 border-black p-2">
@@ -712,7 +724,15 @@
       <div class="bg-[#18181f] border-2 border-black p-2.5 flex items-center justify-between gap-2">
         <span class="font-pixel text-xs text-[#fcee4b]">Třída:</span>
         <select id="prof-grade" class="mc-input px-2.5 py-1 text-sm">
+          <option value="1">1. třída</option>
+          <option value="2">2. třída</option>
+          <option value="3">3. třída</option>
+          <option value="4">4. třída</option>
           <option value="5">5. třída</option>
+          <option value="6">6. třída</option>
+          <option value="7">7. třída</option>
+          <option value="8">8. třída</option>
+          <option value="9">9. třída</option>
         </select>
       </div>
 
@@ -749,7 +769,10 @@
 
       <!-- Změna avatara -->
       <div>
-        <p class="font-pixel text-xs text-[#fcee4b] mb-1.5">Změnit avatara:</p>
+        <div class="flex items-center justify-between mb-1.5">
+          <p class="font-pixel text-xs text-[#fcee4b]">Změnit avatara:</p>
+          <span id="prof-avatar-status" class="text-[11px] text-[#4aedd9]"></span>
+        </div>
         <div id="prof-avatar-grid" class="grid grid-cols-6 gap-1.5"></div>
       </div>
 
@@ -765,7 +788,7 @@
   <div id="modal-leaderboard" class="hidden fixed inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="mc-panel w-full max-w-lg max-h-[88dvh] flex flex-col p-3.5 sm:p-4 safe-bottom">
       <div class="flex items-center justify-between gap-2 mb-2">
-        <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">🏆 Žebříček třídy</h2>
+        <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">🏆 Žebříček</h2>
         <div class="flex items-center gap-1.5">
           <button id="btn-refresh-lb" type="button" class="mc-btn mc-btn-sm px-2.5 text-xs font-pixel" title="Obnovit">🔄</button>
           <button id="btn-close-lb" type="button" class="mc-btn mc-btn-sm mc-btn-red px-2.5 text-xs font-pixel">✕</button>
@@ -1254,9 +1277,56 @@
         repairedMistakes: 0,
         subjectDiamonds: createEmptySubjectDiamonds(),
         subjectStats: createEmptySubjectStats(),
+        taskMedals: {},
         mistakes: {},
         history: []
       };
+    }
+
+    // Zpětné odvození a sloučení medailí u úloh (bronzová 5/5, stříbrná 10/10, zlatá 20/20)
+    function mergeTaskMedals(rawMedals, history) {
+      const result = {};
+      if (rawMedals && typeof rawMedals === 'object') {
+        for (const [taskId, val] of Object.entries(rawMedals)) {
+          if (val && typeof val === 'object') {
+            result[taskId] = {
+              bronze: Boolean(val.bronze),
+              silver: Boolean(val.silver),
+              gold: Boolean(val.gold)
+            };
+          }
+        }
+      }
+      if (Array.isArray(history)) {
+        history.forEach((entry) => {
+          if (Number(entry.percent) !== 100) return;
+          const total = Number(entry.total) || Number(entry.length) || 0;
+          const tId = entry.taskId || (entry.taskName === 'Určování sloves' ? 'cj_5_slovesa' : null);
+          if (!tId || total <= 0) return;
+          if (!result[tId]) result[tId] = { bronze: false, silver: false, gold: false };
+          if (total <= 5) result[tId].bronze = true;
+          else if (total <= 10) result[tId].silver = true;
+          else result[tId].gold = true;
+        });
+      }
+      return result;
+    }
+
+    function getTaskMedals(profile, taskId) {
+      const m = profile?.taskMedals?.[taskId];
+      return {
+        bronze: Boolean(m?.bronze),
+        silver: Boolean(m?.silver),
+        gold: Boolean(m?.gold)
+      };
+    }
+
+    function getHighestTaskMedal(profile, taskId) {
+      const m = getTaskMedals(profile, taskId);
+      if (m.gold) return { key: 'gold', icon: '🥇', label: 'Zlatá medaile' };
+      if (m.silver) return { key: 'silver', icon: '🥈', label: 'Stříbrná medaile' };
+      if (m.bronze) return { key: 'bronze', icon: '🥉', label: 'Bronzová medaile' };
+      return null;
     }
 
     function normalizeProfile(raw) {
@@ -1291,6 +1361,8 @@
         }
       }
 
+      const cleanHistory = Array.isArray(raw.history) ? raw.history.slice(0, MAX_HISTORY_ITEMS) : [];
+
       return {
         ...base,
         diamonds: Number(raw.diamonds) || 0,
@@ -1301,8 +1373,9 @@
         repairedMistakes: Number(raw.repairedMistakes) || 0,
         subjectDiamonds: sd,
         subjectStats: ss,
+        taskMedals: mergeTaskMedals(raw.taskMedals, cleanHistory),
         mistakes: raw.mistakes && typeof raw.mistakes === 'object' ? { ...raw.mistakes } : {},
-        history: Array.isArray(raw.history) ? raw.history.slice(0, MAX_HISTORY_ITEMS) : []
+        history: cleanHistory
       };
     }
 
@@ -1338,6 +1411,7 @@
        7. FIREBASE SYNCHRONIZACE
        ------------------------------------------------------------ */
     let isCloudOnline = Boolean(db);
+    let pendingSyncPromise = null;
 
     function setSyncStatus(online) {
       isCloudOnline = online;
@@ -1366,11 +1440,31 @@
 
     async function syncProfileToCloud(profile) {
       upsertLocalProfile(profile);
+
+      // Okamžitě promítneme změny (včetně avatara) do lokální cache žebříčku
+      const lbEntry = {
+        id: profile.id,
+        name: profile.name,
+        avatar: profile.avatar,
+        grade: profile.grade,
+        diamonds: profile.diamonds,
+        bestStreak: profile.bestStreak,
+        subjectDiamonds: { ...(profile.subjectDiamonds || createEmptySubjectDiamonds()) },
+        updatedAt: Date.now()
+      };
+      const existingLbIdx = lbCache.findIndex((item) => item.id === profile.id);
+      if (existingLbIdx >= 0) {
+        lbCache[existingLbIdx] = { ...lbCache[existingLbIdx], ...lbEntry };
+      } else if (lbCache.length > 0) {
+        lbCache.push(lbEntry);
+      }
+
       if (!db) {
         setSyncStatus(false);
         return false;
       }
-      try {
+
+      const doSync = async () => {
         const playerPayload = {
           name: profile.name,
           avatar: profile.avatar,
@@ -1384,6 +1478,7 @@
           repairedMistakes: profile.repairedMistakes,
           subjectDiamonds: profile.subjectDiamonds,
           subjectStats: profile.subjectStats,
+          taskMedals: profile.taskMedals || {},
           mistakes: profile.mistakes,
           history: (profile.history || []).slice(0, MAX_HISTORY_ITEMS),
           updatedAt: Date.now()
@@ -1399,17 +1494,23 @@
           updatedAt: Date.now()
         };
 
-        await Promise.all([
+        const results = await Promise.allSettled([
           setDoc(doc(db, 'players', profile.id), playerPayload, { merge: true }),
           setDoc(doc(db, 'leaderboard', profile.id), lbPayload, { merge: true })
         ]);
-        setSyncStatus(true);
-        return true;
-      } catch (e) {
-        console.warn('Cloud sync error:', e);
-        setSyncStatus(false);
-        return false;
-      }
+
+        const playerOk = results[0].status === 'fulfilled';
+        const lbOk = results[1].status === 'fulfilled';
+        if (!playerOk) console.warn('Cloud sync players error:', results[0].reason);
+        if (!lbOk) console.warn('Cloud sync leaderboard error:', results[1].reason);
+
+        const ok = playerOk && lbOk;
+        setSyncStatus(ok);
+        return ok;
+      };
+
+      pendingSyncPromise = doSync();
+      return await pendingSyncPromise;
     }
 
     /* ------------------------------------------------------------
@@ -1453,7 +1554,8 @@
       document.getElementById('hdr-name').textContent = p.name;
       document.getElementById('hdr-diamonds').textContent = `${p.diamonds} 💎`;
       document.getElementById('hdr-pickaxe').textContent = `${pick.icon} ${pick.name.replace(' krumpáč', '')}`;
-      document.getElementById('subjects-grade-label').textContent = `${p.grade}. třídu`;
+      const gradeLabel = document.getElementById('subjects-grade-label');
+      if (gradeLabel) gradeLabel.textContent = `${p.grade}. třídu`;
       const badge = document.getElementById('subjects-grade-badge');
       if (badge) badge.textContent = `${p.grade}. třída`;
     }
@@ -1695,16 +1797,25 @@
       tasks.forEach((task) => {
         const isExpanded = expandedTaskId === task.id;
         const mistakesCount = getOpenMistakesCountForTask(currentProfile, task.id);
+        const medals = getTaskMedals(currentProfile, task.id);
+        const bestMedal = getHighestTaskMedal(currentProfile, task.id);
 
         const card = document.createElement('div');
         card.className = 'mc-panel p-3.5 space-y-3';
+
+        const medalBadgeHtml = bestMedal
+          ? `<span class="inline-flex items-center gap-1 text-[11px] font-pixel bg-[#121218] border border-[#fcee4b] text-[#fcee4b] px-1.5 py-0.5 shrink-0" title="${bestMedal.label}">${bestMedal.icon}</span>`
+          : '';
 
         const headerBtn = document.createElement('button');
         headerBtn.type = 'button';
         headerBtn.className = 'w-full text-left flex items-center justify-between gap-3';
         headerBtn.innerHTML = `
           <div class="space-y-1 min-w-0">
-            <div class="font-pixel text-base text-[#4aedd9]">${escapeHtml(task.icon || '⛏️')} ${escapeHtml(task.title)}</div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-pixel text-base text-[#4aedd9]">${escapeHtml(task.icon || '⛏️')} ${escapeHtml(task.title)}</span>
+              ${medalBadgeHtml}
+            </div>
             <p class="text-xs text-gray-300">${escapeHtml(task.description || '')}</p>
           </div>
           <span class="font-pixel text-xs text-[#fcee4b] shrink-0">${isExpanded ? 'Skrýt ▲' : 'Vybrat ▼'}</span>
@@ -1729,14 +1840,17 @@
               <button type="button" data-exp-len="5" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5 ${selectedExpeditionLen === 5 ? 'mc-btn-selected' : ''}">
                 <span class="font-pixel text-xs sm:text-sm">Malá</span>
                 <span class="text-[11px] text-gray-200">5 úloh</span>
+                <span class="text-[10px] ${medals.bronze ? 'text-[#fcee4b] font-pixel' : 'text-gray-400 opacity-75'}">${medals.bronze ? '🥉 Splněno' : '🥉 100 %'}</span>
               </button>
               <button type="button" data-exp-len="10" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5 ${selectedExpeditionLen === 10 ? 'mc-btn-selected' : ''}">
                 <span class="font-pixel text-xs sm:text-sm">Střední</span>
                 <span class="text-[11px] text-gray-200">10 úloh</span>
+                <span class="text-[10px] ${medals.silver ? 'text-[#fcee4b] font-pixel' : 'text-gray-400 opacity-75'}">${medals.silver ? '🥈 Splněno' : '🥈 100 %'}</span>
               </button>
               <button type="button" data-exp-len="20" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5 ${selectedExpeditionLen === 20 ? 'mc-btn-selected' : ''}">
                 <span class="font-pixel text-xs sm:text-sm">Velká</span>
                 <span class="text-[11px] text-gray-200">20 úloh</span>
+                <span class="text-[10px] ${medals.gold ? 'text-[#fcee4b] font-pixel' : 'text-gray-400 opacity-75'}">${medals.gold ? '🥇 Splněno' : '🥇 100 %'}</span>
               </button>
             </div>
             <button type="button" class="btn-start-task mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base" ${selectedExpeditionLen ? '' : 'disabled'}>
@@ -1860,6 +1974,7 @@
       gameState = {
         taskId: task.id,
         taskType: task.type || 'verbs',
+        grade: Number(task.grade) || currentProfile.grade || 5,
         subject: task.subject,
         taskName: task.title,
         length: questions.length,
@@ -2060,10 +2175,28 @@
 
       const percent = Math.round((g.correctCount / g.length) * 100);
 
+      // Udělení medaile za 100% splnění výpravy (Malá = bronz, Střední = stříbro, Velká = zlato)
+      if (!p.taskMedals || typeof p.taskMedals !== 'object') p.taskMedals = {};
+      if (!p.taskMedals[g.taskId]) p.taskMedals[g.taskId] = { bronze: false, silver: false, gold: false };
+      let earnedNewMedal = null;
+      if (percent === 100) {
+        if (g.length <= 5 && !p.taskMedals[g.taskId].bronze) {
+          p.taskMedals[g.taskId].bronze = true;
+          earnedNewMedal = { icon: '🥉', label: 'Bronzová medaile' };
+        } else if (g.length > 5 && g.length <= 10 && !p.taskMedals[g.taskId].silver) {
+          p.taskMedals[g.taskId].silver = true;
+          earnedNewMedal = { icon: '🥈', label: 'Stříbrná medaile' };
+        } else if (g.length > 10 && !p.taskMedals[g.taskId].gold) {
+          p.taskMedals[g.taskId].gold = true;
+          earnedNewMedal = { icon: '🥇', label: 'Zlatá medaile' };
+        }
+      }
+
       // Uložení do historie výprav (max 100 posledních)
       const entry = {
         ts: Date.now(),
-        grade: p.grade || 5,
+        taskId: g.taskId,
+        grade: g.grade || p.grade || 5,
         subject: g.subject,
         taskName: g.taskName,
         length: g.length,
@@ -2099,9 +2232,21 @@
       if (upgraded) {
         upBox.textContent = `🎉 Nová hodnost: ${newPickaxe.icon} ${newPickaxe.name}!`;
         upBox.classList.remove('hidden');
-        SoundFX.levelUp();
       } else {
         upBox.classList.add('hidden');
+      }
+
+      const medalBox = document.getElementById('sum-medal-up');
+      if (earnedNewMedal && medalBox) {
+        medalBox.textContent = `${earnedNewMedal.icon} Nová medaile u úlohy ${g.taskName}: ${earnedNewMedal.label}!`;
+        medalBox.classList.remove('hidden');
+      } else if (medalBox) {
+        medalBox.classList.add('hidden');
+      }
+
+      if (upgraded || earnedNewMedal) {
+        SoundFX.levelUp();
+      } else {
         SoundFX.success();
       }
 
@@ -2170,6 +2315,7 @@
       listEl.innerHTML = '';
       history.forEach((entry) => {
         const subMeta = SUBJECTS_META.find((s) => s.key === entry.subject) || SUBJECTS_META[0];
+        const entryGrade = Number(entry.grade) || currentProfile?.grade || 5;
         const card = document.createElement('div');
         card.className = 'bg-[#18181f] border-2 border-black';
 
@@ -2180,8 +2326,11 @@
 
         headerBtn.innerHTML = `
           <div class="min-w-0 space-y-0.5">
+            <div class="text-[11px] font-pixel text-[#4aedd9] truncate">
+              ${entryGrade}. třída • ${subMeta.icon} ${escapeHtml(subMeta.name)}
+            </div>
             <div class="font-pixel text-xs text-white truncate">
-              ${subMeta.icon} ${escapeHtml(entry.taskName || subMeta.name)} • ${getExpeditionLabel(entry.total)}
+              ${escapeHtml(entry.taskName || subMeta.name)} • ${getExpeditionLabel(entry.total)}
             </div>
             <div class="text-[11px] text-gray-400">
               ${formatDateTime(entry.ts)} • ${entry.correct}/${entry.total} správně • +${entry.diamonds} 💎
@@ -2296,17 +2445,22 @@
       document.getElementById('prof-streak').textContent = p.bestStreak;
       document.getElementById('prof-grade').value = String(p.grade || 5);
 
-      for (const s of SUBJECTS_META) {
+      SUBJECTS_META.forEach((s) => {
         const el = document.getElementById(`prof-sub-${s.key}`);
         if (el) el.textContent = p.subjectDiamonds?.[s.key] || 0;
-      }
+      });
+
+      const statusEl = document.getElementById('prof-avatar-status');
+      if (statusEl) statusEl.textContent = '';
 
       const handleAvatarPick = async (newAvatarId) => {
         currentProfile.avatar = newAvatarId;
         document.getElementById('prof-avatar-big').innerHTML = renderAvatarSvg(newAvatarId);
         updateHeaderUI();
         renderAvatarGrid('prof-avatar-grid', newAvatarId, handleAvatarPick);
-        await syncProfileToCloud(currentProfile);
+        if (statusEl) statusEl.textContent = '⏳ Ukládám...';
+        const ok = await syncProfileToCloud(currentProfile);
+        if (statusEl) statusEl.textContent = ok ? '✅ Uloženo' : '📴 Lokálně';
       };
 
       renderAvatarGrid('prof-avatar-grid', p.avatar, handleAvatarPick);
@@ -2324,10 +2478,12 @@
       }
 
       const sorted = [...lbCache].map((item) => {
+        const isMe = currentProfile && item.id === currentProfile.id;
+        const avatar = isMe ? currentProfile.avatar : item.avatar;
         const val = lbActiveTab === 'total'
           ? (Number(item.diamonds) || 0)
           : (Number(item.subjectDiamonds?.[lbActiveTab]) || 0);
-        return { ...item, scoreVal: val };
+        return { ...item, avatar, scoreVal: val };
       }).sort((a, b) => b.scoreVal - a.scoreVal || (b.diamonds || 0) - (a.diamonds || 0));
 
       box.innerHTML = sorted.slice(0, 30).map((row, idx) => {
@@ -2354,6 +2510,11 @@
       const box = document.getElementById('lb-content');
       box.innerHTML = '<p class="text-center text-xs text-gray-400 py-8">Načítám žebříček...</p>';
 
+      // Počkáme na dokončení případné probíhající synchronizace profilu (např. změna avatara)
+      if (pendingSyncPromise) {
+        try { await pendingSyncPromise; } catch (e) {}
+      }
+
       if (!db) {
         const locals = Object.values(loadLocalProfiles());
         lbCache = locals;
@@ -2367,6 +2528,17 @@
         setSyncStatus(true);
         lbCache = [];
         snap.forEach((d) => lbCache.push({ id: d.id, ...d.data() }));
+        if (currentProfile) {
+          const meIdx = lbCache.findIndex((r) => r.id === currentProfile.id);
+          if (meIdx >= 0) {
+            lbCache[meIdx] = {
+              ...lbCache[meIdx],
+              name: currentProfile.name,
+              avatar: currentProfile.avatar,
+              grade: currentProfile.grade
+            };
+          }
+        }
         renderLeaderboardRows();
       } catch (e) {
         console.warn('Leaderboard fetch error:', e);
@@ -2395,12 +2567,12 @@
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">2. Výběr předmětu a výpravy</div>
-            <p class="text-xs text-gray-200 leading-relaxed">Na hlavní obrazovce vyber předmět, klikni na úlohu a zvol délku výpravy:</p>
+            <div class="font-pixel text-xs text-[#fcee4b]">2. Výběr předmětu, výpravy a medaile</div>
+            <p class="text-xs text-gray-200 leading-relaxed">Na hlavní obrazovce vyber předmět, klikni na úlohu a zvol délku výpravy. Za splnění výpravy na <strong>100 %</strong> získáš u úlohy medaili:</p>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
-              <li><strong>Malá výprava</strong> – 5 úloh</li>
-              <li><strong>Střední výprava</strong> – 10 úloh</li>
-              <li><strong>Velká výprava</strong> – 20 úloh</li>
+              <li><strong>Malá výprava</strong> – 5 úloh (100 % = 🥉 bronzová medaile)</li>
+              <li><strong>Střední výprava</strong> – 10 úloh (100 % = 🥈 stříbrná medaile)</li>
+              <li><strong>Velká výprava</strong> – 20 úloh (100 % = 🥇 zlatá medaile)</li>
             </ul>
           </div>
 
@@ -2427,7 +2599,7 @@
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">5. Statistiky, historie a žebříček</div>
-            <p class="text-xs text-gray-200 leading-relaxed">V horní liště najdeš <strong>📊 Statistiky &amp; Historii</strong> posledních 100 dokončených výprav, <strong>🏆 Žebříček třídy</strong> (celkem i po předmětech) a <strong>👤 Profil</strong> pro změnu avatara nebo odhlášení.</p>
+            <p class="text-xs text-gray-200 leading-relaxed">V horní liště najdeš <strong>🏠 Domů</strong> pro rychlý návrat na předměty, <strong>📊 Statistiky &amp; Historii</strong> posledních 100 dokončených výprav, <strong>🏆 Žebříček</strong> (celkem i po předmětech) a <strong>👤 Profil</strong> pro změnu třídy, avatara nebo odhlášení.</p>
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
@@ -2448,7 +2620,7 @@
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
               <li><strong>Český jazyk – Určování sloves:</strong> 100 vět (osoba, číslo, způsob, čas) s chytrým opakováním chyb a volbou délky výpravy (Malá 5 / Střední 10 / Velká 20).</li>
               <li><strong>Účty a synchronizace:</strong> Přihlašování přezdívkou a 4místným PINem napříč zařízeními, výběr ze 6 avatarů a 6 hodností krumpáče.</li>
-              <li><strong>Statistiky, historie a žebříček:</strong> Přehled úspěšnosti po předmětech, detailní historie posledních 100 dokončených výprav a online žebříček třídy.</li>
+              <li><strong>Statistiky, historie a žebříček:</strong> Přehled úspěšnosti po předmětech, detailní historie posledních 100 dokončených výprav a online žebříček.</li>
               <li><strong>Připraveno pro mobil:</strong> Vlastní ikonka pro přidání na plochu telefonu a 8-bitové zvukové efekty.</li>
             </ul>
           </div>
@@ -2524,6 +2696,14 @@
       document.getElementById('form-register').addEventListener('submit', handleRegister);
 
       // Horní lišta
+      document.getElementById('btn-header-home').addEventListener('click', () => {
+        SoundFX.click();
+        ['modal-stats', 'modal-profile', 'modal-leaderboard', 'modal-info'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        showScreen('subjects');
+      });
       document.getElementById('btn-header-profile').addEventListener('click', openProfileModal);
       document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
       document.getElementById('btn-open-stats').addEventListener('click', openStatsModal);
@@ -2604,6 +2784,7 @@
         if (!currentProfile) return;
         currentProfile.grade = Number(e.target.value) || 5;
         updateHeaderUI();
+        renderSubjectsGrid();
         await syncProfileToCloud(currentProfile);
       });
       document.getElementById('btn-logout').addEventListener('click', () => {
