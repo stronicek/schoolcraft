@@ -226,11 +226,14 @@
     }
 
     .verb-highlight {
-      color: var(--mc-diamond);
-      background: rgba(74, 237, 217, 0.16);
-      border-bottom: 2.5px solid var(--mc-gold);
-      padding: 0 4px;
-      text-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.9);
+      color: #fcee4b;
+      background-color: rgba(16, 16, 21, 0.78);
+      border: 2px solid #fcee4b;
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin: 0 1px;
+      text-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.95);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
       display: inline-block;
     }
 
@@ -1781,29 +1784,47 @@
       });
 
       const chosen = [];
-      const usedIds = new Set();
-      while (chosen.length < count && pool.length > 0) {
-        const available = pool.filter((item) => !usedIds.has(item.q.id));
-        if (!available.length) break;
-        const totalW = available.reduce((s, x) => s + x.weight, 0);
-        let r = Math.random() * totalW;
-        let picked = available[available.length - 1];
-        for (const item of available) {
-          r -= item.weight;
+      const target = Math.min(count, pool.length);
+      while (chosen.length < target && pool.length > 0) {
+        const totalWeight = pool.reduce((sum, item) => sum + item.weight, 0);
+        let r = Math.random() * totalWeight;
+        let idx = 0;
+        for (let i = 0; i < pool.length; i++) {
+          r -= pool[i].weight;
           if (r <= 0) {
-            picked = item;
+            idx = i;
             break;
           }
         }
-        usedIds.add(picked.q.id);
+        const [picked] = pool.splice(idx, 1);
         chosen.push({ ...picked.q, isRetry: picked.isRetry });
       }
       return chosen;
     }
 
-    function formatSentenceHtml(veta) {
+    function formatSentenceHtml(veta, sloveso = '') {
       const safe = escapeHtml(veta);
-      return safe.replace(/\*\*(.+?)\*\*/g, '<span class="verb-highlight">$1</span>');
+      if (/\*\*(.+?)\*\*/.test(safe)) {
+        return safe.replace(/\*\*(.+?)\*\*/g, '<span class="verb-highlight">$1</span>');
+      }
+      if (sloveso) {
+        const safeVerb = escapeHtml(sloveso).trim();
+        if (safeVerb) {
+          const escRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const exactRe = new RegExp(`(^|[^\\p{L}\\p{N}_])(${escRegex(safeVerb)})(?=$|[^\\p{L}\\p{N}_])`, 'iu');
+          if (exactRe.test(safe)) {
+            return safe.replace(exactRe, '$1<span class="verb-highlight">$2</span>');
+          }
+          const parts = safeVerb.split(/\s+/).filter(Boolean);
+          let out = safe;
+          parts.forEach((word) => {
+            const wordRe = new RegExp(`(^|[^\\p{L}\\p{N}_])(${escRegex(word)})(?=$|[^\\p{L}\\p{N}_])`, 'iu');
+            out = out.replace(wordRe, '$1<span class="verb-highlight">$2</span>');
+          });
+          return out;
+        }
+      }
+      return safe;
     }
 
     function spawnOreParticles(color) {
@@ -1882,7 +1903,7 @@
 
       // Věta a štítek opravy
       document.getElementById('retry-badge').classList.toggle('hidden', !q.isRetry);
-      document.getElementById('question-sentence').innerHTML = formatSentenceHtml(q.veta);
+      document.getElementById('question-sentence').innerHTML = formatSentenceHtml(q.veta, q.sloveso);
 
       // Reset tlačítek kategorií
       document.querySelectorAll('#screen-game .opt-btn').forEach((btn) => {
@@ -2094,7 +2115,7 @@
         mBox.classList.remove('hidden');
         mList.innerHTML = wrongItems.map((r) => `
           <div class="bg-[#18181f] border border-black p-2 space-y-0.5">
-            <div class="text-white">${formatSentenceHtml(r.veta)}</div>
+            <div class="text-white">${formatSentenceHtml(r.veta, r.sloveso)}</div>
             <div class="text-[#17dd62]">Správně: ${escapeHtml(r.correctAns.osoba)} os., ${escapeHtml(r.correctAns.cislo)}, ${escapeHtml(r.correctAns.zpusob)}, ${escapeHtml(r.correctAns.cas)}</div>
           </div>
         `).join('');
@@ -2189,7 +2210,7 @@
             const userLine = `${escapeHtml(u.osoba)} os., ${escapeHtml(u.cislo)}, ${escapeHtml(u.zpusob)}, ${escapeHtml(u.cas)}`;
             return `
               <div class="p-2 border border-black ${it.isCorrect ? 'bg-[#12261a]' : 'bg-[#2b1414]'} text-[11px] space-y-0.5">
-                <div class="text-white font-semibold">${i + 1}. ${it.isCorrect ? '✅' : '❌'} ${formatSentenceHtml(it.veta || it.sloveso)}</div>
+                <div class="text-white font-semibold">${i + 1}. ${it.isCorrect ? '✅' : '❌'} ${formatSentenceHtml(it.veta || it.sloveso, it.sloveso)}</div>
                 ${it.isCorrect
                   ? `<div class="text-[#8bffb4]">Určeno správně: ${correctLine}</div>`
                   : `<div class="text-[#ff9494]">Tvoje odpověď: ${userLine}</div><div class="text-[#8bffb4]">Správně: ${correctLine}</div>`
