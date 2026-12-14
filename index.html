@@ -1125,6 +1125,17 @@
         description: 'Project 1 (4th ed.) – be, země, rodina, my/your/\'s, otázky, dny v týdnu • 100 úloh',
         file: 'ulohy/aj_5_u2_friends_family.json',
         count: 100
+      },
+      {
+        id: 'aj_5_u1_u2_slovicka',
+        grade: 5,
+        subject: 'aj',
+        type: 'quiz',
+        title: 'Slovíčka: Unit 1 & Unit 2',
+        icon: '🗣️',
+        description: 'Project 1 (4th ed.) – pozdravy, škola, pokyny, čísla, země, rodina, dny, zeměpis • 120 slovíček',
+        file: 'ulohy/aj_5_u1_u2_slovicka.json',
+        count: 120
       }
     ];
 
@@ -1152,6 +1163,14 @@
       { id: 63, category: "Přivlastňování", prompt: "Jak anglicky řekneš **Melina maminka** (maminka od Mel)?", options: ["Mel's mum", "Mels mum", "mum's Mel", "Mel mum"], correct: "Mel's mum", vysvetleni: "Přivlastňovací 's přidáváme za jméno vlastníka: Mel's mum." },
       { id: 73, category: "Otázky a odpovědi", prompt: "Vyber správnou krátkou odpověď: **Are you eleven?**", options: ["Yes, I am.", "Yes, I'm.", "Yes, you are.", "Yes, I is."], correct: "Yes, I am.", vysvetleni: "Kladnou krátkou odpověď nikdy nezkracujeme – správně je Yes, I am." },
       { id: 85, category: "Dny a Wh- otázky", prompt: "Doplň správnou předložku ke dni v týdnu: **My birthday is ___ Monday.**", options: ["on", "in", "at", "from"], correct: "on", vysvetleni: "Před dny v týdnu používáme v angličtině vždy předložku on (on Monday)." }
+    ];
+
+    const FALLBACK_AJ_SLOVICKA = [
+      { id: 1, category: "Unit 1 – Pozdravy a fráze", prompt: "Jak se anglicky řekne **Dobré ráno**?", options: ["Good morning", "Good afternoon", "Good evening", "Good night"], correct: "Good morning", vysvetleni: "Good morning = Dobré ráno / Dobré dopoledne." },
+      { id: 13, category: "Unit 1 – Školní pomůcky a třída", prompt: "Jak se anglicky řekne **sešit**?", options: ["exercise book", "book", "pencil case", "board"], correct: "exercise book", vysvetleni: "Exercise book = sešit (book = kniha / učebnice)." },
+      { id: 33, category: "Unit 1 – Pokyny ve třídě", prompt: "Co znamená pokyn **Stand up!**?", options: ["Postav se! / Vstaňte!", "Sedni si!", "Otevři knihu!", "Pojď sem!"], correct: "Postav se! / Vstaňte!", vysvetleni: "Stand up = postavit se / vstát." },
+      { id: 62, category: "Unit 2 – Země a svět", prompt: "Jak se anglicky řekne **Německo**?", options: ["Germany", "Greece", "France", "Poland"], correct: "Germany", vysvetleni: "Germany = Německo." },
+      { id: 88, category: "Unit 2 – Rodina a mazlíčci", prompt: "Co znamená anglické slovo **cousin**?", options: ["bratranec nebo sestřenice", "bratr nebo sestra", "syn nebo dcera", "teta nebo strýc"], correct: "bratranec nebo sestřenice", vysvetleni: "Cousin označuje bratrance i sestřenici." }
     ];
 
     let catalogTasks = [...FALLBACK_CATALOG];
@@ -1186,6 +1205,7 @@
         if (task.id === 'cj_5_slovesa') return FALLBACK_SLOVESA;
         if (task.id === 'ma_5_zlomky') return FALLBACK_ZLOMKY;
         if (task.id === 'aj_5_u2_friends_family') return FALLBACK_AJ_U2;
+        if (task.id === 'aj_5_u1_u2_slovicka') return FALLBACK_AJ_SLOVICKA;
         return [];
       }
     }
@@ -3078,7 +3098,7 @@
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
               <li><strong>📖 Český jazyk – Určování sloves:</strong> U zvýrazněného slovesa urči osobu, číslo, způsob a čas (u rozkazovacího a podmiňovacího způsobu nezapomeň sám zvolit <em>neurčuje se</em>) a klikni na <strong>⛏️ Vytěžit odpověď!</strong>.</li>
               <li><strong>➗ Matematika – Zlomky:</strong> Určuješ vybarvenou část na modelu <strong>čokolády</strong> nebo <strong>ciferníku</strong>, sčítáš a odčítáš zlomky i počítáš zlomek z čísla. U úloh se zakreslováním klikej přímo na jednotlivé dílky čokolády či výseče ciferníku (pomůže ti i tlačítko <strong>🧹 Vymazat</strong>).</li>
-              <li><strong>🇬🇧 Angličtina – Kvízové úlohy:</strong> Vyber správnou odpověď ze čtyř možností a po kontrole si přečti vysvětlení pravidla nebo slovíčka.</li>
+              <li><strong>🇬🇧 Angličtina – Kvízové úlohy a slovíčka:</strong> Vyber správnou odpověď ze čtyř možností a po kontrole si přečti vysvětlení pravidla nebo slovíčka.</li>
             </ul>
           </div>
 
@@ -3126,20 +3146,13 @@
         title: '📝 Changelog',
         html: `
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">26/12/14 – verze 0.12</div>
-            <p class="text-xs text-gray-200 leading-relaxed">Přidán předmět Angličtina a univerzální kvízový režim:</p>
-            <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
-              <li><strong>Angličtina – Unit 2: Friends and family (100 úloh):</strong> Kompletní procvičení z učebnice Project 1 (4th edition) – sloveso <em>be</em>, země, rodina, přivlastňovací zájmena a <em>'s</em>, otázky <em>Yes/No</em> a <em>Wh-</em>, dny v týdnu i reálie a zeměpis.</li>
-              <li><strong>Univerzální kvízový motor:</strong> Podpora obecných kvízových úloh (<code>type: "quiz"</code>) s automatickým mícháním pořadí možností a přehledným zobrazením na mobilu.</li>
-            </ul>
-          </div>
-
-          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">26/12/14 – verze 0.11</div>
-            <p class="text-xs text-gray-200 leading-relaxed">Velká aktualizace – matematika, modulové úlohy, medaile a vylepšení ovládání:</p>
+            <p class="text-xs text-gray-200 leading-relaxed">Velká aktualizace – matematika, angličtina, modulové úlohy, medaile a vylepšení ovládání:</p>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
               <li><strong>Matematika – Zlomky (100 úloh):</strong> Interaktivní model čokolády a ciferníku (čtení i zakreslování zlomků), sčítání a odčítání se stejným i různým jmenovatelem a výpočet zlomku z čísla.</li>
-              <li><strong>Modulová struktura úloh:</strong> Oddělení úloh do samostatné složky <code>ulohy/</code> (<code>katalog.json</code> a jednotlivé sady úloh) pro snadné rozšiřování bez úprav hlavní aplikace.</li>
+              <li><strong>Angličtina – Unit 2: Friends and family (100 úloh):</strong> Kompletní procvičení z učebnice Project 1 (4th edition) – sloveso <em>be</em>, země, rodina, přivlastňovací zájmena a <em>'s</em>, otázky <em>Yes/No</em> a <em>Wh-</em>, dny v týdnu i reálie a zeměpis.</li>
+              <li><strong>Angličtina – Slovíčka: Unit 1 &amp; Unit 2 (120 slovíček):</strong> Procvičování slovní zásoby oběma směry z učebnice Project 1 (4th edition) – pozdravy, školní pomůcky, pokyny ve třídě, čísla, země, rodina, dny v týdnu i zeměpis.</li>
+              <li><strong>Modulová struktura a kvízový motor:</strong> Oddělení úloh do samostatné složky <code>ulohy/</code> (<code>katalog.json</code> a jednotlivé sady úloh) a podpora univerzálních kvízových úloh (<code>type: "quiz"</code>) s náhodným mícháním možností.</li>
               <li><strong>Medaile u úloh:</strong> Za 100% splnění malé výpravy bronzová 🥉, střední stříbrná 🥈 a velké zlatá 🥇 medaile zobrazovaná přímo u úlohy.</li>
               <li><strong>SchoolCraft pro všechny ročníky:</strong> Sjednocený název aplikace a možnost volby 1.–9. třídy v registraci i v profilu.</li>
               <li><strong>Nové krumpáče a předměty:</strong> Upravené hranice hodností krumpáčů (0–750 💎), srovnané dlaždice předmětů a přidána Informatika.</li>
