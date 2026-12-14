@@ -1,0 +1,16 @@
+{
+"version": 1,
+"tasks": [
+{
+"id": "cj_5_slovesa",
+"grade": 5,
+"subject": "cj",
+"type": "verbs",
+"title": "Určování sloves",
+"icon": "⛏️",
+"description": "Osoba, číslo, způsob a čas • 100 vět • chytré opakování chyb",
+"file": "ulohy/cj_5_slovesa.json",
+"count": 100
+}
+]
+}
