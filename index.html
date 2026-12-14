@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SchoolCraft" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>SchoolCraft – Minecraft učení (5. třída)</title>
+  <title>SchoolCraft – Modulová verze</title>
 
-  <!-- Minecraft ikonka pro prohlížeč a plochu mobilu -->
+  <!-- Ikonka pro prohlížeč a plochu mobilu -->
   <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2318181f'/%3E%3Crect x='1' y='1' width='14' height='4' fill='%235b8731'/%3E%3Crect x='1' y='1' width='5' height='2' fill='%237ab344'/%3E%3Crect x='9' y='2' width='4' height='2' fill='%237ab344'/%3E%3Crect x='1' y='5' width='14' height='10' fill='%236e4e35'/%3E%3Crect x='1' y='5' width='14' height='1' fill='%233d5c20'/%3E%3Crect x='4' y='7' width='8' height='6' fill='%234aedd9'/%3E%3Crect x='5' y='8' width='3' height='2' fill='%23a8fff5'/%3E%3Crect x='7' y='10' width='4' height='2' fill='%23267370'/%3E%3C/svg%3E" />
   <link id="app-touch-icon" rel="apple-touch-icon" href="" />
 
@@ -296,7 +296,7 @@
         <div class="font-pixel text-2xl sm:text-3xl text-[#fcee4b] drop-shadow-[0_3px_0_#000]">
           ⛏️ SchoolCraft
         </div>
-        <p class="text-xs sm:text-sm text-gray-300">Minecraft učení pro 5. třídu</p>
+        <p class="text-xs sm:text-sm text-gray-300">Zábavné procvičování školního učiva</p>
       </div>
 
       <!-- Karta přihlášení / registrace -->
@@ -348,7 +348,7 @@
             </div>
           </div>
           <div>
-            <span class="block text-xs text-gray-300 mb-1.5">Vyber si Minecraft avatara:</span>
+            <span class="block text-xs text-gray-300 mb-1.5">Vyber si avatara:</span>
             <div id="reg-avatar-grid" class="grid grid-cols-6 gap-1.5"></div>
           </div>
           <button id="btn-reg-submit" type="submit" class="mc-btn mc-btn-gold w-full font-pixel text-sm">
@@ -403,7 +403,7 @@
   </header>
 
   <!-- ============================================================
-       OBRAZOVKA 2: HLAVNÍ MENU – PŘEDMĚTY (5. TŘÍDA)
+       OBRAZOVKA 2: HLAVNÍ MENU – PŘEDMĚTY
        ============================================================ -->
   <section id="screen-subjects" class="hidden flex-1 overflow-y-auto no-scrollbar flex flex-col">
     <div class="w-full max-w-2xl mx-auto p-3 sm:p-4 flex-1 flex flex-col gap-3">
@@ -412,53 +412,11 @@
           <h1 class="font-pixel text-lg sm:text-xl text-[#fcee4b]">⛏️ SchoolCraft</h1>
           <p class="text-xs text-gray-300">Vyber předmět pro <strong id="subjects-grade-label" class="text-[#4aedd9]">5. třídu</strong>:</p>
         </div>
-        <span class="mc-panel px-2.5 py-1 font-pixel text-xs text-[#17dd62]">5. třída</span>
+        <span id="subjects-grade-badge" class="mc-panel px-2.5 py-1 font-pixel text-xs text-[#17dd62]">5. třída</span>
       </div>
 
-      <!-- Mřížka 6 stejně velkých dlaždic předmětů -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        <!-- Český jazyk (aktivní) -->
-        <button id="btn-subject-cj" type="button" class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 hover:brightness-110 active:translate-y-0.5 transition border-[#5b8731]">
-          <span class="text-3xl">📖</span>
-          <span class="font-pixel text-sm text-white">Český jazyk</span>
-          <span class="text-[11px] font-pixel text-[#17dd62] bg-[#121218] px-2 py-0.5 border border-black">1 úloha • 100 vět</span>
-        </button>
-
-        <!-- Matematika (brzy) -->
-        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
-          <span class="text-3xl">➗</span>
-          <span class="font-pixel text-sm text-gray-200">Matematika</span>
-          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
-        </div>
-
-        <!-- Angličtina (brzy) -->
-        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
-          <span class="text-3xl">🇬🇧</span>
-          <span class="font-pixel text-sm text-gray-200">Angličtina</span>
-          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
-        </div>
-
-        <!-- Přírodověda (brzy) -->
-        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
-          <span class="text-3xl">🌿</span>
-          <span class="font-pixel text-sm text-gray-200">Přírodověda</span>
-          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
-        </div>
-
-        <!-- Vlastivěda (brzy) -->
-        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
-          <span class="text-3xl">🏰</span>
-          <span class="font-pixel text-sm text-gray-200">Vlastivěda</span>
-          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
-        </div>
-
-        <!-- Informatika (brzy) -->
-        <div class="mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60">
-          <span class="text-3xl">💻</span>
-          <span class="font-pixel text-sm text-gray-200">Informatika</span>
-          <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
-        </div>
-      </div>
+      <!-- Dynamicky generovaná mřížka 6 stejně velkých dlaždic předmětů -->
+      <div id="subjects-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
 
       <!-- Spodní lišta: Návod, Changelog, O aplikaci -->
       <div class="mt-auto pt-3 safe-bottom grid grid-cols-3 gap-1.5">
@@ -470,54 +428,19 @@
   </section>
 
   <!-- ============================================================
-       OBRAZOVKA 3: PŘEDMĚT ČESKÝ JAZYK – VÝBĚR ÚLOHY A VÝPRAVY
+       OBRAZOVKA 3: PŘEDMĚT – DYNAMICKÝ VÝBĚR ÚLOHY A VÝPRAVY
        ============================================================ -->
   <section id="screen-cj" class="hidden flex-1 overflow-y-auto no-scrollbar flex flex-col">
     <div class="w-full max-w-2xl mx-auto p-3 sm:p-4 flex-1 flex flex-col gap-3 safe-bottom">
       <div class="flex items-center justify-between gap-2">
         <button id="btn-back-subjects" type="button" class="mc-btn mc-btn-sm px-3 font-pixel text-xs">⬅️ Předměty</button>
-        <h2 class="font-pixel text-base sm:text-lg text-[#fcee4b]">📖 Český jazyk</h2>
+        <h2 id="subject-screen-title" class="font-pixel text-base sm:text-lg text-[#fcee4b]">📖 Český jazyk</h2>
       </div>
 
       <p class="text-xs text-gray-300">Vyber úlohu, kterou chceš procvičovat:</p>
 
-      <!-- Karta úlohy: Určování sloves -->
-      <div class="mc-panel p-3.5 space-y-3">
-        <button id="btn-task-slovesa" type="button" class="w-full text-left flex items-center justify-between gap-3">
-          <div class="space-y-1 min-w-0">
-            <div class="font-pixel text-base text-[#4aedd9]">⛏️ Určování sloves</div>
-            <p class="text-xs text-gray-300">Osoba, číslo, způsob a čas • 100 vět pro 5. třídu • chytré opakování chyb</p>
-          </div>
-          <span id="task-slovesa-arrow" class="font-pixel text-xs text-[#fcee4b] shrink-0">Vybrat ▼</span>
-        </button>
-
-        <!-- Rozbalený výběr délky výpravy -->
-        <div id="expedition-picker" class="hidden pt-3 border-t-2 border-black space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-pixel text-[#fcee4b]">Zvol délku výpravy:</span>
-            <span id="cj-mistakes-hint" class="text-[#4aedd9] text-[11px]"></span>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-exp-len="5" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5">
-              <span class="font-pixel text-xs sm:text-sm">Malá</span>
-              <span class="text-[11px] text-gray-200">5 úloh</span>
-            </button>
-            <button type="button" data-exp-len="10" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5">
-              <span class="font-pixel text-xs sm:text-sm">Střední</span>
-              <span class="text-[11px] text-gray-200">10 úloh</span>
-            </button>
-            <button type="button" data-exp-len="20" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5">
-              <span class="font-pixel text-xs sm:text-sm">Velká</span>
-              <span class="text-[11px] text-gray-200">20 úloh</span>
-            </button>
-          </div>
-
-          <button id="btn-start-expedition" type="button" disabled class="mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base">
-            ⛏️ Vyrazit na výpravu
-          </button>
-        </div>
-      </div>
+      <!-- Dynamický seznam úloh načtených z ulohy/katalog.json -->
+      <div id="subject-tasks-list" class="space-y-2.5"></div>
     </div>
   </section>
 
@@ -826,7 +749,7 @@
 
       <!-- Změna avatara -->
       <div>
-        <p class="font-pixel text-xs text-[#fcee4b] mb-1.5">Změnit Minecraft avatara:</p>
+        <p class="font-pixel text-xs text-[#fcee4b] mb-1.5">Změnit avatara:</p>
         <div id="prof-avatar-grid" class="grid grid-cols-6 gap-1.5"></div>
       </div>
 
@@ -913,7 +836,7 @@
     }
 
     /* ------------------------------------------------------------
-       2. PŮVODNÍ 8×8 MINECRAFT PIXEL-ART AVATARY
+       2. 8×8 PIXEL-ART AVATARY
        ------------------------------------------------------------ */
     const AVATARS = [
       {
@@ -1138,120 +1061,93 @@
     });
 
     /* ------------------------------------------------------------
-       5. DATABÁZE 100 GRAMATICKY PROVĚŘENÝCH VĚT PRO 5. TŘÍDU
-          25 přítomný | 25 minulý | 20 budoucí | 15 rozkazovací | 15 podmiňovací
+       5. MODULOVÝ NAČÍTAČ ÚLOH ZE SLOŽKY /ulohy/ (+ ZÁLOHA PRO NÁHLED)
        ------------------------------------------------------------ */
-    const QUESTIONS_100 = [
-      // === OZNAMOVACÍ PŘÍTOMNÝ (1–25) ===
+    const FALLBACK_CATALOG = [
+      {
+        id: 'cj_5_slovesa',
+        grade: 5,
+        subject: 'cj',
+        type: 'verbs',
+        title: 'Určování sloves',
+        icon: '⛏️',
+        description: 'Osoba, číslo, způsob a čas • 100 vět • chytré opakování chyb',
+        file: 'ulohy/cj_5_slovesa.json',
+        count: 100
+      }
+    ];
+
+    const FALLBACK_SLOVESA = [
       { id: 1, veta: "Krásně **píšeš** do sešitu.", sloveso: "píšeš", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Ty právě teď píšeš – 2. osoba, j. č., oznamovací způsob, čas přítomný." },
       { id: 2, veta: "Steve v jeskyni **těží** modré diamanty.", sloveso: "těží", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "On (Steve) právě těží – 3. os., j. č., oznamovací, přítomný." },
-      { id: 3, veta: "Každé ráno **čtu** zajímavou knihu.", sloveso: "čtu", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Já čtu – 1. os., j. č., oznamovací, přítomný." },
-      { id: 4, veta: "Na zahradě **sbíráme** zralá jablka.", sloveso: "sbíráme", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "My sbíráme – 1. os., mn. č., oznamovací, přítomný." },
-      { id: 5, veta: "Proč **stojíte** u otevřeného okna?", sloveso: "stojíte", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Vy stojíte – 2. os., mn. č., oznamovací, přítomný." },
-      { id: 6, veta: "Děti na hřišti **hrají** vybíjenou.", sloveso: "hrají", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Ony (děti) hrají – 3. os., mn. č., oznamovací, přítomný." },
-      { id: 7, veta: "Náš kocour rád **spí** na teplém topení.", sloveso: "spí", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "On (kocour) spí – 3. os., j. č., oznamovací, přítomný." },
-      { id: 8, veta: "V hudebce **zpívám** lidovou písničku.", sloveso: "zpívám", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Já zpívám – 1. os., j. č., oznamovací, přítomný." },
-      { id: 9, veta: "Který sport **máš** nejraději?", sloveso: "máš", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Ty máš – 2. os., j. č., oznamovací, přítomný." },
-      { id: 10, veta: "Právě **stavíme** vysokou věž z kostek.", sloveso: "stavíme", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "My stavíme – 1. os., mn. č., oznamovací, přítomný." },
-      { id: 11, veta: "V televizi teď **dávají** nový film.", sloveso: "dávají", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Oni dávají – 3. os., mn. č., oznamovací, přítomný." },
-      { id: 12, veta: "O přestávce si **povídáte** o prázdninách.", sloveso: "povídáte", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Vy si povídáte – 2. os., mn. č., oznamovací, přítomný." },
-      { id: 13, veta: "Babička **peče** voňavý švestkový koláč.", sloveso: "peče", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Ona (babička) peče – 3. os., j. č., oznamovací, přítomný." },
-      { id: 14, veta: "Dnes **jsem** ve škole od samého rána.", sloveso: "jsem", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Já jsem – 1. os., j. č., oznamovací, přítomný." },
-      { id: 15, veta: "Venku silně **fouká** studený vítr.", sloveso: "fouká", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "On (vítr) fouká – 3. os., j. č., oznamovací, přítomný." },
-      { id: 16, veta: "Na počítači **kreslíš** pěkný obrázek.", sloveso: "kreslíš", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Ty kreslíš – 2. os., j. č., oznamovací, přítomný." },
-      { id: 17, veta: "S kamarády **jezdíme** na kole po lese.", sloveso: "jezdíme", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "My jezdíme – 1. os., mn. č., oznamovací, přítomný." },
-      { id: 18, veta: "Včely pilně **sbírají** sladký nektar.", sloveso: "sbírají", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Ony (včely) sbírají – 3. os., mn. č., oznamovací, přítomný." },
-      { id: 19, veta: "Proč **nesete** tak těžké batohy?", sloveso: "nesete", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Vy nesete – 2. os., mn. č., oznamovací, přítomný." },
-      { id: 20, veta: "Večer si vždy **čistím** zuby.", sloveso: "čistím", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Já čistím – 1. os., j. č., oznamovací, přítomný." },
-      { id: 21, veta: "Pan učitel **vysvětluje** novou látku.", sloveso: "vysvětluje", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "On (pan učitel) vysvětluje – 3. os., j. č., oznamovací, přítomný." },
-      { id: 22, veta: "V parku **běhají** malí psi.", sloveso: "běhají", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Oni (psi) běhají – 3. os., mn. č., oznamovací, přítomný." },
-      { id: 23, veta: "Už **znáš** celou malou násobilku?", sloveso: "znáš", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Ty znáš – 2. os., j. č., oznamovací, přítomný." },
-      { id: 24, veta: "V létě často **plaveme** v rybníku.", sloveso: "plaveme", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "My plaveme – 1. os., mn. č., oznamovací, přítomný." },
-      { id: 25, veta: "Zítra sice jedeme, ale teď ještě **balíte** kufry.", sloveso: "balíte", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "přítomný", vysvetleni: "Vy teď balíte – 2. os., mn. č., oznamovací, přítomný." },
-
-      // === OZNAMOVACÍ MINULÝ (26–50) ===
       { id: 26, veta: "Včera **jsme šli** do lesa na houby.", sloveso: "jsme šli", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "My jsme šli – 1. os., mn. č., oznamovací, minulý." },
-      { id: 27, veta: "Ptáci od rána vesele **zpívali** na zahradě.", sloveso: "zpívali", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Oni (ptáci) zpívali – 3. os., mn. č., oznamovací, minulý." },
-      { id: 28, veta: "Hráči včera **porazili** obřího draka.", sloveso: "porazili", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Oni (hráči) porazili – 3. os., mn. č., oznamovací, minulý." },
-      { id: 29, veta: "Ráno **jsem** rychle **snídal** rohlík s máslem.", sloveso: "jsem snídal", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Já jsem snídal – 1. os., j. č., oznamovací, minulý." },
-      { id: 30, veta: "Kam **jsi dal** svoje nové tenisky?", sloveso: "jsi dal", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ty jsi dal – 2. os., j. č., oznamovací, minulý." },
-      { id: 31, veta: "Teta nám **přivezla** sladké borůvky.", sloveso: "přivezla", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ona (teta) přivezla – 3. os., j. č., oznamovací, minulý." },
-      { id: 32, veta: "V sobotu **jste navštívili** zoologickou zahradu.", sloveso: "jste navštívili", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Vy jste navštívili – 2. os., mn. č., oznamovací, minulý." },
-      { id: 33, veta: "Dědeček na půdě **našel** staré hodiny.", sloveso: "našel", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "On (dědeček) našel – 3. os., j. č., oznamovací, minulý." },
-      { id: 34, veta: "Minulý týden **jsem napsala** dlouhou slohovku.", sloveso: "jsem napsala", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Já jsem napsala – 1. os., j. č., oznamovací, minulý." },
-      { id: 35, veta: "Na výletě **jsme viděli** zříceninu hradu.", sloveso: "jsme viděli", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "My jsme viděli – 1. os., mn. č., oznamovací, minulý." },
-      { id: 36, veta: "Proč **jsi** včera **nepřišel** na trénink?", sloveso: "jsi nepřišel", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ty jsi nepřišel – 2. os., j. č., oznamovací, minulý." },
-      { id: 37, veta: "Hvězdy v noci jasně **svítily** nad městem.", sloveso: "svítily", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ony (hvězdy) svítily – 3. os., mn. č., oznamovací, minulý." },
-      { id: 38, veta: "Kdy **jste dokončili** ten společný projekt?", sloveso: "jste dokončili", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Vy jste dokončili – 2. os., mn. č., oznamovací, minulý." },
-      { id: 39, veta: "V noci **napadl** první letošní sníh.", sloveso: "napadl", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "On (sníh) napadl – 3. os., j. č., oznamovací, minulý." },
-      { id: 40, veta: "O víkendu **jsem uklidil** celý svůj pokoj.", sloveso: "jsem uklidil", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Já jsem uklidil – 1. os., j. č., oznamovací, minulý." },
-      { id: 41, veta: "Spolužáci **připravili** pěknou výstavku.", sloveso: "připravili", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Oni (spolužáci) připravili – 3. os., mn. č., oznamovací, minulý." },
-      { id: 42, veta: "Na táboře **jsme spali** ve stanech.", sloveso: "jsme spali", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "My jsme spali – 1. os., mn. č., oznamovací, minulý." },
-      { id: 43, veta: "Už **jsi přečetla** tu dobrodružnou knížku?", sloveso: "jsi přečetla", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ty jsi přečetla – 2. os., j. č., oznamovací, minulý." },
-      { id: 44, veta: "Auto pomalu **zastavilo** před přechodem.", sloveso: "zastavilo", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ono (auto) zastavilo – 3. os., j. č., oznamovací, minulý." },
-      { id: 45, veta: "V tělocviku **jste skákali** přes švihadlo.", sloveso: "jste skákali", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Vy jste skákali – 2. os., mn. č., oznamovací, minulý." },
-      { id: 46, veta: "Včera **jsem zapomněl** doma tělocvik.", sloveso: "jsem zapomněl", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Já jsem zapomněl – 1. os., j. č., oznamovací, minulý." },
-      { id: 47, veta: "Koťata vesele **honila** klubíčko vlny.", sloveso: "honila", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ona (koťata) honila – 3. os., mn. č., oznamovací, minulý." },
-      { id: 48, veta: "Po obědě **jsme umyli** všechno nádobí.", sloveso: "jsme umyli", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "My jsme umyli – 1. os., mn. č., oznamovací, minulý." },
-      { id: 49, veta: "Kde **jsi koupil** tu parádní čepici?", sloveso: "jsi koupil", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ty jsi koupil – 2. os., j. č., oznamovací, minulý." },
-      { id: 50, veta: "Slunce už **zapadlo** za vysoké hory.", sloveso: "zapadlo", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "minulý", vysvetleni: "Ono (slunce) zapadlo – 3. os., j. č., oznamovací, minulý." },
-
-      // === OZNAMOVACÍ BUDOUCÍ (51–70) ===
       { id: 51, veta: "Eliška **bude** odpoledne **kreslit** plakát.", sloveso: "bude kreslit", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Ona (Eliška) bude kreslit – 3. os., j. č., oznamovací, budoucí." },
-      { id: 52, veta: "Zítra **napíšu** babičce dlouhý dopis.", sloveso: "napíšu", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Já zítra napíšu (dokonavé sloveso vyjadřuje budoucnost) – 1. os., j. č., oznamovací, budoucí." },
-      { id: 53, veta: "Zítra spolu **prozkoumáme** tajemný Nether.", sloveso: "prozkoumáme", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "My zítra prozkoumáme – 1. os., mn. č., oznamovací, budoucí." },
-      { id: 54, veta: "Večer **budeme hrát** novou deskovou hru.", sloveso: "budeme hrát", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "My budeme hrát – 1. os., mn. č., oznamovací, budoucí." },
-      { id: 55, veta: "V sobotu **půjdeš** s námi do kina?", sloveso: "půjdeš", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Ty půjdeš – 2. os., j. č., oznamovací, budoucí." },
-      { id: 56, veta: "Rodiče **přijedou** z výletu až večer.", sloveso: "přijedou", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Oni (rodiče) přijedou – 3. os., mn. č., oznamovací, budoucí." },
-      { id: 57, veta: "Příští týden **budete psát** diktát.", sloveso: "budete psát", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Vy budete psát – 2. os., mn. č., oznamovací, budoucí." },
-      { id: 58, veta: "Za chvíli **přijde** můj nejlepší kamarád.", sloveso: "přijde", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "On (kamarád) přijde – 3. os., j. č., oznamovací, budoucí." },
-      { id: 59, veta: "V létě **budu jezdit** na prázdniny k dědovi.", sloveso: "budu jezdit", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Já budu jezdit – 1. os., j. č., oznamovací, budoucí." },
-      { id: 60, veta: "Po škole si **uděláš** domácí úkol.", sloveso: "uděláš", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Ty uděláš – 2. os., j. č., oznamovací, budoucí." },
-      { id: 61, veta: "Na jaře **budou kvést** bílé sněženky.", sloveso: "budou kvést", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Ony (sněženky) budou kvést – 3. os., mn. č., oznamovací, budoucí." },
-      { id: 62, veta: "Večer **přečteme** ještě jednu kapitolu.", sloveso: "přečteme", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "My přečteme – 1. os., mn. č., oznamovací, budoucí." },
-      { id: 63, veta: "Zítra nám **ukážete** svoje fotky z hor.", sloveso: "ukážete", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Vy ukážete – 2. os., mn. č., oznamovací, budoucí." },
-      { id: 64, veta: "Vlak **odjede** přesně ve tři hodiny.", sloveso: "odjede", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "On (vlak) odjede – 3. os., j. č., oznamovací, budoucí." },
-      { id: 65, veta: "K narozeninám mu **koupím** velkou stavebnici.", sloveso: "koupím", osoba: "1.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Já koupím – 1. os., j. č., oznamovací, budoucí." },
-      { id: 66, veta: "Kdy **budeš cvičit** na kytaru?", sloveso: "budeš cvičit", osoba: "2.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Ty budeš cvičit – 2. os., j. č., oznamovací, budoucí." },
-      { id: 67, veta: "V neděli **pojedeme** na návštěvu k tetě.", sloveso: "pojedeme", osoba: "1.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "My pojedeme – 1. os., mn. č., oznamovací, budoucí." },
-      { id: 68, veta: "Naši fotbalisté určitě **vyhrají** celý turnaj.", sloveso: "vyhrají", osoba: "3.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Oni (fotbalisté) vyhrají – 3. os., mn. č., oznamovací, budoucí." },
-      { id: 69, veta: "Příští rok už **budete** v šesté třídě.", sloveso: "budete", osoba: "2.", cislo: "množné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Vy budete – 2. os., mn. č., oznamovací, budoucí." },
-      { id: 70, veta: "V zimě **bude** v horách hodně **mrznout**.", sloveso: "bude mrznout", osoba: "3.", cislo: "jednotné", zpusob: "oznamovací", cas: "budoucí", vysvetleni: "Ono bude mrznout – 3. os., j. č., oznamovací, budoucí." },
-
-      // === ROZKAZOVACÍ (71–85, vždy čas: "neurčuje se") ===
       { id: 71, veta: "**Ukliď** si prosím pracovní stůl!", sloveso: "Ukliď", osoba: "2.", cislo: "jednotné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Ty ukliď! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 72, veta: "**Pojďme** si po škole zahrát fotbal!", sloveso: "Pojďme", osoba: "1.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "My pojďme! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 73, veta: "Děti, pozorně **poslouchejte** zadání úkolu.", sloveso: "poslouchejte", osoba: "2.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Vy poslouchejte! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 74, veta: "Rychle **uteč** před tím zeleným Creeperem!", sloveso: "uteč", osoba: "2.", cislo: "jednotné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Ty uteč! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 75, veta: "**Pospěšme** si, ať nám neujede autobus!", sloveso: "Pospěšme", osoba: "1.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "My pospěšme si! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 76, veta: "**Napište** do sešitu dnešní datum.", sloveso: "Napište", osoba: "2.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Vy napište! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 77, veta: "**Zavři** prosím dveře, je tu průvan.", sloveso: "Zavři", osoba: "2.", cislo: "jednotné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Ty zavři! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 78, veta: "**Pomozme** mamince s velkým nákupem.", sloveso: "Pomozme", osoba: "1.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "My pomozme! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 79, veta: "**Nezapomeňte** si zítra vzít plavky!", sloveso: "Nezapomeňte", osoba: "2.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Vy nezapomeňte! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 80, veta: "**Podej** mi prosím tu modrou pastelku.", sloveso: "Podej", osoba: "2.", cislo: "jednotné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Ty podej! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 81, veta: "**Zazpívejme** si společně u táboráku!", sloveso: "Zazpívejme", osoba: "1.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "My zazpívejme! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 82, veta: "**Otevřete** si učebnici na straně deset.", sloveso: "Otevřete", osoba: "2.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Vy otevřete! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 83, veta: "**Přečti** nahlas první odstavec článku.", sloveso: "Přečti", osoba: "2.", cislo: "jednotné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Ty přečti! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 84, veta: "**Postavme** si tajný bunkr ze sněhu!", sloveso: "Postavme", osoba: "1.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "My postavme! U rozkazovacího způsobu se čas neurčuje." },
-      { id: 85, veta: "**Dávejte** dobrý pozor na křižovatce!", sloveso: "Dávejte", osoba: "2.", cislo: "množné", zpusob: "rozkazovací", cas: "neurčuje se", vysvetleni: "Vy dávejte! U rozkazovacího způsobu se čas neurčuje." },
-
-      // === PODMIŇOVACÍ (86–100, vždy čas: "neurčuje se") ===
-      { id: 86, veta: "V létě **bychom** rádi **jeli** k moři.", sloveso: "bychom jeli", osoba: "1.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Slůvko 'bychom' označuje 1. os., mn. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 87, veta: "**Pomohl bys** mi s tím těžkým úkolem?", sloveso: "Pomohl bys", osoba: "2.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Slůvko 'bys' označuje 2. os., j. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 88, veta: "**Postavili bychom** si pevný hrad z kamene.", sloveso: "Postavili bychom", osoba: "1.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Slůvko 'bychom' znamená 1. os., mn. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 89, veta: "Ráda **bych** se **podívala** do vesmíru.", sloveso: "bych podívala", osoba: "1.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Slůvko 'bych' označuje 1. os., j. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 90, veta: "**Mohli byste** mluvit trochu tišeji?", sloveso: "Mohli byste", osoba: "2.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Slůvko 'byste' označuje 2. os., mn. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 91, veta: "Petr **by** si rád **koupil** nové kolo.", sloveso: "by koupil", osoba: "3.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "On (Petr) by koupil – 3. os., j. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 92, veta: "Děti **by chtěly** jet na školu v přírodě.", sloveso: "by chtěly", osoba: "3.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Ony (děti) by chtěly – 3. os., mn. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 93, veta: "Kdyby nepršelo, **šel bych** ven na hřiště.", sloveso: "šel bych", osoba: "1.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Já bych šel – 1. os., j. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 94, veta: "**Půjčil bys** mi na chvíli pravítko?", sloveso: "Půjčil bys", osoba: "2.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Ty bys půjčil – 2. os., j. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 95, veta: "Na tvém místě **bychom** to **zkusili** znovu.", sloveso: "bychom zkusili", osoba: "1.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "My bychom zkusili – 1. os., mn. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 96, veta: "**Přinesli byste** ze sklepa brambory?", sloveso: "Přinesli byste", osoba: "2.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Vy byste přinesli – 2. os., mn. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 97, veta: "Anna **by nakreslila** krásného koně.", sloveso: "by nakreslila", osoba: "3.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Ona (Anna) by nakreslila – 3. os., j. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 98, veta: "Kluci **by** si **zahráli** stolní tenis.", sloveso: "by zahráli", osoba: "3.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Oni (kluci) by zahráli – 3. os., mn. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 99, veta: "**Chtěl bych** mít doma malého psa.", sloveso: "Chtěl bych", osoba: "1.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Já bych chtěl – 1. os., j. č., podmiňovací způsob. Čas se neurčuje." },
-      { id: 100, veta: "**Uměla bys** upéct jablečný závin?", sloveso: "Uměla bys", osoba: "2.", cislo: "jednotné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Ty bys uměla – 2. os., j. č., podmiňovací způsob. Čas se neurčuje." }
+      { id: 86, veta: "V létě **bychom** rádi **jeli** k moři.", sloveso: "bychom jeli", osoba: "1.", cislo: "množné", zpusob: "podmiňovací", cas: "neurčuje se", vysvetleni: "Slůvko 'bychom' označuje 1. os., mn. č., podmiňovací způsob. Čas se neurčuje." }
     ];
+
+    let catalogTasks = [...FALLBACK_CATALOG];
+    const taskQuestionsCache = {};
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('./ulohy/katalog.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && Array.isArray(data.tasks) && data.tasks.length > 0) {
+          catalogTasks = data.tasks;
+        }
+      } catch (e) {
+        console.warn('Katalog ulohy/katalog.json nebyl načten, používám záložní katalog:', e);
+        catalogTasks = [...FALLBACK_CATALOG];
+      }
+    }
+
+    async function loadTaskQuestions(task) {
+      if (taskQuestionsCache[task.id]) return taskQuestionsCache[task.id];
+      try {
+        const res = await fetch(`./${task.file}`, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
+        if (!items.length) throw new Error('Prázdný soubor úloh');
+        taskQuestionsCache[task.id] = items;
+        return items;
+      } catch (e) {
+        console.warn(`Soubor ${task.file} nebyl načten, používám zálohu:`, e);
+        if (task.id === 'cj_5_slovesa') return FALLBACK_SLOVESA;
+        return [];
+      }
+    }
+
+    function getTasksForGrade(grade) {
+      const g = Number(grade) || 5;
+      return catalogTasks.filter((t) => Number(t.grade) === g);
+    }
+
+    function getTasksForSubject(subjectKey, grade) {
+      return getTasksForGrade(grade).filter((t) => t.subject === subjectKey);
+    }
+
+    function getMistakeCount(profile, taskId, qId) {
+      const m = profile?.mistakes || {};
+      const scopedKey = `${taskId}:${qId}`;
+      if (m[scopedKey] !== undefined) return Number(m[scopedKey]) || 0;
+      if (taskId === 'cj_5_slovesa' && m[qId] !== undefined) return Number(m[qId]) || 0;
+      return 0;
+    }
+
+    function getOpenMistakesCountForTask(profile, taskId) {
+      const m = profile?.mistakes || {};
+      let count = 0;
+      for (const [k, v] of Object.entries(m)) {
+        if ((Number(v) || 0) <= 0) continue;
+        if (k.startsWith(`${taskId}:`) || (taskId === 'cj_5_slovesa' && /^\d+$/.test(k))) {
+          count++;
+        }
+      }
+      return count;
+    }
 
     /* ------------------------------------------------------------
        6. POMOCNÉ FUNKCE (ESCAPING, HASH PINU, LOKÁLNÍ ÚLOŽIŠTĚ)
@@ -1281,7 +1177,6 @@
     }
 
     function fallbackHash64(input) {
-      // Deterministický 64znakový hex hash pro případ běhu mimo HTTPS (file://)
       let h1 = 0xdeadbeef ^ input.length;
       let h2 = 0x41c6ce57 ^ input.length;
       let h3 = 0x9e3779b9 ^ input.length;
@@ -1522,6 +1417,8 @@
        ------------------------------------------------------------ */
     let currentProfile = null;
     let selectedRegAvatar = 'steve';
+    let currentSubjectKey = 'cj';
+    let expandedTaskId = null;
     let selectedExpeditionLen = null;
     let lbActiveTab = 'total';
     let lbCache = [];
@@ -1545,6 +1442,7 @@
       const showHeader = Boolean(currentProfile) && (name === 'subjects' || name === 'cj' || name === 'summary');
       menuHeader.classList.toggle('hidden', !showHeader);
       if (showHeader) updateHeaderUI();
+      if (name === 'subjects') renderSubjectsGrid();
     }
 
     function updateHeaderUI() {
@@ -1556,6 +1454,8 @@
       document.getElementById('hdr-diamonds').textContent = `${p.diamonds} 💎`;
       document.getElementById('hdr-pickaxe').textContent = `${pick.icon} ${pick.name.replace(' krumpáč', '')}`;
       document.getElementById('subjects-grade-label').textContent = `${p.grade}. třídu`;
+      const badge = document.getElementById('subjects-grade-badge');
+      if (badge) badge.textContent = `${p.grade}. třída`;
     }
 
     function updateSoundIcons() {
@@ -1565,25 +1465,23 @@
     }
 
     /* ------------------------------------------------------------
-       9. PŘIHLÁŠENÍ A REGISTRACE
+       9. PŘIHLÁŠENÍ, REGISTRACE A VÝBĚR AVATARA
        ------------------------------------------------------------ */
-    function showAuthMsg(text, isError = true) {
-      const box = document.getElementById('auth-msg');
-      if (!text) {
-        box.classList.add('hidden');
-        box.textContent = '';
-        return;
+    function showAuthMsg(msg) {
+      const el = document.getElementById('auth-msg');
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
       }
-      box.textContent = text;
-      box.classList.remove('hidden');
-      box.style.backgroundColor = isError ? '#3b1515' : '#163824';
-      box.style.color = isError ? '#ff9494' : '#8bffb4';
     }
 
-    function switchAuthTab(mode) {
+    function switchAuthTab(tab) {
       SoundFX.click();
       showAuthMsg('');
-      const isLogin = mode === 'login';
+      const isLogin = tab === 'login';
       document.getElementById('tab-auth-login').classList.toggle('mc-btn-selected', isLogin);
       document.getElementById('tab-auth-register').classList.toggle('mc-btn-selected', !isLogin);
       document.getElementById('form-login').classList.toggle('hidden', !isLogin);
@@ -1591,103 +1489,100 @@
     }
 
     function renderAvatarGrid(containerId, activeId, onPick) {
-      const grid = document.getElementById(containerId);
-      grid.innerHTML = '';
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
       AVATARS.forEach((av) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.title = av.label;
-        btn.className = `p-1 border-2 ${av.id === activeId ? 'border-[#4aedd9] bg-[#267370]' : 'border-black bg-[#121218]'} hover:brightness-110 transition`;
-        btn.innerHTML = renderAvatarSvg(av.id, 'w-full h-auto block');
+        const selected = av.id === activeId;
+        btn.className = `p-1 border-2 ${selected ? 'border-[#4aedd9] bg-[#1e4d4a]' : 'border-black bg-[#121218]'} hover:brightness-110 transition aspect-square`;
+        btn.innerHTML = renderAvatarSvg(av.id);
         btn.addEventListener('click', () => {
           SoundFX.click();
           onPick(av.id);
         });
-        grid.appendChild(btn);
+        container.appendChild(btn);
       });
     }
 
     function renderLocalProfilesList() {
-      const map = loadLocalProfiles();
-      const list = Object.values(map);
       const box = document.getElementById('local-profiles-box');
-      const container = document.getElementById('local-profiles-list');
-      if (!list.length) {
+      const list = document.getElementById('local-profiles-list');
+      const profiles = Object.values(loadLocalProfiles());
+      if (!profiles.length) {
         box.classList.add('hidden');
         return;
       }
       box.classList.remove('hidden');
-      container.innerHTML = '';
-      list.forEach((prof) => {
+      list.innerHTML = '';
+      profiles.forEach((prof) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'mc-btn mc-btn-sm px-2 gap-1.5 text-xs';
-        btn.innerHTML = `<span class="w-4 h-4 inline-block">${renderAvatarSvg(prof.avatar)}</span><span class="font-pixel">${escapeHtml(prof.name)}</span>`;
+        btn.className = 'mc-btn mc-btn-sm px-2 py-1 text-xs gap-1.5';
+        btn.innerHTML = `<span class="w-5 h-5 inline-block border border-black">${renderAvatarSvg(prof.avatar)}</span><span>${escapeHtml(prof.name)}</span>`;
         btn.addEventListener('click', () => {
           SoundFX.click();
           switchAuthTab('login');
           document.getElementById('login-name').value = prof.name;
           document.getElementById('login-pin').focus();
         });
-        container.appendChild(btn);
+        list.appendChild(btn);
       });
     }
 
     async function handleLogin(e) {
       e.preventDefault();
+      SoundFX.click();
       showAuthMsg('');
-      const nameInput = document.getElementById('login-name').value.trim();
-      const pinInput = document.getElementById('login-pin').value.trim();
-      const slug = slugifyName(nameInput);
+      const name = document.getElementById('login-name').value.trim();
+      const pin = document.getElementById('login-pin').value.trim();
+      const slug = slugifyName(name);
 
-      if (!slug) {
-        showAuthMsg('Zadej platnou přezdívku.');
-        return;
-      }
-      if (!/^\d{4}$/.test(pinInput)) {
-        showAuthMsg('PIN musí mít přesně 4 číslice.');
-        return;
-      }
+      if (!slug) return showAuthMsg('Zadej prosím platnou přezdívku.');
+      if (!/^\d{4}$/.test(pin)) return showAuthMsg('PIN musí mít přesně 4 číslice.');
 
       const btn = document.getElementById('btn-login-submit');
       btn.disabled = true;
-      btn.textContent = '⏳ Ověřuji...';
+      btn.textContent = '⏳ Přihlašuji...';
 
       try {
-        const primaryHash = await hashPin(slug, pinInput);
-        const compatibleHashes = await getCompatiblePinHashes(slug, pinInput);
-
-        const cloudProf = await fetchCloudProfile(slug);
+        const primaryHash = await hashPin(slug, pin);
+        const compatibleHashes = await getCompatiblePinHashes(slug, pin);
         const localMap = loadLocalProfiles();
         const localProf = localMap[slug] || null;
-        const found = cloudProf || localProf;
+        const cloudProf = await fetchCloudProfile(slug);
 
-        if (!found) {
-          showAuthMsg('Účet s touto přezdívkou neexistuje. Založ si nový účet.');
+        const target = cloudProf || localProf;
+        if (!target) {
+          showAuthMsg('Účet s touto přezdívkou neexistuje. Vytvoř si nový účet v záložce "Nový účet".');
           return;
         }
 
-        if (!compatibleHashes.includes(found.pinHash)) {
-          showAuthMsg('Špatný 4místný PIN. Zkus to znovu.');
-          SoundFX.error();
+        if (target.pinHash && !compatibleHashes.includes(target.pinHash)) {
+          showAuthMsg('Špatný PIN. Zkus to prosím znovu.');
           return;
         }
 
-        // Pokud měl účet starší formát hashe, plynule ho převedeme na aktuální
-        if (found.pinHash !== primaryHash) {
-          found.pinHash = primaryHash;
-        }
-
-        // Sloučení s lokálním profilem, pokud má víc diamantů (offline hraní)
+        let merged = target;
         if (localProf && cloudProf && localProf.diamonds > cloudProf.diamonds) {
-          currentProfile = { ...localProf, pinHash: primaryHash };
-        } else {
-          currentProfile = found;
+          merged = localProf;
         }
 
+        let needsSync = false;
+        if (merged.pinHash !== primaryHash) {
+          merged.pinHash = primaryHash;
+          needsSync = true;
+        }
+
+        currentProfile = merged;
         localStorage.setItem(LS_ACTIVE_KEY, currentProfile.id);
-        await syncProfileToCloud(currentProfile);
-        SoundFX.success();
+        upsertLocalProfile(currentProfile);
+        if (needsSync || (localProf && cloudProf && localProf.diamonds > cloudProf.diamonds)) {
+          await syncProfileToCloud(currentProfile);
+        }
+
         document.getElementById('login-pin').value = '';
         showScreen('subjects');
       } finally {
@@ -1698,20 +1593,15 @@
 
     async function handleRegister(e) {
       e.preventDefault();
+      SoundFX.click();
       showAuthMsg('');
-      const nameInput = document.getElementById('reg-name').value.trim();
-      const pinInput = document.getElementById('reg-pin').value.trim();
-      const gradeInput = Number(document.getElementById('reg-grade').value) || 5;
-      const slug = slugifyName(nameInput);
+      const name = document.getElementById('reg-name').value.trim();
+      const pin = document.getElementById('reg-pin').value.trim();
+      const grade = Number(document.getElementById('reg-grade').value) || 5;
+      const slug = slugifyName(name);
 
-      if (!slug || nameInput.length < 1 || nameInput.length > 24) {
-        showAuthMsg('Přezdívka musí mít 1 až 24 znaků (písmena nebo čísla).');
-        return;
-      }
-      if (!/^\d{4}$/.test(pinInput)) {
-        showAuthMsg('PIN musí mít přesně 4 číslice (např. 1234).');
-        return;
-      }
+      if (!slug || name.length > 24) return showAuthMsg('Přezdívka musí mít 1 až 24 znaků.');
+      if (!/^\d{4}$/.test(pin)) return showAuthMsg('PIN musí mít přesně 4 číslice.');
 
       const btn = document.getElementById('btn-reg-submit');
       btn.disabled = true;
@@ -1721,18 +1611,16 @@
         const existingCloud = await fetchCloudProfile(slug);
         const existingLocal = loadLocalProfiles()[slug];
         if (existingCloud || existingLocal) {
-          showAuthMsg('Tato přezdívka už je obsazená. Přihlas se nebo vyber jinou.');
-          SoundFX.error();
+          showAuthMsg('Tato přezdívka je už obsazená. Zvol jinou nebo se přihlas.');
           return;
         }
 
-        const pinHash = await hashPin(slug, pinInput);
-        const newProf = createEmptyProfile(slug, nameInput, selectedRegAvatar, gradeInput, pinHash);
-        currentProfile = newProf;
-        localStorage.setItem(LS_ACTIVE_KEY, newProf.id);
-        await syncProfileToCloud(newProf);
-        SoundFX.levelUp();
-        document.getElementById('reg-name').value = '';
+        const pinHash = await hashPin(slug, pin);
+        const profile = createEmptyProfile(slug, name, selectedRegAvatar, grade, pinHash);
+        currentProfile = profile;
+        localStorage.setItem(LS_ACTIVE_KEY, profile.id);
+        await syncProfileToCloud(profile);
+
         document.getElementById('reg-pin').value = '';
         showScreen('subjects');
       } finally {
@@ -1742,39 +1630,152 @@
     }
 
     /* ------------------------------------------------------------
-       10. PŘEDMĚT ČESKÝ JAZYK – VÝBĚR ÚLOHY A DÉLKY VÝPRAVY
+       10. DYNAMICKÉ PŘEDMĚTY A VÝBĚR ÚLOHY + DÉLKY VÝPRAVY
        ------------------------------------------------------------ */
-    function openSubjectCJ() {
+    function renderSubjectsGrid() {
+      const grid = document.getElementById('subjects-grid');
+      if (!grid) return;
+      const grade = currentProfile?.grade || 5;
+      grid.innerHTML = '';
+
+      SUBJECTS_META.forEach((s) => {
+        const tasks = getTasksForSubject(s.key, grade);
+        const hasTasks = tasks.length > 0;
+        const totalQuestions = tasks.reduce((sum, t) => sum + (Number(t.count) || 0), 0);
+
+        if (hasTasks) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 hover:brightness-110 active:translate-y-0.5 transition border-[#5b8731]';
+          const taskWord = tasks.length === 1 ? 'úloha' : tasks.length < 5 ? 'úlohy' : 'úloh';
+          btn.innerHTML = `
+            <span class="text-3xl">${s.icon}</span>
+            <span class="font-pixel text-sm text-white">${escapeHtml(s.name)}</span>
+            <span class="text-[11px] font-pixel text-[#17dd62] bg-[#121218] px-2 py-0.5 border border-black">${tasks.length} ${taskWord}${totalQuestions ? ` • ${totalQuestions}` : ''}</span>
+          `;
+          btn.addEventListener('click', () => openSubject(s.key));
+          grid.appendChild(btn);
+        } else {
+          const div = document.createElement('div');
+          div.className = 'mc-panel p-3.5 min-h-[126px] flex flex-col items-center justify-center text-center gap-1.5 opacity-60';
+          div.innerHTML = `
+            <span class="text-3xl">${s.icon}</span>
+            <span class="font-pixel text-sm text-gray-200">${escapeHtml(s.name)}</span>
+            <span class="text-[11px] font-pixel text-gray-400 bg-[#121218] px-2 py-0.5 border border-black">Brzy 🚧</span>
+          `;
+          grid.appendChild(div);
+        }
+      });
+    }
+
+    function openSubject(subjectKey) {
       SoundFX.click();
+      currentSubjectKey = subjectKey;
+      expandedTaskId = null;
       selectedExpeditionLen = null;
-      document.getElementById('expedition-picker').classList.add('hidden');
-      document.getElementById('task-slovesa-arrow').textContent = 'Vybrat ▼';
-      document.querySelectorAll('.exp-len-btn').forEach((b) => b.classList.remove('mc-btn-selected'));
-      document.getElementById('btn-start-expedition').disabled = true;
 
-      const mistakesCount = Object.values(currentProfile?.mistakes || {}).filter((v) => v > 0).length;
-      document.getElementById('cj-mistakes-hint').textContent =
-        mistakesCount > 0 ? `🔁 ${mistakesCount} vět k opravě (+2 💎)` : '✨ Žádné otevřené chyby';
+      const subMeta = SUBJECTS_META.find((s) => s.key === subjectKey) || SUBJECTS_META[0];
+      document.getElementById('subject-screen-title').textContent = `${subMeta.icon} ${subMeta.name}`;
 
+      renderSubjectTasks();
       showScreen('cj');
     }
 
-    function toggleTaskSlovesa() {
-      SoundFX.click();
-      const picker = document.getElementById('expedition-picker');
-      const arrow = document.getElementById('task-slovesa-arrow');
-      const isHidden = picker.classList.contains('hidden');
-      picker.classList.toggle('hidden', !isHidden);
-      arrow.textContent = isHidden ? 'Skrýt ▲' : 'Vybrat ▼';
+    function renderSubjectTasks() {
+      const container = document.getElementById('subject-tasks-list');
+      const grade = currentProfile?.grade || 5;
+      const tasks = getTasksForSubject(currentSubjectKey, grade);
+      container.innerHTML = '';
+
+      if (!tasks.length) {
+        container.innerHTML = '<div class="mc-panel p-4 text-center text-xs text-gray-400">Pro tento předmět zatím nejsou připravené žádné úlohy.</div>';
+        return;
+      }
+
+      tasks.forEach((task) => {
+        const isExpanded = expandedTaskId === task.id;
+        const mistakesCount = getOpenMistakesCountForTask(currentProfile, task.id);
+
+        const card = document.createElement('div');
+        card.className = 'mc-panel p-3.5 space-y-3';
+
+        const headerBtn = document.createElement('button');
+        headerBtn.type = 'button';
+        headerBtn.className = 'w-full text-left flex items-center justify-between gap-3';
+        headerBtn.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="font-pixel text-base text-[#4aedd9]">${escapeHtml(task.icon || '⛏️')} ${escapeHtml(task.title)}</div>
+            <p class="text-xs text-gray-300">${escapeHtml(task.description || '')}</p>
+          </div>
+          <span class="font-pixel text-xs text-[#fcee4b] shrink-0">${isExpanded ? 'Skrýt ▲' : 'Vybrat ▼'}</span>
+        `;
+        headerBtn.addEventListener('click', () => {
+          SoundFX.click();
+          expandedTaskId = isExpanded ? null : task.id;
+          selectedExpeditionLen = null;
+          renderSubjectTasks();
+        });
+        card.appendChild(headerBtn);
+
+        if (isExpanded) {
+          const picker = document.createElement('div');
+          picker.className = 'pt-3 border-t-2 border-black space-y-3';
+          picker.innerHTML = `
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-pixel text-[#fcee4b]">Zvol délku výpravy:</span>
+              <span class="text-[#4aedd9] text-[11px]">${mistakesCount > 0 ? `🔁 ${mistakesCount} k opravě (+2 💎)` : '✨ Žádné otevřené chyby'}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-exp-len="5" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5 ${selectedExpeditionLen === 5 ? 'mc-btn-selected' : ''}">
+                <span class="font-pixel text-xs sm:text-sm">Malá</span>
+                <span class="text-[11px] text-gray-200">5 úloh</span>
+              </button>
+              <button type="button" data-exp-len="10" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5 ${selectedExpeditionLen === 10 ? 'mc-btn-selected' : ''}">
+                <span class="font-pixel text-xs sm:text-sm">Střední</span>
+                <span class="text-[11px] text-gray-200">10 úloh</span>
+              </button>
+              <button type="button" data-exp-len="20" class="exp-len-btn mc-btn flex-col py-2.5 gap-0.5 ${selectedExpeditionLen === 20 ? 'mc-btn-selected' : ''}">
+                <span class="font-pixel text-xs sm:text-sm">Velká</span>
+                <span class="text-[11px] text-gray-200">20 úloh</span>
+              </button>
+            </div>
+            <button type="button" class="btn-start-task mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base" ${selectedExpeditionLen ? '' : 'disabled'}>
+              ⛏️ Vyrazit na výpravu
+            </button>
+          `;
+
+          const startBtn = picker.querySelector('.btn-start-task');
+          picker.querySelectorAll('.exp-len-btn').forEach((lenBtn) => {
+            lenBtn.addEventListener('click', () => {
+              SoundFX.click();
+              selectedExpeditionLen = Number(lenBtn.dataset.expLen);
+              picker.querySelectorAll('.exp-len-btn').forEach((b) => b.classList.toggle('mc-btn-selected', b === lenBtn));
+              startBtn.disabled = false;
+            });
+          });
+
+          startBtn.addEventListener('click', async () => {
+            if (!selectedExpeditionLen) return;
+            startBtn.disabled = true;
+            startBtn.textContent = '⏳ Načítám úlohy...';
+            await startExpedition(task, selectedExpeditionLen);
+            startBtn.textContent = '⛏️ Vyrazit na výpravu';
+            startBtn.disabled = false;
+          });
+
+          card.appendChild(picker);
+        }
+
+        container.appendChild(card);
+      });
     }
 
     /* ------------------------------------------------------------
-       11. HERNÍ LOGIKA – URČOVÁNÍ SLOVES
+       11. HERNÍ LOGIKA – MODULOVÉ NAČTENÍ A URČOVÁNÍ SLOVES
        ------------------------------------------------------------ */
-    function pickWeightedQuestions(count) {
-      const mistakes = currentProfile?.mistakes || {};
-      const pool = QUESTIONS_100.map((q) => {
-        const mCount = Number(mistakes[q.id]) || 0;
+    function pickWeightedQuestions(allQuestions, taskId, count) {
+      const pool = allQuestions.map((q) => {
+        const mCount = getMistakeCount(currentProfile, taskId, q.id);
         const weight = mCount > 0 ? 4 + Math.min(mCount * 2, 8) : 1;
         return { q, weight, isRetry: mCount > 0 };
       });
@@ -1832,12 +1833,17 @@
       setTimeout(() => el.classList.add('hidden'), 950);
     }
 
-    function startExpedition(len) {
+    async function startExpedition(task, len) {
       SoundFX.click();
-      const questions = pickWeightedQuestions(len);
+      const allQuestions = await loadTaskQuestions(task);
+      if (!allQuestions.length) return;
+
+      const questions = pickWeightedQuestions(allQuestions, task.id, len);
       gameState = {
-        subject: 'cj',
-        taskName: 'Určování sloves',
+        taskId: task.id,
+        taskType: task.type || 'verbs',
+        subject: task.subject,
+        taskName: task.title,
         length: questions.length,
         questions,
         index: 0,
@@ -2016,15 +2022,21 @@
       p.subjectStats[g.subject].correct += g.correctCount;
       p.subjectStats[g.subject].expeditions += 1;
 
-      // Aktualizace evidence chyb pro chytré opakování
+      // Aktualizace evidence chyb pro chytré opakování (odděleně pro každou úlohu)
       g.results.forEach((r) => {
+        const scopedKey = `${g.taskId}:${r.id}`;
+        const legacyKey = g.taskId === 'cj_5_slovesa' ? String(r.id) : null;
         if (r.isCorrect) {
-          if (p.mistakes[r.id]) {
-            p.mistakes[r.id] = Math.max(0, p.mistakes[r.id] - 1);
-            if (p.mistakes[r.id] === 0) delete p.mistakes[r.id];
+          if (p.mistakes[scopedKey]) {
+            p.mistakes[scopedKey] = Math.max(0, p.mistakes[scopedKey] - 1);
+            if (p.mistakes[scopedKey] === 0) delete p.mistakes[scopedKey];
+          }
+          if (legacyKey && p.mistakes[legacyKey]) {
+            p.mistakes[legacyKey] = Math.max(0, p.mistakes[legacyKey] - 1);
+            if (p.mistakes[legacyKey] === 0) delete p.mistakes[legacyKey];
           }
         } else {
-          p.mistakes[r.id] = (p.mistakes[r.id] || 0) + 1;
+          p.mistakes[scopedKey] = (p.mistakes[scopedKey] || 0) + 1;
         }
       });
 
@@ -2033,6 +2045,7 @@
       // Uložení do historie výprav (max 100 posledních)
       const entry = {
         ts: Date.now(),
+        grade: p.grade || 5,
         subject: g.subject,
         taskName: g.taskName,
         length: g.length,
@@ -2137,7 +2150,7 @@
       }
 
       listEl.innerHTML = '';
-      history.forEach((entry, idx) => {
+      history.forEach((entry) => {
         const subMeta = SUBJECTS_META.find((s) => s.key === entry.subject) || SUBJECTS_META[0];
         const card = document.createElement('div');
         card.className = 'bg-[#18181f] border-2 border-black';
@@ -2233,8 +2246,9 @@
         const d = p.subjectDiamonds?.[s.key] || 0;
         const st = p.subjectStats?.[s.key] || { answered: 0, correct: 0, expeditions: 0 };
         const subAcc = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
+        const hasTasks = getTasksForSubject(s.key, p.grade).length > 0;
         return `
-          <div class="flex items-center justify-between bg-[#26262e] border border-black px-2.5 py-1.5 ${s.active ? '' : 'opacity-60'}">
+          <div class="flex items-center justify-between bg-[#26262e] border border-black px-2.5 py-1.5 ${hasTasks ? '' : 'opacity-60'}">
             <span class="font-pixel text-white">${s.icon} ${s.name}</span>
             <span class="text-gray-300">
               <strong class="text-[#4aedd9]">${d} 💎</strong> • ${st.expeditions} výpr. • ${subAcc} %
@@ -2269,14 +2283,15 @@
         if (el) el.textContent = p.subjectDiamonds?.[s.key] || 0;
       }
 
-      renderAvatarGrid('prof-avatar-grid', p.avatar, async (newAvatarId) => {
+      const handleAvatarPick = async (newAvatarId) => {
         currentProfile.avatar = newAvatarId;
         document.getElementById('prof-avatar-big').innerHTML = renderAvatarSvg(newAvatarId);
         updateHeaderUI();
-        renderAvatarGrid('prof-avatar-grid', newAvatarId, arguments.callee);
+        renderAvatarGrid('prof-avatar-grid', newAvatarId, handleAvatarPick);
         await syncProfileToCloud(currentProfile);
-      });
+      };
 
+      renderAvatarGrid('prof-avatar-grid', p.avatar, handleAvatarPick);
       document.getElementById('modal-profile').classList.remove('hidden');
     }
 
@@ -2358,7 +2373,7 @@
         html: `
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">1. Účet a přihlášení</div>
-            <p class="text-xs text-gray-200 leading-relaxed">Vytvoř si přezdívku, 4místný PIN a vyber si Minecraft avatara. Díky PINu se můžeš přihlásit z mobilu, tabletu i počítače – diamanty i postup se automaticky synchronizují.</p>
+            <p class="text-xs text-gray-200 leading-relaxed">Vytvoř si přezdívku, 4místný PIN a vyber si avatara. Díky PINu se můžeš přihlásit z mobilu, tabletu i počítače – diamanty i postup se automaticky synchronizují.</p>
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
@@ -2374,9 +2389,9 @@
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">3. Diamanty a chytré opakování</div>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
-              <li>Za každou správně určenou větu získáš <strong>+1 💎</strong>.</li>
+              <li>Za každou správně vyřešenou úlohu získáš <strong>+1 💎</strong>.</li>
               <li>Za každých 5 správných odpovědí v řadě dostaneš bonus <strong>+1 💎</strong>.</li>
-              <li>Věty, ve kterých uděláš chybu, se budou vracet častěji – za jejich opravu získáš <strong>+2 💎</strong>.</li>
+              <li>Úlohy, ve kterých uděláš chybu, se budou vracet častěji – za jejich opravu získáš <strong>+2 💎</strong>.</li>
             </ul>
           </div>
 
@@ -2411,10 +2426,10 @@
         html: `
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">26/12/13 – verze 0.1</div>
-            <p class="text-xs text-gray-200 leading-relaxed">První spuštění aplikace SchoolCraft pro 5. třídu:</p>
+            <p class="text-xs text-gray-200 leading-relaxed">První spuštění aplikace SchoolCraft:</p>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
               <li><strong>Český jazyk – Určování sloves:</strong> 100 vět (osoba, číslo, způsob, čas) s chytrým opakováním chyb a volbou délky výpravy (Malá 5 / Střední 10 / Velká 20).</li>
-              <li><strong>Účty a synchronizace:</strong> Přihlašování přezdívkou a 4místným PINem napříč zařízeními, výběr z 6 Minecraft avatarů a 6 hodností krumpáče.</li>
+              <li><strong>Účty a synchronizace:</strong> Přihlašování přezdívkou a 4místným PINem napříč zařízeními, výběr ze 6 avatarů a 6 hodností krumpáče.</li>
               <li><strong>Statistiky, historie a žebříček:</strong> Přehled úspěšnosti po předmětech, detailní historie posledních 100 dokončených výprav a online žebříček třídy.</li>
               <li><strong>Připraveno pro mobil:</strong> Vlastní ikonka pro přidání na plochu telefonu a 8-bitové zvukové efekty.</li>
             </ul>
@@ -2426,7 +2441,7 @@
         html: `
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">O projektu SchoolCraft</div>
-            <p class="text-xs text-gray-200 leading-relaxed"><strong>SchoolCraft</strong> je vzdělávací aplikace pro zábavné procvičování školního učiva, inspirovaná světem Minecraftu. Původně vznikla pro domácí přípravu mého syna a postupně se rozšiřuje o další předměty a úlohy.</p>
+            <p class="text-xs text-gray-200 leading-relaxed"><strong>SchoolCraft</strong> je vzdělávací aplikace pro zábavné procvičování školního učiva. Původně vznikla pro domácí přípravu mého syna a postupně se rozšiřuje o další předměty a úlohy.</p>
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
@@ -2504,25 +2519,10 @@
       document.getElementById('btn-sound-menu').addEventListener('click', toggleSound);
       document.getElementById('btn-sound-game').addEventListener('click', toggleSound);
 
-      // Předměty & ČJ
-      document.getElementById('btn-subject-cj').addEventListener('click', openSubjectCJ);
+      // Předměty & úlohy
       document.getElementById('btn-back-subjects').addEventListener('click', () => {
         SoundFX.click();
         showScreen('subjects');
-      });
-      document.getElementById('btn-task-slovesa').addEventListener('click', toggleTaskSlovesa);
-
-      document.querySelectorAll('.exp-len-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          SoundFX.click();
-          selectedExpeditionLen = Number(btn.dataset.expLen);
-          document.querySelectorAll('.exp-len-btn').forEach((b) => b.classList.toggle('mc-btn-selected', b === btn));
-          document.getElementById('btn-start-expedition').disabled = false;
-        });
-      });
-
-      document.getElementById('btn-start-expedition').addEventListener('click', () => {
-        if (selectedExpeditionLen) startExpedition(selectedExpeditionLen);
       });
 
       // Hra
@@ -2556,12 +2556,12 @@
         SoundFX.click();
         document.getElementById('modal-giveup').classList.add('hidden');
         gameState = null;
-        showScreen('cj');
+        openSubject(currentSubjectKey);
       });
 
       // Souhrn výpravy
       document.getElementById('btn-sum-again').addEventListener('click', () => {
-        openSubjectCJ();
+        openSubject(currentSubjectKey);
       });
       document.getElementById('btn-sum-lb').addEventListener('click', openLeaderboardModal);
       document.getElementById('btn-sum-home').addEventListener('click', () => {
@@ -2636,6 +2636,7 @@
       generateAppleTouchIcon();
       updateSoundIcons();
       bindEvents();
+      await loadCatalog();
 
       const updateRegGrid = (id) => {
         selectedRegAvatar = id;
