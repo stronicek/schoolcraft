@@ -750,9 +750,9 @@
             <div>📖</div>
             <div id="prof-sub-cj" class="font-pixel text-[#4aedd9]">0</div>
           </div>
-          <div class="bg-[#26262e] border border-black p-1 opacity-60">
+          <div class="bg-[#26262e] border border-black p-1">
             <div>➗</div>
-            <div id="prof-sub-ma" class="font-pixel text-gray-300">0</div>
+            <div id="prof-sub-ma" class="font-pixel text-[#4aedd9]">0</div>
           </div>
           <div class="bg-[#26262e] border border-black p-1 opacity-60">
             <div>🇬🇧</div>
@@ -2336,6 +2336,24 @@
       actionBtn.textContent = '⛏️ Vytěžit odpověď!';
       actionBtn.className = 'mc-btn mc-btn-green w-full font-pixel text-sm sm:text-base';
     }
+
+    function handleOptionSelect(btn) {
+      if (!gameState || gameState.checked || gameState.taskType !== 'verbs') return;
+      SoundFX.click();
+      const group = btn.closest('[data-cat]');
+      if (!group) return;
+      const cat = group.dataset.cat;
+      gameState.selection[cat] = btn.dataset.val;
+
+      group.querySelectorAll('.opt-btn').forEach((b) => {
+        b.classList.toggle('mc-btn-selected', b === btn);
+      });
+
+      const s = gameState.selection;
+      const ready = Boolean(s.osoba && s.cislo && s.zpusob && s.cas);
+      document.getElementById('btn-game-action').disabled = !ready;
+    }
+
     function checkFractionQuestion() {
       const g = gameState;
       const q = g.questions[g.index];
@@ -2980,22 +2998,31 @@
         title: '📖 Návod ke hře SchoolCraft',
         html: `
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">1. Účet a přihlášení</div>
-            <p class="text-xs text-gray-200 leading-relaxed">Vytvoř si přezdívku, 4místný PIN a vyber si avatara. Díky PINu se můžeš přihlásit z mobilu, tabletu i počítače – diamanty i postup se automaticky synchronizují.</p>
+            <div class="font-pixel text-xs text-[#fcee4b]">1. Účet, třída a přihlášení</div>
+            <p class="text-xs text-gray-200 leading-relaxed">Vytvoř si přezdívku, 4místný PIN, vyber svou třídu (1.–9. třída) a zvol si avatara. Díky PINu se můžeš přihlásit z mobilu, tabletu i počítače – diamanty, medaile i historie výprav se automaticky synchronizují.</p>
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">2. Výběr předmětu, výpravy a medaile</div>
-            <p class="text-xs text-gray-200 leading-relaxed">Na hlavní obrazovce vyber předmět, klikni na úlohu a zvol délku výpravy. Za splnění výpravy na <strong>100 %</strong> získáš u úlohy medaili:</p>
+            <div class="font-pixel text-xs text-[#fcee4b]">2. Výběr předmětu, délky výpravy a medaile</div>
+            <p class="text-xs text-gray-200 leading-relaxed">Na hlavní obrazovce vyber předmět (např. Český jazyk nebo Matematiku), klikni na úlohu a zvol délku výpravy. Teprve po výběru délky se aktivuje tlačítko <strong>⛏️ Vyrazit na výpravu</strong>. Za splnění výpravy na <strong>100 %</strong> získáš u úlohy medaili:</p>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
               <li><strong>Malá výprava</strong> – 5 úloh (100 % = 🥉 bronzová medaile)</li>
               <li><strong>Střední výprava</strong> – 10 úloh (100 % = 🥈 stříbrná medaile)</li>
               <li><strong>Velká výprava</strong> – 20 úloh (100 % = 🥇 zlatá medaile)</li>
             </ul>
+            <p class="text-xs text-gray-300 leading-relaxed">Nejvyšší získaná medaile se zobrazuje přímo u názvu úlohy.</p>
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">3. Diamanty a chytré opakování</div>
+            <div class="font-pixel text-xs text-[#fcee4b]">3. Jak se řeší jednotlivé typy úloh</div>
+            <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
+              <li><strong>📖 Český jazyk – Určování sloves:</strong> U zvýrazněného slovesa urči osobu, číslo, způsob a čas (u rozkazovacího a podmiňovacího způsobu nezapomeň sám zvolit <em>neurčuje se</em>) a klikni na <strong>⛏️ Vytěžit odpověď!</strong>.</li>
+              <li><strong>➗ Matematika – Zlomky:</strong> Určuješ vybarvenou část na modelu <strong>čokolády</strong> nebo <strong>ciferníku</strong>, sčítáš a odčítáš zlomky i počítáš zlomek z čísla. U úloh se zakreslováním klikej přímo na jednotlivé dílky čokolády či výseče ciferníku (pomůže ti i tlačítko <strong>🧹 Vymazat</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">4. Diamanty a chytré opakování</div>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
               <li>Za každou správně vyřešenou úlohu získáš <strong>+1 💎</strong>.</li>
               <li>Za každých 5 správných odpovědí v řadě dostaneš bonus <strong>+1 💎</strong>.</li>
@@ -3004,7 +3031,7 @@
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">4. Hodnosti krumpáče</div>
+            <div class="font-pixel text-xs text-[#fcee4b]">5. Hodnosti krumpáče</div>
             <div class="grid grid-cols-2 gap-1.5 text-xs text-gray-200">
               <div class="bg-[#26262e] border border-black px-2 py-1">🪵 Dřevěný: <strong>0 💎</strong></div>
               <div class="bg-[#26262e] border border-black px-2 py-1">🪨 Kamenný: <strong>50 💎</strong></div>
@@ -3016,12 +3043,17 @@
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">5. Statistiky, historie a žebříček</div>
-            <p class="text-xs text-gray-200 leading-relaxed">V horní liště najdeš <strong>🏠 Domů</strong> pro rychlý návrat na předměty, <strong>📊 Statistiky &amp; Historii</strong> posledních 100 dokončených výprav, <strong>🏆 Žebříček</strong> (celkem i po předmětech) a <strong>👤 Profil</strong> pro změnu třídy, avatara nebo odhlášení.</p>
+            <div class="font-pixel text-xs text-[#fcee4b]">6. Horní menu, statistiky, historie a žebříček</div>
+            <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
+              <li><strong>🏠 Domů</strong> (vlevo nahoře) – okamžitý návrat na přehled předmětů.</li>
+              <li><strong>📊 Statistiky &amp; Historie</strong> – celkové výsledky, přehled podle předmětů a záložka <strong>📜 Historie výprav</strong> s posledními 100 dokončenými výpravami (třída, předmět, úloha, velikost výpravy a po rozkliknutí detail každé odpovědi).</li>
+              <li><strong>🏆 Žebříček</strong> – srovnání hráčů celkem i po jednotlivých předmětech.</li>
+              <li><strong>👤 Profil</strong> – změna třídy, změna avatara (propíše se i do žebříčku) a odhlášení; <strong>🔊</strong> zapíná či vypíná zvuky.</li>
+            </ul>
           </div>
 
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
-            <div class="font-pixel text-xs text-[#fcee4b]">6. Přidání ikonky na plochu mobilu</div>
+            <div class="font-pixel text-xs text-[#fcee4b]">7. Přidání ikonky na plochu mobilu</div>
             <div class="text-xs text-gray-200 space-y-1 leading-relaxed">
               <p><strong>Android (Chrome):</strong> Klepni na tři tečky (<strong>⋮</strong>) vpravo nahoře → zvol <strong>Přidat na plochu</strong> (nebo <em>Nainstalovat aplikaci</em>) → potvrď.</p>
               <p><strong>iPhone / iPad (Safari):</strong> Klepni dole na ikonu <strong>Sdílet</strong> (čtvereček se šipkou nahoru) → zvol <strong>Přidat na plochu</strong> → klepni na <strong>Přidat</strong>.</p>
@@ -3034,12 +3066,16 @@
         html: `
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">26/12/14 – verze 0.11</div>
-            <p class="text-xs text-gray-200 leading-relaxed">Rozšíření o matematiku, medaile a přehlednější historii:</p>
+            <p class="text-xs text-gray-200 leading-relaxed">Velká aktualizace – matematika, modulové úlohy, medaile a vylepšení ovládání:</p>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
-              <li><strong>Matematika – Zlomky:</strong> 100 nových úloh s interaktivní tabulkou čokolády a ciferníkem (čtení i zakreslování zlomků, sčítání a odčítání se stejným i různým jmenovatelem, výpočet zlomku z čísla).</li>
-              <li><strong>Modulová struktura úloh:</strong> Úlohy jsou rozdělené do samostatných souborů ve složce <code>ulohy/</code> pro snadné přidávání dalších předmětů a ročníků.</li>
-              <li><strong>Medaile u úloh:</strong> Za 100% splnění malé výpravy bronzová 🥉, střední stříbrná 🥈 a velké zlatá 🥇 medaile.</li>
-              <li><strong>Vylepšená navigace a historie:</strong> Přidáno tlačítko 🏠 Domů vlevo do horní lišty, zobrazení třídy a předmětu v historii výprav a oprava propisování změněného avatara do žebříčku.</li>
+              <li><strong>Matematika – Zlomky (100 úloh):</strong> Interaktivní model čokolády a ciferníku (čtení i zakreslování zlomků), sčítání a odčítání se stejným i různým jmenovatelem a výpočet zlomku z čísla.</li>
+              <li><strong>Modulová struktura úloh:</strong> Oddělení úloh do samostatné složky <code>ulohy/</code> (<code>katalog.json</code> a jednotlivé sady úloh) pro snadné rozšiřování bez úprav hlavní aplikace.</li>
+              <li><strong>Medaile u úloh:</strong> Za 100% splnění malé výpravy bronzová 🥉, střední stříbrná 🥈 a velké zlatá 🥇 medaile zobrazovaná přímo u úlohy.</li>
+              <li><strong>SchoolCraft pro všechny ročníky:</strong> Sjednocený název aplikace a možnost volby 1.–9. třídy v registraci i v profilu.</li>
+              <li><strong>Nové krumpáče a předměty:</strong> Upravené hranice hodností krumpáčů (0–750 💎), srovnané dlaždice předmětů a přidána Informatika.</li>
+              <li><strong>Navigace, statistiky a historie:</strong> Tlačítko <strong>🏠 Domů</strong> vlevo v horní liště, sjednocený vzhled horního menu, navýšení historie na 100 výprav se zobrazením třídy, předmětu, úlohy i velikosti výpravy a čistší statistiky bez detailu konkrétních úloh.</li>
+              <li><strong>Vzhled a procvičování sloves:</strong> Čitelnější písmo (Rubik &amp; JetBrains Mono), vlastní ikonka pro plochu mobilu, tlačítko <em>⛏️ Vytěžit odpověď!</em>, odstranění nápověd u osob a zrušení automatického předvybírání času u rozkazovacího a podmiňovacího způsobu.</li>
+              <li><strong>Opravy:</strong> Propisování změněného avatara z profilu do online žebříčku a zpětná kompatibilita přihlášení PINem.</li>
             </ul>
           </div>
 
@@ -3047,10 +3083,8 @@
             <div class="font-pixel text-xs text-[#fcee4b]">26/12/13 – verze 0.1</div>
             <p class="text-xs text-gray-200 leading-relaxed">První spuštění aplikace SchoolCraft:</p>
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
-              <li><strong>Český jazyk – Určování sloves:</strong> 100 vět (osoba, číslo, způsob, čas) s chytrým opakováním chyb a volbou délky výpravy (Malá 5 / Střední 10 / Velká 20).</li>
-              <li><strong>Účty a synchronizace:</strong> Přihlašování přezdívkou a 4místným PINem napříč zařízeními, výběr ze 6 avatarů a 6 hodností krumpáče.</li>
-              <li><strong>Statistiky, historie a žebříček:</strong> Přehled úspěšnosti po předmětech, detailní historie posledních 100 dokončených výprav a online žebříček.</li>
-              <li><strong>Připraveno pro mobil:</strong> Vlastní ikonka pro přidání na plochu telefonu a 8-bitové zvukové efekty.</li>
+              <li><strong>Český jazyk – Určování sloves:</strong> 100 vět (osoba, číslo, způsob, čas) s chytrým opakováním chyb a volbou délky výpravy.</li>
+              <li><strong>Účty a synchronizace:</strong> Přihlašování přezdívkou a 4místným PINem napříč zařízeními, výběr ze 6 avatarů, hodnosti krumpáče a online žebříček.</li>
             </ul>
           </div>
         `
