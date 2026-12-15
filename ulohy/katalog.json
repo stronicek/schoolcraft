@@ -1,5 +1,5 @@
 {
-"version": 4,
+"version": 5,
 "tasks": [
 {
 "id": "cj_5_slovesa",
@@ -44,6 +44,17 @@
 "description": "Project 1 (4th ed.) – pozdravy, škola, pokyny, čísla, země, rodina, dny, zeměpis • 120 slovíček",
 "file": "ulohy/aj_5_u1_u2_slovicka.json",
 "count": 120
+},
+{
+"id": "aj_5_u2_poslech",
+"grade": 5,
+"subject": "aj",
+"type": "quiz",
+"title": "Poslech: Unit 2",
+"icon": "🎧",
+"description": "Project 1 (4th ed.) – poslech v britské angličtině (en-GB), rodina, země, dny, čísla • 100 úloh",
+"file": "ulohy/aj_5_u2_poslech.json",
+"count": 100
 }
 ]
 }
