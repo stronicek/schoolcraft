@@ -544,13 +544,25 @@
 
         <!-- OVLÁDÁNÍ PRO ZLOMKY A UNIVERZÁLNÍ KVÍZY (ANGLIČTINA, PŘÍRODOVĚDA, ATD.) -->
         <div id="fractions-controls" class="hidden space-y-2.5">
+          <!-- Přehrávač pro poslechové úlohy (Web Speech API) -->
+          <div id="audio-player-box" class="hidden mc-panel p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-pixel text-[#fcee4b]">🎧 Poslech (EN-GB)</span>
+              <span id="audio-status" class="text-gray-300">Klepni pro přehrání</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-audio-normal" type="button" class="mc-btn mc-btn-green font-pixel text-xs sm:text-sm">🔊 Přehrát</button>
+              <button id="btn-audio-slow" type="button" class="mc-btn font-pixel text-xs sm:text-sm">🐢 Pomalu</button>
+            </div>
+          </div>
           <div id="fraction-visual-box" class="hidden mc-panel p-3 flex flex-col items-center justify-center gap-2.5"></div>
           <div id="fraction-options-grid" class="hidden grid grid-cols-2 gap-2"></div>
         </div>
 
         <!-- Zpětná vazba po kontrole -->
-        <div id="feedback-box" class="hidden mc-panel p-2.5 border-2 space-y-1">
+        <div id="feedback-box" class="hidden mc-panel p-2.5 border-2 space-y-1.5">
           <div id="feedback-title" class="font-pixel text-sm"></div>
+          <div id="feedback-transcript" class="hidden bg-[#121218] border border-black px-2 py-1.5 text-xs text-[#a8fff5] flex items-center justify-between gap-2"></div>
           <p id="feedback-explanation" class="text-xs text-gray-200 leading-snug"></p>
         </div>
       </div>
@@ -1090,6 +1102,74 @@
     });
 
     /* ------------------------------------------------------------
+       4B. HLASOVÝ PŘEHRÁVAČ PRO POSLECHOVÉ ÚLOHY (WEB SPEECH API)
+       ------------------------------------------------------------ */
+    const SpeechFX = {
+      voices: [],
+      isSupported() {
+        return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+      },
+      loadVoices() {
+        if (!this.isSupported()) return;
+        try {
+          this.voices = window.speechSynthesis.getVoices() || [];
+        } catch (e) {
+          this.voices = [];
+        }
+      },
+      pickVoice(lang = 'en-GB') {
+        if (!this.voices.length) this.loadVoices();
+        const target = lang.toLowerCase();
+        const exact = this.voices.filter((v) => (v.lang || '').toLowerCase() === target);
+        const preferred = exact.find((v) => /google|natural|enhanced|daniel|martha|serena|libby|sonia/i.test(v.name || ''));
+        if (preferred) return preferred;
+        if (exact.length) return exact[0];
+        const prefix = target.split('-')[0];
+        const fallback = this.voices.find((v) => (v.lang || '').toLowerCase().startsWith(prefix));
+        return fallback || null;
+      },
+      setStatus(text, highlight = false) {
+        const el = document.getElementById('audio-status');
+        if (!el) return;
+        el.textContent = text;
+        el.className = highlight ? 'text-[#4aedd9] font-pixel' : 'text-gray-300';
+      },
+      stop() {
+        if (!this.isSupported()) return;
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      },
+      speak(text, rate = 0.95, lang = 'en-GB') {
+        if (!text) return;
+        if (!this.isSupported()) {
+          this.setStatus('⚠️ Prohlížeč nepodporuje čtení hlasem');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang;
+          utter.rate = rate;
+          utter.pitch = 1;
+          const voice = this.pickVoice(lang);
+          if (voice) utter.voice = voice;
+          utter.onstart = () => this.setStatus(rate < 0.8 ? '🐢 Přehrávám pomalu...' : '🔊 Přehrávám...', true);
+          utter.onend = () => this.setStatus('Přehrát znovu?');
+          utter.onerror = () => this.setStatus('Klepni pro přehrání');
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          this.setStatus('Klepni pro přehrání');
+        }
+      }
+    };
+
+    if (SpeechFX.isSupported()) {
+      SpeechFX.loadVoices();
+      window.speechSynthesis.onvoiceschanged = () => SpeechFX.loadVoices();
+    }
+
+    /* ------------------------------------------------------------
        5. MODULOVÝ NAČÍTAČ ÚLOH ZE SLOŽKY /ulohy/ (+ ZÁLOHA PRO NÁHLED)
        ------------------------------------------------------------ */
     const FALLBACK_CATALOG = [
@@ -1136,6 +1216,17 @@
         description: 'Project 1 (4th ed.) – pozdravy, škola, pokyny, čísla, země, rodina, dny, zeměpis • 120 slovíček',
         file: 'ulohy/aj_5_u1_u2_slovicka.json',
         count: 120
+      },
+      {
+        id: 'aj_5_u2_poslech',
+        grade: 5,
+        subject: 'aj',
+        type: 'quiz',
+        title: 'Poslech: Unit 2',
+        icon: '🎧',
+        description: 'Project 1 (4th ed.) – poslech v britské angličtině (en-GB), rodina, země, dny, čísla • 100 úloh',
+        file: 'ulohy/aj_5_u2_poslech.json',
+        count: 100
       }
     ];
 
@@ -1173,6 +1264,14 @@
       { id: 88, category: "Unit 2 – Rodina a mazlíčci", prompt: "Co znamená anglické slovo **cousin**?", options: ["bratranec nebo sestřenice", "bratr nebo sestra", "syn nebo dcera", "teta nebo strýc"], correct: "bratranec nebo sestřenice", vysvetleni: "Cousin označuje bratrance i sestřenici." }
     ];
 
+    const FALLBACK_AJ_POSLECH = [
+      { id: 1, category: "Představování a země", audioText: "Hi, I'm Elena. I'm eleven and I'm from Spain.", prompt: "Odkud pochází Elena?", options: ["Ze Španělska", "Z Itálie", "Z Francie", "Z Řecka"], correct: "Ze Španělska", vysvetleni: "Elena říká: I'm from Spain (ze Španělska)." },
+      { id: 21, category: "Rodina a mazlíčci", audioText: "My mum's sister is called Lucy. She's very friendly.", prompt: "Kdo je Lucy?", options: ["Teta", "Babička", "Sestra", "Sestřenice"], correct: "Teta", vysvetleni: "My mum's sister (sestra mé maminky) je teta (aunt)." },
+      { id: 41, category: "Kde kdo je (2C)", audioText: "Dad isn't at home. He's at the shops.", prompt: "Kde je tatínek?", options: ["V obchodech / na nákupech", "Doma", "V práci", "Na zahradě"], correct: "V obchodech / na nákupech", vysvetleni: "At the shops = v obchodech / na nákupech." },
+      { id: 59, category: "Dny a narozeniny (2D)", audioText: "My birthday is on Tuesday, not on Thursday.", prompt: "Který den má mluvčí narozeniny?", options: ["V úterý", "Ve čtvrtek", "Ve středu", "V pátek"], correct: "V úterý", vysvetleni: "Tuesday = úterý (Thursday = čtvrtek)." },
+      { id: 79, category: "Adresy a čísla", audioText: "My phone number is oh-seven-four, double five, two-nine.", prompt: "Které telefonní číslo zaznělo?", options: ["074 5529", "074 2529", "075 4429", "074 5299"], correct: "074 5529", vysvetleni: "Oh = 0, seven-four = 74, double five = 55, two-nine = 29." }
+    ];
+
     let catalogTasks = [...FALLBACK_CATALOG];
     const taskQuestionsCache = {};
 
@@ -1206,6 +1305,7 @@
         if (task.id === 'ma_5_zlomky') return FALLBACK_ZLOMKY;
         if (task.id === 'aj_5_u2_friends_family') return FALLBACK_AJ_U2;
         if (task.id === 'aj_5_u1_u2_slovicka') return FALLBACK_AJ_SLOVICKA;
+        if (task.id === 'aj_5_u2_poslech') return FALLBACK_AJ_POSLECH;
         return [];
       }
     }
@@ -2347,6 +2447,7 @@
     function renderCurrentQuestion() {
       const g = gameState;
       const q = g.questions[g.index];
+      SpeechFX.stop();
       g.checked = false;
       g.selection = { osoba: null, cislo: null, zpusob: null, cas: null };
       g.fractionOption = null;
@@ -2371,11 +2472,16 @@
       const instrLabel = document.getElementById('game-instruction-label');
       const verbsControls = document.getElementById('verbs-controls');
       const fractionsControls = document.getElementById('fractions-controls');
+      const audioBox = document.getElementById('audio-player-box');
 
       if (g.taskType === 'fractions' || g.taskType === 'quiz') {
         if (instrLabel) {
           if (g.taskType === 'fractions') {
             instrLabel.textContent = 'Vyřeš úlohu se zlomky:';
+          } else if (q.audioText) {
+            instrLabel.textContent = q.category
+              ? `🎧 ${q.category} – poslechni si a vyber odpověď:`
+              : '🎧 Poslechni si nahrávku a vyber správnou odpověď:';
           } else {
             const subMeta = SUBJECTS_META.find((s) => s.key === g.subject);
             const prefix = subMeta ? `${subMeta.icon} ` : '';
@@ -2387,8 +2493,21 @@
         document.getElementById('question-sentence').innerHTML = formatSentenceHtml(q.prompt || '');
         verbsControls.classList.add('hidden');
         fractionsControls.classList.remove('hidden');
+
+        // Přehrávač zvuku pro poslechové úlohy
+        if (q.audioText && audioBox) {
+          audioBox.classList.remove('hidden');
+          SpeechFX.setStatus(SpeechFX.isSupported() ? 'Klepni pro přehrání' : '⚠️ Prohlížeč nepodporuje hlas');
+          if (SoundFX.enabled && SpeechFX.isSupported()) {
+            SpeechFX.speak(q.audioText, 0.95, q.audioLang || 'en-GB');
+          }
+        } else if (audioBox) {
+          audioBox.classList.add('hidden');
+        }
+
         renderFractionControls();
       } else {
+        if (audioBox) audioBox.classList.add('hidden');
         if (instrLabel) instrLabel.textContent = 'Urči mluvnické kategorie slovesa:';
         document.getElementById('question-sentence').innerHTML = formatSentenceHtml(q.veta, q.sloveso);
         fractionsControls.classList.add('hidden');
@@ -2403,6 +2522,11 @@
 
       // Reset zpětné vazby a spodního tlačítka
       document.getElementById('feedback-box').classList.add('hidden');
+      const fbTranscript = document.getElementById('feedback-transcript');
+      if (fbTranscript) {
+        fbTranscript.classList.add('hidden');
+        fbTranscript.innerHTML = '';
+      }
       const actionBtn = document.getElementById('btn-game-action');
       actionBtn.disabled = true;
       actionBtn.textContent = '⛏️ Vytěžit odpověď!';
@@ -2464,6 +2588,7 @@
       const fbBox = document.getElementById('feedback-box');
       const fbTitle = document.getElementById('feedback-title');
       const fbExpl = document.getElementById('feedback-explanation');
+      const fbTranscript = document.getElementById('feedback-transcript');
 
       let gained = 0;
       if (allCorrect) {
@@ -2493,6 +2618,23 @@
         fbBox.style.borderColor = '#e03c3c';
         fbTitle.textContent = `❌ Těsně vedle – správně: ${correctDisplay}`;
         fbTitle.style.color = '#ff7070';
+      }
+
+      if (q.audioText && fbTranscript) {
+        fbTranscript.innerHTML = `
+          <span class="leading-snug"><strong>🎧 Přepis:</strong> „${escapeHtml(q.audioText)}“</span>
+          <button type="button" class="btn-replay-transcript mc-btn mc-btn-sm px-2 text-xs shrink-0" title="Přehrát znovu">🔊</button>
+        `;
+        const replayBtn = fbTranscript.querySelector('.btn-replay-transcript');
+        if (replayBtn) {
+          replayBtn.addEventListener('click', () => {
+            SpeechFX.speak(q.audioText, 0.9, q.audioLang || 'en-GB');
+          });
+        }
+        fbTranscript.classList.remove('hidden');
+      } else if (fbTranscript) {
+        fbTranscript.classList.add('hidden');
+        fbTranscript.innerHTML = '';
       }
 
       fbExpl.textContent = q.vysvetleni || '';
@@ -2612,6 +2754,7 @@
     }
 
     async function finishExpedition() {
+      SpeechFX.stop();
       const g = gameState;
       const p = currentProfile;
       const oldPickaxe = getPickaxe(p.diamonds);
@@ -3098,7 +3241,7 @@
             <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
               <li><strong>📖 Český jazyk – Určování sloves:</strong> U zvýrazněného slovesa urči osobu, číslo, způsob a čas (u rozkazovacího a podmiňovacího způsobu nezapomeň sám zvolit <em>neurčuje se</em>) a klikni na <strong>⛏️ Vytěžit odpověď!</strong>.</li>
               <li><strong>➗ Matematika – Zlomky:</strong> Určuješ vybarvenou část na modelu <strong>čokolády</strong> nebo <strong>ciferníku</strong>, sčítáš a odčítáš zlomky i počítáš zlomek z čísla. U úloh se zakreslováním klikej přímo na jednotlivé dílky čokolády či výseče ciferníku (pomůže ti i tlačítko <strong>🧹 Vymazat</strong>).</li>
-              <li><strong>🇬🇧 Angličtina – Kvízové úlohy a slovíčka:</strong> Vyber správnou odpověď ze čtyř možností a po kontrole si přečti vysvětlení pravidla nebo slovíčka.</li>
+              <li><strong>🇬🇧 Angličtina – Kvízové úlohy, slovíčka a poslech:</strong> Vyber správnou odpověď ze čtyř možností. U <strong>poslechových úloh</strong> si nahrávku můžeš pustit normálně (<strong>🔊 Přehrát</strong>) nebo zpomaleně (<strong>🐢 Pomalu</strong>) a po kontrole se zobrazí i anglický přepis.</li>
             </ul>
           </div>
 
@@ -3145,6 +3288,15 @@
       changelog: {
         title: '📝 Changelog',
         html: `
+          <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
+            <div class="font-pixel text-xs text-[#fcee4b]">26/12/15 – verze 0.12</div>
+            <p class="text-xs text-gray-200 leading-relaxed">Nový poslechový modul pro angličtinu:</p>
+            <ul class="list-disc pl-4 text-xs text-gray-200 space-y-1 leading-relaxed">
+              <li><strong>Angličtina – Poslech: Unit 2 (100 úloh):</strong> Poslechová cvičení v britské angličtině (en-GB) na celou lekci <em>Friends and family</em> (představování, země, rodina, kde kdo je, dny v týdnu, adresy, telefonní čísla i zeměpis).</li>
+              <li><strong>Vestavěný přehrávač:</strong> Tlačítka <strong>🔊 Přehrát</strong> a <strong>🐢 Pomalu</strong> bez nutnosti stahovat MP3 soubory a zobrazení přesného anglického přepisu po kontrole odpovědi.</li>
+            </ul>
+          </div>
+
           <div class="bg-[#18181f] border-2 border-black p-3 space-y-1.5">
             <div class="font-pixel text-xs text-[#fcee4b]">26/12/14 – verze 0.11</div>
             <p class="text-xs text-gray-200 leading-relaxed">Velká aktualizace – matematika, angličtina, modulové úlohy, medaile a vylepšení ovládání:</p>
@@ -3244,6 +3396,7 @@
       // Horní lišta
       document.getElementById('btn-header-home').addEventListener('click', () => {
         SoundFX.click();
+        SpeechFX.stop();
         ['modal-stats', 'modal-profile', 'modal-leaderboard', 'modal-info'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
@@ -3275,6 +3428,16 @@
         if (btn) handleOptionSelect(btn);
       });
 
+      document.getElementById('btn-audio-normal').addEventListener('click', () => {
+        const q = gameState?.questions?.[gameState.index];
+        if (q?.audioText) SpeechFX.speak(q.audioText, 0.95, q.audioLang || 'en-GB');
+      });
+
+      document.getElementById('btn-audio-slow').addEventListener('click', () => {
+        const q = gameState?.questions?.[gameState.index];
+        if (q?.audioText) SpeechFX.speak(q.audioText, 0.68, q.audioLang || 'en-GB');
+      });
+
       document.getElementById('btn-game-action').addEventListener('click', () => {
         if (!gameState) return;
         if (!gameState.checked) {
@@ -3299,6 +3462,7 @@
       });
       document.getElementById('btn-giveup-confirm').addEventListener('click', () => {
         SoundFX.click();
+        SpeechFX.stop();
         document.getElementById('modal-giveup').classList.add('hidden');
         gameState = null;
         openSubject(currentSubjectKey);
